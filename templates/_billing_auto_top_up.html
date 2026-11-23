@@ -1,0 +1,98 @@
+        <section
+          class="bsec auto"
+          id="auto"
+        >
+          <div class="bhead">
+            <h2>Auto top-up</h2>
+            <span
+              class="saved"
+              aria-live="polite"
+            ></span>
+            <span class="sw">
+              <input
+                type="checkbox"
+                role="switch"
+                class="switch"
+                id="au"
+                checked=""
+              />
+              <i><b></b></i>
+            </span>
+          </div>
+          <div class="sents">
+            <p class="sent">
+              When my balance drops below
+              <span class="nw">
+                <label class="slot">
+                  $
+                  <input
+                    id="au-t"
+                    type="number"
+                    min="1"
+                    max="100"
+                    step="1"
+                    value="5"
+                    aria-describedby="au-t-error"
+                    autocomplete="off"
+                    aria-label="Top up below this amount"
+                  />
+                </label>
+                ,
+              </span>
+              <span class="nw">
+                add
+                <label class="slot">
+                  $
+                  <input
+                    id="au-a"
+                    type="number"
+                    min="5"
+                    max="500"
+                    step="1"
+                    value="20"
+                    aria-describedby="au-a-error"
+                    autocomplete="off"
+                    aria-label="Amount to add each time"
+                  />
+                </label>
+                .
+              </span>
+            </p>
+            <p class="sent sub">
+              Add at most
+              <label class="slot">
+                <span class="cur">$</span>
+                <input
+                  id="au-c"
+                  type="number"
+                  min="5"
+                  max="1000"
+                  step="1"
+                  aria-describedby="au-c-error"
+                  autocomplete="off"
+                  placeholder="no limit"
+                  aria-label="Monthly top-up limit, optional"
+                />
+              </label>
+              a month.
+            </p>
+          </div>
+          <p
+            class="err"
+            id="au-t-error"
+          >
+            Pick a trigger from $1 to $100.
+          </p>
+          <p
+            class="err"
+            id="au-a-error"
+          >
+            Add between $5 and $500 each time.
+          </p>
+          <p
+            class="err"
+            id="au-c-error"
+          >
+            Set a monthly limit from $5 to $1000, or leave it as any.
+          </p>
+        </section>
