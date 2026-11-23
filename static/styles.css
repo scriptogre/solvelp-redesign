@@ -5551,3 +5551,20 @@ dialog.panel {
     }
   }
 }
+
+/* Icon sizes: an iconify-icon is 1em tall, so font-size sets its size. */
+iconify-icon {
+  font-size: 16px;
+
+  .f & {
+    font-size: 14px;
+  }
+
+  .addmap & {
+    font-size: 13px;
+  }
+
+  .zone .red & {
+    font-size: 16px;
+  }
+}
