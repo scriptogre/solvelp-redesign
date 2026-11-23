@@ -717,8 +717,13 @@ h1 {
 }
 
 /* groups + rows */
-.group + .group {
-  margin-top: 36px;
+#dashboard {
+  > .head > button {
+    margin-left: auto;
+  }
+  section + section {
+    margin-top: 36px;
+  }
 }
 .ghead {
   display: flex;

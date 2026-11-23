@@ -1,11 +1,10 @@
 {% extends "base.html" %} {% block title %}Instances{% endblock %} {% block content %}
 <main
-  id="dash"
+  id="dashboard"
   data-list="d"
 >
   <div class="head">
-    <h1 tabindex="-1">Instances</h1>
-    <div class="sp"></div>
+    <h1>Instances</h1>
     <button
       class="btn"
       commandfor="new-instance"
@@ -22,12 +21,9 @@
       </span>
     </button>
   </div>
-  <section
-    class="group"
-    aria-labelledby="g-own"
-  >
+  <section>
     <div class="ghead">
-      <h2 id="g-own">Yours</h2>
+      <h2>Yours</h2>
       <span
         class="n"
         id="n-own"
@@ -43,12 +39,9 @@
       %}
     </div>
   </section>
-  <section
-    class="group"
-    aria-labelledby="g-shared"
-  >
+  <section>
     <div class="ghead">
-      <h2 id="g-shared">Shared with you</h2>
+      <h2>Shared with you</h2>
       <span
         class="n"
         id="n-shared"
