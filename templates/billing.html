@@ -111,7 +111,14 @@
           <input
             class="range"
             type="range"
-            id="amt" oninput="const amount = +this.value; this.style.setProperty('--p', (amount - 10) / 90); document.getElementById('d-amt').textContent = '$' + amount; document.getElementById('d-after').textContent = '$' + (24.6 + amount).toFixed(2); document.getElementById('add-label').textContent = 'Add $' + amount;"
+            id="amt"
+            oninput="
+              const amount = +this.value;
+              this.style.setProperty('--p', (amount - 10) / 90);
+              document.getElementById('d-amt').textContent = '$' + amount;
+              document.getElementById('d-after').textContent = '$' + (24.6 + amount).toFixed(2);
+              document.getElementById('add-label').textContent = 'Add $' + amount;
+            "
             min="10"
             max="100"
             step="5"
@@ -131,9 +138,7 @@
             <span>$100</span>
           </div>
           <div class="dact">
-            <button
-              class="btn primary"
-            >
+            <button class="btn primary">
               <span class="f"><span id="add-label">Add $20</span></span>
             </button>
             <small>Charged to •••• 4242</small>
@@ -170,7 +175,13 @@
                 <label class="slot">
                   $
                   <input
-                    id="au-t" type="number" min="1" max="100" step="1" value="5" aria-describedby="au-t-error"
+                    id="au-t"
+                    type="number"
+                    min="1"
+                    max="100"
+                    step="1"
+                    value="5"
+                    aria-describedby="au-t-error"
                     autocomplete="off"
                     aria-label="Top up below this amount"
                   />
@@ -182,7 +193,13 @@
                 <label class="slot">
                   $
                   <input
-                    id="au-a" type="number" min="5" max="500" step="1" value="20" aria-describedby="au-a-error"
+                    id="au-a"
+                    type="number"
+                    min="5"
+                    max="500"
+                    step="1"
+                    value="20"
+                    aria-describedby="au-a-error"
                     autocomplete="off"
                     aria-label="Amount to add each time"
                   />
@@ -195,7 +212,12 @@
               <label class="slot">
                 <span class="cur">$</span>
                 <input
-                  id="au-c" type="number" min="5" max="1000" step="1" aria-describedby="au-c-error"
+                  id="au-c"
+                  type="number"
+                  min="5"
+                  max="1000"
+                  step="1"
+                  aria-describedby="au-c-error"
                   autocomplete="off"
                   placeholder="no limit"
                   aria-label="Monthly top-up limit, optional"
@@ -204,9 +226,24 @@
               a month.
             </p>
           </div>
-          <p class="err" id="au-t-error">Pick a trigger from $1 to $100.</p>
-<p class="err" id="au-a-error">Add between $5 and $500 each time.</p>
-<p class="err" id="au-c-error">Set a monthly limit from $5 to $1000, or leave it as any.</p>
+          <p
+            class="err"
+            id="au-t-error"
+          >
+            Pick a trigger from $1 to $100.
+          </p>
+          <p
+            class="err"
+            id="au-a-error"
+          >
+            Add between $5 and $500 each time.
+          </p>
+          <p
+            class="err"
+            id="au-c-error"
+          >
+            Set a monthly limit from $5 to $1000, or leave it as any.
+          </p>
         </section>
       </div>
       <div class="bcol">
@@ -360,6 +397,12 @@
           class="sock off"
           data-sub="codex"
         >
+          <input
+            class="connect-toggle"
+            type="checkbox"
+            id="connect-codex"
+            hidden
+          />
           <span
             class="vlogo"
             aria-hidden="true"
@@ -379,9 +422,9 @@
             <span class="sst">Not connected</span>
           </div>
           <div class="sa">
-            <button
+            <label
               class="btn sm"
-              data-sub-edit="codex"
+              for="connect-codex"
             >
               <span class="f">
                 <svg
@@ -399,7 +442,92 @@
                 </svg>
                 Connect
               </span>
-            </button>
+            </label>
+          </div>
+          <div class="sx guide">
+            <ol class="steps">
+              <li class="now">
+                <span
+                  class="sn"
+                  aria-hidden="true"
+                >
+                  1
+                </span>
+                <div class="sb">
+                  <span class="t">Run this in a terminal</span>
+                  <div class="cmd">
+                    <code>codex login &amp;&amp; cat ~/.codex/auth.json</code>
+                    <button
+                      class="tert icon"
+                      type="button"
+                      aria-label="Copy command"
+                      onclick="
+                        navigator.clipboard.writeText(this.previousElementSibling.textContent)
+                      "
+                    >
+                      <iconify-icon
+                        icon="lucide:copy"
+                        width="16"
+                        height="16"
+                        aria-hidden="true"
+                      ></iconify-icon>
+                    </button>
+                  </div>
+                </div>
+              </li>
+              <li>
+                <span
+                  class="sn"
+                  aria-hidden="true"
+                >
+                  2
+                </span>
+                <div class="sb"><span class="t">Sign in when your browser opens</span></div>
+              </li>
+              <li>
+                <span
+                  class="sn"
+                  aria-hidden="true"
+                >
+                  3
+                </span>
+                <div class="sb">
+                  <label
+                    class="t"
+                    for="sx-codex"
+                  >
+                    Paste what it prints
+                  </label>
+                  <textarea
+                    id="sx-codex"
+                    rows="2"
+                    spellcheck="false"
+                    autocapitalize="off"
+                    autocomplete="off"
+                    placeholder='{ "tokens": … }'
+                  ></textarea>
+                </div>
+              </li>
+            </ol>
+            <div class="sxa">
+              <label
+                class="btn sm ghost tert"
+                for="connect-codex"
+              >
+                <span class="f">Cancel</span>
+              </label>
+              <button
+                class="btn sm primary"
+                type="button"
+                onclick="
+                  navigator.clipboard
+                    .readText()
+                    .then((text) => (document.getElementById('sx-codex').value = text))
+                "
+              >
+                <span class="f">Paste</span>
+              </button>
+            </div>
           </div>
         </li>
       </ul>

@@ -5439,3 +5439,14 @@ dialog.panel {
     display: block;
   }
 }
+
+/* AI plans: a hidden checkbox opens each connect guide. */
+.sock {
+  &:not(:has(.connect-toggle:checked)) .guide {
+    display: none;
+  }
+
+  &:has(.connect-toggle:checked) .sa {
+    display: none;
+  }
+}
