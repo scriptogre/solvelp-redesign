@@ -4,46 +4,24 @@
 
 {% block content %}
 <main id="billing" style="--balance: 24.6; --credit-amount: 20">
-  <a
-    class="btn tert sm back"
-    href="dashboard.html"
-  >
+  <a class="btn tert sm back" href="dashboard.html">
     <span class="f">
       <iconify-icon icon="lucide:arrow-left" height="14" aria-hidden="true"></iconify-icon>
       Instances
     </span>
   </a>
+
   <header>
     <h1>Billing</h1>
   </header>
-  <div class="sheet">
 
+  <div class="sheet">
     <!-- Wallet balance -->
-    <section
-      class="wallet"
-      aria-labelledby="balance-heading"
-    >
-      <span
-        id="balance-heading"
-      >
-        Balance
-      </span>
-      <output
-        class="wallet-balance"
-        aria-live="polite"
-      >
-        $24.60
-      </output>
-      <span
-        class="msub"
-      >
-        ≈ 36 days at $0.68/day
-      </span>
-      <div
-        class="tank"
-        aria-hidden="true"
-        style="--t: 0.03333333333333333"
-      >
+    <section class="wallet" aria-labelledby="balance-heading">
+      <span id="balance-heading">Balance</span>
+      <output class="wallet-balance" aria-live="polite">$24.60</output>
+      <span class="msub">≈ 36 days at $0.68/day</span>
+      <div class="tank" aria-hidden="true" style="--t: 0.03333333333333333">
         <div class="tank-interior">
           <div class="tank-levels">
             <i class="projected-level"></i>
@@ -59,30 +37,22 @@
           </span>
         </div>
       </div>
-      <div
-        class="tank-scale"
-        aria-hidden="true"
-        style="--n: 15"
-      >
+      <div class="tank-scale" aria-hidden="true" style="--n: 15">
         <span>$0</span>
         <span>$50</span>
         <span>$100</span>
         <span>$150</span>
       </div>
     </section>
+
     <div class="billing-columns">
       <div class="billing-column">
-
         <!-- Add credits -->
         <section>
           <h2>Add credits</h2>
+
           <div class="credit-preview">
-            <output
-              id="selected-amount"
-              for="credit-amount"
-            >
-              $20
-            </output>
+            <output id="selected-amount" for="credit-amount">$20</output>
             <span class="projected-total">
               +
               <span id="current-credit-balance">$24.60</span>
@@ -90,6 +60,8 @@
               <b id="projected-balance">$44.60</b>
             </span>
           </div>
+
+          <!-- Credit amount slider -->
           <input
             class="range"
             type="range"
@@ -97,11 +69,13 @@
             aria-label="Credit amount"
             oninput="
               const amount = this.valueAsNumber;
-              const balance = Number(document.querySelector('.wallet-balance').textContent.trim().slice(1));
+              const wallet = document.querySelector('.wallet-balance');
+              const balance = Number(wallet.textContent.trim().slice(1));
               this.closest('main').style.setProperty('--credit-amount', amount);
               this.style.setProperty('--p', (amount - 10) / 90);
               document.getElementById('selected-amount').textContent = '$' + amount;
-              document.getElementById('projected-balance').textContent = '$' + (balance + amount).toFixed(2);
+              document.getElementById('projected-balance').textContent =
+                '$' + (balance + amount).toFixed(2);
               document.getElementById('add-label').textContent = 'Add $' + amount;
             "
             min="10"
@@ -110,17 +84,12 @@
             value="20"
             style="--p: 0.1111111111111111"
           />
-          <div
-            class="slider-ticks"
-            aria-hidden="true"
-          ></div>
-          <div
-            class="slider-limits"
-            aria-hidden="true"
-          >
+          <div class="slider-ticks" aria-hidden="true"></div>
+          <div class="slider-limits" aria-hidden="true">
             <span>$10</span>
             <span>$100</span>
           </div>
+
           <div class="purchase-actions">
             <button
               class="btn primary"
@@ -145,16 +114,10 @@
         </section>
 
         <!-- Auto top-up -->
-        <section
-          class="auto"
-          id="auto"
-        >
+        <section class="auto" id="auto">
           <header>
             <h2>Auto top-up</h2>
-            <span
-              class="saved"
-              aria-live="polite"
-            ></span>
+            <span class="saved" aria-live="polite"></span>
             <span class="sw">
               <input
                 type="checkbox"
@@ -167,6 +130,7 @@
               <i><b></b></i>
             </span>
           </header>
+
           <div class="top-up-rules">
             <p class="top-up-rule">
               When my balance drops below
@@ -225,36 +189,26 @@
               a month.
             </p>
           </div>
-          <p
-            class="field-error"
-            id="threshold-error"
-          >
+
+          <!-- Validation messages -->
+          <p class="field-error" id="threshold-error">
             Pick a trigger from $1 to $100.
           </p>
-          <p
-            class="field-error"
-            id="top-up-amount-error"
-          >
+          <p class="field-error" id="top-up-amount-error">
             Add between $5 and $500 each time.
           </p>
-          <p
-            class="field-error"
-            id="monthly-limit-error"
-          >
+          <p class="field-error" id="monthly-limit-error">
             Set a monthly limit from $5 to $1000, or leave it as any.
           </p>
         </section>
       </div>
       <div class="billing-column">
-
         <!-- Payment card -->
         <section>
           <h2>Payment card</h2>
+
           <div class="payment-method">
-            <div
-              class="card-illustration"
-              aria-hidden="true"
-            >
+            <div class="card-illustration" aria-hidden="true">
               <span class="chip"></span>
               <span class="card-number">•••• 4242</span>
               <span class="card-details">
@@ -262,6 +216,7 @@
                 <span>VISA</span>
               </span>
             </div>
+
             <div class="payment-details">
               <b>Visa ending 4242</b>
               <small>Expires 08/28</small>
@@ -275,6 +230,7 @@
         <!-- Credit history -->
         <section>
           <h2>Credit history</h2>
+
           <div class="receipt">
             <header>
               <span>Credits added</span>
@@ -308,16 +264,13 @@
     </div>
 
     <!-- Link subscriptions -->
-    <section
-      class="subscriptions"
-    >
+    <section class="subscriptions">
       <h2>Link subscriptions</h2>
       <ul>
+
+        <!-- Claude Code -->
         <li class="connected">
-          <span
-            class="provider-logo"
-            aria-hidden="true"
-          >
+          <span class="provider-logo" aria-hidden="true">
             <iconify-icon icon="ri:claude-fill" height="22" aria-hidden="true"></iconify-icon>
           </span>
           <div class="provider-details">
@@ -341,6 +294,8 @@
             </button>
           </div>
         </li>
+
+        <!-- Codex -->
         <li class="disconnected">
           <input
             class="connect-toggle"
@@ -348,10 +303,7 @@
             id="connect-codex"
             hidden
           />
-          <span
-            class="provider-logo"
-            aria-hidden="true"
-          >
+          <span class="provider-logo" aria-hidden="true">
             <iconify-icon icon="ri:openai-fill" height="22" aria-hidden="true"></iconify-icon>
           </span>
           <div class="provider-details">
@@ -359,16 +311,14 @@
             <span class="connection-status">Not connected</span>
           </div>
           <div class="subscription-actions">
-            <label
-              class="btn sm"
-              for="connect-codex"
-            >
+            <label class="btn sm" for="connect-codex">
               <span class="f">
                 <iconify-icon icon="lucide:plus" height="13" aria-hidden="true"></iconify-icon>
                 Connect
               </span>
             </label>
           </div>
+
           <div class="connection-guide">
             <ol class="steps">
               <li class="now">
@@ -394,11 +344,7 @@
               </li>
               <li>
                 <div class="step-content">
-                  <label
-                    for="codex-credentials"
-                  >
-                    Paste what it prints
-                  </label>
+                  <label for="codex-credentials">Paste what it prints</label>
                   <textarea
                     id="codex-credentials"
                     rows="2"
@@ -410,11 +356,9 @@
                 </div>
               </li>
             </ol>
+
             <div class="guide-actions">
-              <label
-                class="btn sm ghost tert"
-                for="connect-codex"
-              >
+              <label class="btn sm ghost tert" for="connect-codex">
                 <span class="f">Cancel</span>
               </label>
               <button
