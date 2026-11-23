@@ -1,0 +1,44 @@
+{
+  "instances": [
+    {
+      "id": 1,
+      "name": "thesis-analysis",
+      "state": "running",
+      "used": "12 min ago",
+      "owner": null,
+      "locked": false
+    },
+    {
+      "id": 2,
+      "name": "personal",
+      "state": "stopped",
+      "used": "yesterday",
+      "owner": null,
+      "locked": false
+    },
+    {
+      "id": 3,
+      "name": "ml-course-fastai-lesson-7-experiments-long-name",
+      "state": "stopped",
+      "used": "3 days ago",
+      "owner": null,
+      "locked": false
+    },
+    {
+      "id": 4,
+      "name": "answerai-onboarding",
+      "state": "running",
+      "used": "1 h ago",
+      "owner": "Jeremy Howard",
+      "locked": false
+    },
+    {
+      "id": 5,
+      "name": "stats-homework",
+      "state": "stopped",
+      "used": "Oct 2",
+      "owner": "Maya Chen",
+      "locked": true
+    }
+  ]
+}

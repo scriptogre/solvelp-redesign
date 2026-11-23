@@ -1,0 +1,81 @@
+<div
+  class="row u"
+  data-id="{{ instance.id }}"
+  data-state="{{ instance.state }}"
+  tabindex="-1"
+>
+  <span class="pl"></span>
+  <label class="pwr"><input type="checkbox" aria-label="Power {{ instance.name }}"{% if instance.state == "running" %} checked{% endif %}{% if instance.locked %} disabled{% endif %}>
+    <span class="hit"></span>
+    <span class="tip">{% if instance.state == "running" %}Turn off{% else %}Turn on{% endif %}</span>
+    <i>
+      <b class="led"></b>
+      <svg
+        width="18"
+        height="18"
+        viewBox="0 0 16 16"
+        aria-hidden="true"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.6"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      >
+        <path d="M8 2v5.5"></path>
+        <path d="M4.6 4.3a5 5 0 1 0 6.8 0"></path>
+      </svg>
+    </i>
+  </label>
+  <button
+    class="rinfo"
+    data-manage=""
+    aria-label="Details for {{ instance.name }}"
+  >
+    <span class="nm">{{ instance.name }}</span>
+    <span class="sub">{{ instance.used }}{% if instance.owner %} · {{ instance.owner }}{% endif %}</span>
+  </button>
+  <span class="rkey"><button
+      class="okey life"
+      data-open=""
+      aria-label="Open {{ instance.name }}"
+    >
+      <i>
+        <svg
+          width="16"
+          height="16"
+          viewBox="0 0 16 16"
+          aria-hidden="true"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.6"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <path d="M9.5 2.5h2.5a1.5 1.5 0 0 1 1.5 1.5v8a1.5 1.5 0 0 1-1.5 1.5H9.5"></path>
+          <path d="M2.5 8h7.5M7 5l3 3-3 3"></path>
+        </svg>
+      </i>
+    </button><button
+      class="okey plan"
+      disabled=""
+      aria-label="Open {{ instance.name }} (turn it on first)"
+    >
+      <i><span class="fill"></span>
+        <svg
+          width="16"
+          height="16"
+          viewBox="0 0 16 16"
+          aria-hidden="true"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.6"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <path d="M9.5 2.5h2.5a1.5 1.5 0 0 1 1.5 1.5v8a1.5 1.5 0 0 1-1.5 1.5H9.5"></path>
+          <path d="M2.5 8h7.5M7 5l3 3-3 3"></path>
+        </svg>
+      </i>
+    </button>
+  </span>
+</div>
