@@ -3690,11 +3690,9 @@ h1 {
   margin: 6px 0 0 calc(-1 * var(--px));
 }
 /* History: a torn receipt. */
-.rwrap {
-  padding-bottom: 8px;
-  filter: drop-shadow(0 0 0.6px rgba(29, 43, 68, 0.4)) drop-shadow(0 4px 6px rgba(29, 43, 68, 0.07));
-}
 .receipt {
+  margin-bottom: 8px;
+  filter: drop-shadow(0 0 0.6px rgba(29, 43, 68, 0.4)) drop-shadow(0 4px 6px rgba(29, 43, 68, 0.07));
   position: relative;
   padding: 14px 18px 6px;
   background: #fbfcfe;
