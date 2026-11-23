@@ -6,7 +6,25 @@
       "state": "running",
       "used": "12 min ago",
       "owner": null,
-      "locked": false
+      "locked": false,
+      "memory": 4,
+      "people": [
+        {
+          "name": "Maya Chen",
+          "email": "maya@example.com"
+        }
+      ],
+      "ports": [
+        {
+          "port": 6000,
+          "address": "eager-grove-discovers-csppkf.solveit.pub"
+        },
+        {
+          "port": 8080,
+          "address": "research.example.org"
+        }
+      ],
+      "guest_link": false
     },
     {
       "id": 2,
@@ -14,7 +32,11 @@
       "state": "stopped",
       "used": "yesterday",
       "owner": null,
-      "locked": false
+      "locked": false,
+      "memory": 4,
+      "people": [],
+      "ports": [],
+      "guest_link": false
     },
     {
       "id": 3,
@@ -22,7 +44,20 @@
       "state": "stopped",
       "used": "3 days ago",
       "owner": null,
-      "locked": false
+      "locked": false,
+      "memory": 8,
+      "people": [
+        {
+          "name": "Ola Berg",
+          "email": "ola@example.com"
+        },
+        {
+          "name": "Jeremy Howard",
+          "email": "jeremy@example.com"
+        }
+      ],
+      "ports": [],
+      "guest_link": true
     },
     {
       "id": 4,
@@ -30,7 +65,11 @@
       "state": "running",
       "used": "1 h ago",
       "owner": "Jeremy Howard",
-      "locked": false
+      "locked": false,
+      "memory": 4,
+      "people": [],
+      "ports": [],
+      "guest_link": false
     },
     {
       "id": 5,
@@ -38,7 +77,11 @@
       "state": "stopped",
       "used": "Oct 2",
       "owner": "Maya Chen",
-      "locked": true
+      "locked": true,
+      "memory": 2,
+      "people": [],
+      "ports": [],
+      "guest_link": false
     }
   ]
 }
