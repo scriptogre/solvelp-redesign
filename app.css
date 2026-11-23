@@ -5205,11 +5205,6 @@ label.pwr > input {
   cursor: inherit;
 }
 
-/* Each row holds both states. The power checkbox picks which one shows. */
-.row:has(.pwr :checked) .sub .off,
-.row:not(:has(.pwr :checked)) .sub .on {
-  display: none;
-}
 
 /* Turning on: the dashed key fills, then the Open key takes its place.
    Transitions run only when the checkbox changes, so nothing plays on load. */
