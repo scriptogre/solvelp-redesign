@@ -24,6 +24,7 @@
       rel="stylesheet"
       href="static/styles.css"
     />
+    <script src="https://cdn.jsdelivr.net/npm/iconify-icon@3/dist/iconify-icon.min.js"></script>
   </head>
   <body ontouchstart>
     <header class="top">
@@ -32,7 +33,13 @@
           class="logo"
           href="dashboard.html"
         >
-          <img class="mark" src="static/logo.svg" width="22" height="22" alt="">
+          <img
+            class="mark"
+            src="static/logo.svg"
+            width="22"
+            height="22"
+            alt=""
+          />
           Solveit
         </a>
         <div class="sp"></div>
@@ -40,7 +47,8 @@
         <div class="account">
           <button
             class="account-button"
-            id="account-button" popovertarget="account-menu"
+            id="account-button"
+            popovertarget="account-menu"
             aria-label="Account menu, balance $24.60"
           >
             <b>$24.60</b>
@@ -53,7 +61,8 @@
           </button>
           <div
             class="account-menu"
-            id="account-menu" popover
+            id="account-menu"
+            popover
           >
             <div
               class="account-summary head-plate"
@@ -68,9 +77,7 @@
                 </small>
               </span>
             </div>
-            <a
-              href="billing.html"
-            >
+            <a href="billing.html">
               <svg
                 width="16"
                 height="16"
@@ -92,9 +99,7 @@
               </svg>
               Billing
             </a>
-            <a
-              href="usage.html"
-            >
+            <a href="usage.html">
               <svg
                 width="16"
                 height="16"
@@ -109,9 +114,7 @@
               </svg>
               Usage
             </a>
-            <div
-              class="msep"
-            ></div>
+            <div class="msep"></div>
             <a
               href="signin.html"
               class="out"
@@ -139,7 +142,8 @@
       </div>
     </header>
 
-    {% block content %}{% endblock %}
-    {% block scripts %}<script src="static/app.js"></script>{% endblock %}
+    {% block content %}{% endblock %} {% block scripts %}
+    <script src="static/app.js"></script>
+    {% endblock %}
   </body>
 </html>

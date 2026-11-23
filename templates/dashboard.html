@@ -1,102 +1,87 @@
-{% extends "base.html" %}
-{% block title %}Instances{% endblock %}
-{% block content %}
-    <main
-      id="dash"
-      data-list="d"
+{% extends "base.html" %} {% block title %}Instances{% endblock %} {% block content %}
+<main
+  id="dash"
+  data-list="d"
+>
+  <div class="head">
+    <h1 tabindex="-1">Instances</h1>
+    <div class="sp"></div>
+    <button
+      class="btn"
+      data-new
     >
-      <div class="head">
-        <h1 tabindex="-1">Instances</h1>
-        <div class="sp"></div>
-        <button
-          class="btn"
-          data-new
-        >
-          <span class="f">
-            <svg
-              width="14"
-              height="14"
-              viewBox="0 0 14 14"
-              aria-hidden="true"
-            >
-              <path
-                d="M7 1v12M1 7h12"
-                stroke="currentColor"
-                stroke-width="2"
-                stroke-linecap="round"
-              />
-            </svg>
-            New instance
-          </span>
-        </button>
-      </div>
-      <section
-        class="group"
-        aria-labelledby="g-own"
+      <span class="f">
+        <iconify-icon icon="lucide:plus" width="14" height="14" aria-hidden="true"></iconify-icon>
+        New instance
+      </span>
+    </button>
+  </div>
+  <section
+    class="group"
+    aria-labelledby="g-own"
+  >
+    <div class="ghead">
+      <h2 id="g-own">Yours</h2>
+      <span
+        class="n"
+        id="n-own"
       >
-        <div class="ghead">
-          <h2 id="g-own">Yours</h2>
-          <span
-            class="n"
-            id="n-own"
-          >
-            {{ instances | rejectattr("owner") | list | length }}
-          </span>
-        </div>
-        <div
-          class="list"
-          id="own"
-        >
-          {% for instance in instances | rejectattr("owner") %}
-          {% include "_instance.html" %}
-          {% endfor %}
-        </div>
-      </section>
-      <section
-        class="group"
-        aria-labelledby="g-shared"
+        {{ instances | rejectattr("owner") | list | length }}
+      </span>
+    </div>
+    <div
+      class="list"
+      id="own"
+    >
+      {% for instance in instances | rejectattr("owner") %}
+        {% include "_instance.html" %}
+      {% endfor %}
+    </div>
+  </section>
+  <section
+    class="group"
+    aria-labelledby="g-shared"
+  >
+    <div class="ghead">
+      <h2 id="g-shared">Shared with you</h2>
+      <span
+        class="n"
+        id="n-shared"
       >
-        <div class="ghead">
-          <h2 id="g-shared">Shared with you</h2>
-          <span
-            class="n"
-            id="n-shared"
-          >
-            {{ instances | selectattr("owner") | list | length }}
-          </span>
-        </div>
-        <div
-          class="list"
-          id="shared"
-        >
-          {% for instance in instances | selectattr("owner") %}
-          {% include "_instance.html" %}
-          {% endfor %}
-        </div>
-      </section>
-    </main>
+        {{ instances | selectattr("owner") | list | length }}
+      </span>
+    </div>
+    <div
+      class="list"
+      id="shared"
+    >
+      {% for instance in instances | selectattr("owner") %} {% include "_instance.html" %} {% endfor
+      %}
+    </div>
+  </section>
+</main>
 
-    <div
-      class="scrim"
-      id="scrim"
-    ></div>
-    <aside
-      class="panel"
-      id="panel"
-      role="dialog"
-      aria-modal="true"
-      aria-labelledby="p-name"
-      hidden
-    ></aside>
-    <div
-      class="sr"
-      id="live"
-      aria-live="polite"
-    ></div>
-    <div
-      class="toast"
-      id="toast"
-      role="status"
-      aria-live="polite"
-    ></div>
+<div
+  class="scrim"
+  id="scrim"
+></div>
+<aside
+  class="panel"
+  id="panel"
+  role="dialog"
+  aria-modal="true"
+  aria-labelledby="p-name"
+  hidden
+></aside>
+<div
+  class="sr"
+  id="live"
+  aria-live="polite"
+></div>
+<div
+  class="toast"
+  id="toast"
+  role="status"
+  aria-live="polite"
+></div>
 {% endblock %}
