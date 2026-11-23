@@ -4,7 +4,14 @@
   tabindex="-1"
 >
   <span class="pl"></span>
-  <label class="pwr"><input type="checkbox" aria-label="Power {{ instance.name }}" id="power-{{ instance.id }}"{% if instance.state == "running" %} checked{% endif %}{% if instance.locked %} disabled{% endif %}>
+  <label class="pwr">
+    <input
+      type="checkbox"
+      id="power-{{ instance.id }}"
+      aria-label="Power {{ instance.name }}"
+      {% if instance.state == "running" %}checked{% endif %}
+      {% if instance.locked %}disabled{% endif %}
+    >
     <span class="hit"></span>
     <span class="tip">{% if instance.state == "running" %}Turn off{% else %}Turn on{% endif %}</span>
     <i>
@@ -95,20 +102,27 @@
     </span>
     <div class="ptitle">
     <h2 id="panel-name-{{ instance.id }}" title="{{ instance.name }}">{{ instance.name }}</h2>
-    {% if not instance.owner %}<input class="rename-toggle" type="checkbox" id="rename-{{ instance.id }}" hidden><label class="tert icon sm" for="rename-{{ instance.id }}" aria-label="Rename">
-    <iconify-icon icon="lucide:pencil" width="16" height="16" aria-hidden="true"></iconify-icon>
-    </label><form class="rename" method="dialog"><label class="sr" for="rename-name-{{ instance.id }}">Instance name</label><input id="rename-name-{{ instance.id }}" value="{{ instance.name }}" maxlength="60" required></form>{% endif %}
+    {% if not instance.owner %}
+    <input class="rename-toggle" type="checkbox" id="rename-{{ instance.id }}" hidden>
+    <label class="tert icon sm" for="rename-{{ instance.id }}" aria-label="Rename">
+    <iconify-icon icon="lucide:pencil"></iconify-icon>
+    </label>
+    <form class="rename" method="dialog">
+      <label class="sr" for="rename-name-{{ instance.id }}">Instance name</label>
+      <input id="rename-name-{{ instance.id }}" value="{{ instance.name }}" maxlength="60" required>
+    </form>
+    {% endif %}
     </div>
     <button class="tert icon" data-close="" commandfor="panel-{{ instance.id }}" command="close" aria-label="Close">
-    <iconify-icon icon="lucide:x" width="16" height="16" aria-hidden="true"></iconify-icon>
+    <iconify-icon icon="lucide:x"></iconify-icon>
     </button>
-    {% if instance.owner %}<p class="pown">
+    <p class="pown">
+    {% if instance.owner %}
     <span>Shared by {{ instance.owner }}</span>
     <span class="dot" aria-hidden="true">·</span>
+    {% endif %}
     <span>Last used {{ instance.used }}</span>
-    </p>{% else %}<p class="pown">
-    <span>Last used {{ instance.used }}</span>
-    </p>{% endif %}
+    </p>
     <section class="rig" data-state="{{ instance.state }}" aria-label="Power and open">
     <span class="pctl">
     <label class="pwr" for="power-{{ instance.id }}">
@@ -162,7 +176,7 @@
       <section class="psec" aria-labelledby="access-{{ instance.id }}">
         {% set colors = {"You": "#8DB2EC", "Maya Chen": "#A3D7BA", "Ola Berg": "#EDAEC0", "Jeremy Howard": "#F4C08E"} %}
         {% if instance.owner %}
-        <div class="sh"><h3 id="access-{{ instance.id }}"><span class="hi" aria-hidden="true"><iconify-icon icon="lucide:users" width="16" height="16" aria-hidden="true"></iconify-icon></span>Owner</h3></div>
+        <div class="sh"><h3 id="access-{{ instance.id }}"><span class="hi" aria-hidden="true"><iconify-icon icon="lucide:users"></iconify-icon></span>Owner</h3></div>
         <ul class="people">
           <li class="person">
             <span class="pav" style="background:{{ colors[instance.owner] }}">{{ instance.owner.split() | map("first") | join }}</span>
@@ -170,7 +184,7 @@
           </li>
         </ul>
         {% else %}
-        <div class="sh"><h3 id="access-{{ instance.id }}"><span class="hi" aria-hidden="true"><iconify-icon icon="lucide:users" width="16" height="16" aria-hidden="true"></iconify-icon></span>Access</h3></div>
+        <div class="sh"><h3 id="access-{{ instance.id }}"><span class="hi" aria-hidden="true"><iconify-icon icon="lucide:users"></iconify-icon></span>Access</h3></div>
         <p class="lead">People you add can open, start and stop it.</p>
         <ul class="people">
           <li class="person">
@@ -191,9 +205,24 @@
           <button class="btn sm blue"><span class="f">Add</span></button>
         </form>
         <div class="guest{% if instance.guest_link %} pub{% endif %}">
-          <span class="pav"><iconify-icon icon="lucide:globe" width="16" height="16" aria-hidden="true"></iconify-icon></span>
-          <label class="who" for="guest-{{ instance.id }}">Guest link<small id="guest-note-{{ instance.id }}">{% if instance.guest_link %}Anyone with the link can open it{% else %}Only the people above{% endif %}</small></label>
-          <span class="sw"><input type="checkbox" role="switch" class="switch" id="guest-{{ instance.id }}" aria-describedby="guest-note-{{ instance.id }}"{% if instance.guest_link %} checked{% endif %}><i><b></b></i></span>
+          <span class="pav"><iconify-icon icon="lucide:globe"></iconify-icon></span>
+          <label class="who" for="guest-{{ instance.id }}">
+            Guest link
+            <small id="guest-note-{{ instance.id }}">
+              {% if instance.guest_link %}Anyone with the link can open it{% else %}Only the people above{% endif %}
+            </small>
+          </label>
+          <span class="sw">
+            <input
+              type="checkbox"
+              role="switch"
+              class="switch"
+              id="guest-{{ instance.id }}"
+              aria-describedby="guest-note-{{ instance.id }}"
+              {% if instance.guest_link %}checked{% endif %}
+            >
+            <i><b></b></i>
+          </span>
         </div>
         {% endif %}
       </section>
@@ -201,7 +230,7 @@
       <section class="zone" aria-label="Instance actions">
       <button class="btn ghost full dlbtn" title="answerai-onboarding.tar.gz" aria-label="Download answerai-onboarding.tar.gz">
       <span class="f">
-      <iconify-icon icon="lucide:download" width="14" height="14" aria-hidden="true"></iconify-icon>
+      <iconify-icon icon="lucide:download"></iconify-icon>
       <span class="download-text">Download instance</span>
       <span class="bar">
       </span>
@@ -213,7 +242,7 @@
       <div class="sh">
       <h3 id="apps-{{ instance.id }}">
       <span class="hi" aria-hidden="true">
-      <iconify-icon icon="lucide:link" width="16" height="16" aria-hidden="true"></iconify-icon>
+      <iconify-icon icon="lucide:link"></iconify-icon>
       </span>Published apps</h3>
       </div>
       <p class="lead">Give apps on ports 6000–9999 a web address.</p>
@@ -235,7 +264,7 @@
       </span>
       <span class="macts">
       <span class="lockd" title="Solveit always uses port 5001">
-      <iconify-icon icon="lucide:lock" width="16" height="16" aria-hidden="true"></iconify-icon>
+      <iconify-icon icon="lucide:lock"></iconify-icon>
       </span>
       </span>
       </li>
@@ -246,14 +275,20 @@
       <span class="wire" aria-hidden="true">
       </span>
       <span class="url" title="{{ port.address }}">
-      <a href="https://{{ port.address }}" target="_blank" rel="noopener">{% if port.address.endswith(".solveit.pub") %}{{ port.address[:-12] }}<span class="tld">.solveit.pub</span>{% else %}{{ port.address }}{% endif %}</a>
+      <a href="https://{{ port.address }}" target="_blank" rel="noopener">
+        {% if port.address.endswith(".solveit.pub") %}
+        {{ port.address[:-12] }}<span class="tld">.solveit.pub</span>
+        {% else %}
+        {{ port.address }}
+        {% endif %}
+      </a>
       </span>
       <span class="macts">
       <button class="tert icon" aria-label="Edit {{ port.address }}">
-      <iconify-icon icon="lucide:pencil" width="16" height="16" aria-hidden="true"></iconify-icon>
+      <iconify-icon icon="lucide:pencil"></iconify-icon>
       </button>
       <button class="tert warn icon del" aria-label="Remove {{ port.address }}">
-      <iconify-icon icon="lucide:trash-2" width="16" height="16" aria-hidden="true"></iconify-icon>
+      <iconify-icon icon="lucide:trash-2"></iconify-icon>
       </button>
       </span>
       </li>
@@ -261,41 +296,41 @@
       </ul>
       <button class="btn sm ghost tert addmap">
       <span class="f">
-      <iconify-icon icon="lucide:plus" width="13" height="13" aria-hidden="true"></iconify-icon>Publish an app</span>
+      <iconify-icon icon="lucide:plus"></iconify-icon>Publish an app</span>
       </button>
       </section>
       <section class="psec" aria-labelledby="memory-{{ instance.id }}">
       <div class="sh">
       <h3 id="memory-{{ instance.id }}">
       <span class="hi" aria-hidden="true">
-      <iconify-icon icon="lucide:cpu" width="16" height="16" aria-hidden="true"></iconify-icon>
+      <iconify-icon icon="lucide:cpu"></iconify-icon>
       </span>Memory</h3>
       </div>
       <p class="lead">Changes apply when the instance restarts.</p>
       <fieldset class="ram" aria-labelledby="memory-{{ instance.id }}">
       <label class="rk">
-      <input type="radio" name="memory-{{ instance.id }}" value="2"{% if instance.memory == 2 %} checked{% endif %}>
+      <input type="radio" name="memory-{{ instance.id }}" value="2" {% if instance.memory == 2 %}checked{% endif %}>
       <span class="rkf">
       <span class="num">2<small>GB</small>
       </span>
       </span>
       </label>
       <label class="rk">
-      <input type="radio" name="memory-{{ instance.id }}" value="4"{% if instance.memory == 4 %} checked{% endif %}>
+      <input type="radio" name="memory-{{ instance.id }}" value="4" {% if instance.memory == 4 %}checked{% endif %}>
       <span class="rkf">
       <span class="num">4<small>GB</small>
       </span>
       </span>
       </label>
       <label class="rk">
-      <input type="radio" name="memory-{{ instance.id }}" value="8"{% if instance.memory == 8 %} checked{% endif %}>
+      <input type="radio" name="memory-{{ instance.id }}" value="8" {% if instance.memory == 8 %}checked{% endif %}>
       <span class="rkf">
       <span class="num">8<small>GB</small>
       </span>
       </span>
       </label>
       <label class="rk">
-      <input type="radio" name="memory-{{ instance.id }}" value="16"{% if instance.memory == 16 %} checked{% endif %}>
+      <input type="radio" name="memory-{{ instance.id }}" value="16" {% if instance.memory == 16 %}checked{% endif %}>
       <span class="rkf">
       <span class="num">16<small>GB</small>
       </span>
@@ -306,7 +341,7 @@
       <section class="zone" aria-label="Instance actions">
       <button class="btn ghost full dlbtn" title="{{ instance.name }}.tar.gz" aria-label="Download {{ instance.name }}.tar.gz">
       <span class="f">
-      <iconify-icon icon="lucide:download" width="14" height="14" aria-hidden="true"></iconify-icon>
+      <iconify-icon icon="lucide:download"></iconify-icon>
       <span class="download-text">Download instance</span>
       <span class="bar">
       </span>
@@ -315,7 +350,7 @@
       <div>
       <button class="btn ghost red full" aria-expanded="false">
       <span class="f">
-      <iconify-icon icon="lucide:trash-2" width="16" height="16" aria-hidden="true"></iconify-icon>Delete instance…</span>
+      <iconify-icon icon="lucide:trash-2"></iconify-icon>Delete instance…</span>
       </button>
       </div>
       </section>

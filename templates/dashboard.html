@@ -1,41 +1,48 @@
-{% extends "base.html" %} {% block title %}Instances{% endblock %} {% block content %}
+{% extends "base.html" %}
+
+{% block title %}Instances{% endblock %}
+
+{% block content %}
 <main id="dashboard">
   <header>
     <h1>Instances</h1>
+
+    <!-- Create new instance -->
     <button
       class="btn"
       commandfor="new-instance"
       command="show-modal"
     >
       <span class="f">
-        <iconify-icon
-          icon="lucide:plus"
-          width="14"
-          height="14"
-          aria-hidden="true"
-        ></iconify-icon>
+        <iconify-icon icon="lucide:plus"></iconify-icon>
         New instance
       </span>
     </button>
   </header>
+
+  <!-- Your instances -->
   <section>
     <header>
       <h2>Yours</h2>
       <span>{{ instances | rejectattr("owner") | list | length }}</span>
     </header>
     <ul>
-      {% for instance in instances | rejectattr("owner") %} {% include "_instance.html" %} {% endfor
-      %}
+      {% for instance in instances | rejectattr("owner") %}
+        {% include "_instance.html" %}
+      {% endfor %}
     </ul>
   </section>
+
+  <!-- Shared instances -->
   <section>
     <header>
       <h2>Shared with you</h2>
       <span>{{ instances | selectattr("owner") | list | length }}</span>
     </header>
     <ul>
-      {% for instance in instances | selectattr("owner") %} {% include "_instance.html" %} {% endfor
-      %}
+      {% for instance in instances | selectattr("owner") %}
+        {% include "_instance.html" %}
+      {% endfor %}
     </ul>
   </section>
 </main>
@@ -49,11 +56,7 @@
     <h2>New instance</h2>
     <label>
       Name
-      <input
-        name="name"
-        required
-        placeholder="Instance name"
-      />
+      <input name="name" required />
     </label>
     <footer>
       <button>Create</button>
