@@ -394,7 +394,7 @@ main {
 .foot a:hover {
   color: var(--ink);
 }
-.head {
+main > header {
   display: flex;
   align-items: center;
   gap: 16px;
@@ -718,20 +718,20 @@ h1 {
 
 /* groups + rows */
 #dashboard {
-  > .head > button {
+  > header > button {
     margin-left: auto;
   }
   section + section {
     margin-top: 36px;
   }
 }
-.ghead {
+#dashboard > section > header {
   display: flex;
   align-items: baseline;
   gap: 10px;
   margin: 0 0 10px 2px;
 }
-.ghead h2 {
+#dashboard > section > header h2 {
   font-family: var(--mono);
   font-weight: 500;
   font-size: 12px;
@@ -740,12 +740,15 @@ h1 {
   color: var(--ink-2);
   margin: 0;
 }
-.ghead .n {
+#dashboard > section > header span {
   font-family: var(--mono);
   font-size: 12px;
   color: var(--ink-3);
 }
-.list {
+#dashboard > section > ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
   background: #fff;
   border: 1px solid var(--line);
   border-radius: 14px;
@@ -1987,7 +1990,7 @@ h1 {
   h1 {
     font-size: 26px;
   }
-  .head {
+  main > header {
     margin-bottom: 24px;
   }
   .row {
@@ -2937,13 +2940,13 @@ h1 {
   transform: translateY(-2px);
 }
 
-[data-list] .list > .draft {
+#dashboard > section > ul > .draft {
   grid-column: 1/-1;
 }
 
 /* D: stacked cards, no chevron. The card itself is the press target for details;
    one compact action sits at a shared right edge. */
-[data-list="d"] .list {
+#dashboard > section > ul {
   display: grid;
   gap: 8px;
   background: none;
@@ -3068,7 +3071,7 @@ h1 {
 }
 /* Cards are pressable plates: a 3px edge says "tap me" with no hover. On press
    the face sinks onto its edge; the edge counter-moves so it stays put (transforms only). */
-[data-list="d"] .list {
+#dashboard > section > ul {
   gap: 11px;
 }
 /* Draft is an unbuilt piece: dashed edge on the card itself, no raised edge yet. */
@@ -4647,7 +4650,7 @@ h1 {
 
 /* Rack list: a chassis with two rails; each instance is a unit mounted between them.
    Power on the left, details in the middle, Open on the right. */
-[data-list="d"] .list {
+#dashboard > section > ul {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   gap: 4px;
@@ -4842,7 +4845,7 @@ h1 {
   opacity: 1;
 }
 @media (max-width: 640px) {
-  [data-list="d"] .list {
+  #dashboard > section > ul {
     padding: 4px 14px;
   }
   [data-list="d"] .row.u:not(.draft) {

@@ -3,7 +3,7 @@
   id="dashboard"
   data-list="d"
 >
-  <div class="head">
+  <header>
     <h1>Instances</h1>
     <button
       class="btn"
@@ -20,42 +20,26 @@
         New instance
       </span>
     </button>
-  </div>
+  </header>
   <section>
-    <div class="ghead">
+    <header>
       <h2>Yours</h2>
-      <span
-        class="n"
-        id="n-own"
-      >
-        {{ instances | rejectattr("owner") | list | length }}
-      </span>
-    </div>
-    <div
-      class="list"
-      id="own"
-    >
+      <span>{{ instances | rejectattr("owner") | list | length }}</span>
+    </header>
+    <ul>
       {% for instance in instances | rejectattr("owner") %} {% include "_instance.html" %} {% endfor
       %}
-    </div>
+    </ul>
   </section>
   <section>
-    <div class="ghead">
+    <header>
       <h2>Shared with you</h2>
-      <span
-        class="n"
-        id="n-shared"
-      >
-        {{ instances | selectattr("owner") | list | length }}
-      </span>
-    </div>
-    <div
-      class="list"
-      id="shared"
-    >
+      <span>{{ instances | selectattr("owner") | list | length }}</span>
+    </header>
+    <ul>
       {% for instance in instances | selectattr("owner") %} {% include "_instance.html" %} {% endfor
       %}
-    </div>
+    </ul>
   </section>
 </main>
 
