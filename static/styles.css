@@ -373,21 +373,21 @@ main {
 #billing {
   --balance: 24.6;
   --credit-amount: 20;
+}
 
-  > a {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    width: fit-content;
-    min-height: 44px;
-    margin: -12px 0 16px;
-    font: 600 14px/1 var(--ui);
-    color: var(--ink-2);
-    text-decoration: none;
+.back-link {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: fit-content;
+  min-height: 44px;
+  margin: -12px 0 16px;
+  font: 600 14px/1 var(--ui);
+  color: var(--ink-2);
+  text-decoration: none;
 
-    &:hover { text-decoration: underline; }
-    > iconify-icon { font-size: 14px; }
-  }
+  &:hover { text-decoration: underline; }
+  > iconify-icon { font-size: 14px; }
 }
 
 /* Billing and Usage: the back link's text lines up with the title below it. */
