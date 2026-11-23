@@ -1339,7 +1339,7 @@ h1 {
   line-height: 18px;
   color: var(--ink-3);
 }
-.err {
+.field-error {
   color: var(--red);
   font-size: 13px;
   margin: 8px 0 0;
@@ -1464,7 +1464,7 @@ h1 {
   color: var(--ink-3);
   text-decoration: line-through;
 }
-.mrow .err,
+.mrow .field-error,
 .mrow .dns {
   grid-column: 1/-1;
   margin: 0 0 10px;
@@ -1834,7 +1834,7 @@ h1 {
 .dmsg:empty {
   display: none;
 }
-.dmsg.err {
+.dmsg.field-error {
   color: var(--red);
 }
 .row.making h3 {
@@ -3284,7 +3284,7 @@ h1 {
   text-transform: uppercase;
   color: var(--ink-2);
 }
-.wbal {
+.wallet-balance {
   display: block;
   font: 600 44px/1 var(--display);
   color: var(--ink);
@@ -3294,7 +3294,7 @@ h1 {
   height: 36px;
   margin-top: 40px;
 }
-.tin {
+.tank-interior {
   position: absolute;
   inset: 0;
   padding: 4px;
@@ -3304,29 +3304,29 @@ h1 {
     inset 0 2px 4px rgba(29, 43, 68, 0.16),
     inset 0 0 0 1px rgba(29, 43, 68, 0.06);
 }
-.tq {
+.tank-levels {
   position: relative;
   height: 100%;
   border-radius: 10px;
   overflow: hidden;
 }
-.tq i {
+.tank-levels i {
   position: absolute;
   inset: 0;
   border-radius: 10px;
   transition: transform 0.7s cubic-bezier(0.3, 0.8, 0.2, 1);
 }
-.tg {
+.projected-level {
   background: repeating-linear-gradient(-45deg, #c9daf7 0 5px, #dfe9fb 5px 10px);
   transform: translateX(calc((min(1, (var(--balance) + var(--credit-amount)) / 150) - 1) * 100%));
 }
-.tf {
+.current-level {
   overflow: hidden;
   background: linear-gradient(#5b95f0, var(--blue));
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35);
   transform: translateX(calc((min(1, var(--balance) / 150) - 1) * 100%));
 }
-.tf::after {
+.current-level::after {
   content: "";
   position: absolute;
   top: 0;
@@ -3346,7 +3346,7 @@ h1 {
     transform: translateX(340%);
   }
 }
-.tmw {
+.threshold-track {
   position: absolute;
   top: -24px;
   bottom: -6px;
@@ -3354,7 +3354,7 @@ h1 {
   right: 4px;
   pointer-events: none;
 }
-.tmark {
+.threshold-marker {
   position: absolute;
   inset: 0;
   transform: translateX(calc(var(--t) * 100%));
@@ -3362,7 +3362,7 @@ h1 {
     transform 0.45s var(--spring),
     opacity 0.2s ease;
 }
-.tmark::before {
+.threshold-marker::before {
   content: "";
   position: absolute;
   left: 0;
@@ -3370,7 +3370,7 @@ h1 {
   bottom: 0;
   border-left: 1.5px dashed var(--ink-2);
 }
-.tmark span {
+.threshold-marker span {
   position: absolute;
   top: 0;
   left: 7px;
@@ -3378,10 +3378,10 @@ h1 {
   font: 500 11.5px/14px var(--mono);
   color: var(--ink-2);
 }
-.tank.auto-off .tmark {
+.tank.auto-off .threshold-marker {
   opacity: 0;
 }
-.tscale {
+.tank-scale {
   display: flex;
   justify-content: space-between;
   margin: 8px 4px 0;
@@ -3392,29 +3392,29 @@ h1 {
     top left/100% 5px no-repeat;
   box-shadow: inset -1px 0 0 transparent;
 }
-.tscale span {
+.tank-scale span {
   display: flex;
   justify-content: center;
   width: 0;
   white-space: nowrap;
 }
-.tscale span:first-child {
+.tank-scale span:first-child {
   justify-content: flex-start;
 }
-.tscale span:last-child {
+.tank-scale span:last-child {
   justify-content: flex-end;
 }
-.bgrid {
+.billing-columns {
   display: grid;
   grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
 }
-.bcol {
+.billing-column {
   display: grid;
   align-content: start;
   gap: 44px;
   padding: 32px;
 }
-.bcol + .bcol {
+.billing-column + .billing-column {
   border-left: 1px solid var(--line);
 }
 .bsec h2 {
@@ -3431,7 +3431,7 @@ h1 {
   margin: 0;
 }
 /* Dial: a ruler with a keycap thumb. */
-.dtop {
+.credit-preview {
   display: flex;
   align-items: baseline;
   gap: 12px;
@@ -3439,11 +3439,11 @@ h1 {
 .damt {
   font: 600 32px/1 var(--display);
 }
-.dafter {
+.projected-total {
   font: 500 13px var(--mono);
   color: var(--ink-3);
 }
-.dafter b {
+.projected-total b {
   font-weight: 600;
   color: var(--blue);
 }
@@ -3528,26 +3528,26 @@ h1 {
   outline: 2px solid var(--blue);
   outline-offset: 3px;
 }
-.druler {
+.slider-ticks {
   height: 7px;
   margin: 2px 14px 0;
   border-right: 1px solid #cdd6e3;
   background: repeating-linear-gradient(90deg, #cdd6e3 0 1px, transparent 1px calc(100% / 18));
 }
-.dends {
+.slider-limits {
   display: flex;
   justify-content: space-between;
   margin: 6px 0 0;
   font: 500 11.5px var(--mono);
   color: var(--ink-3);
 }
-.dact {
+.purchase-actions {
   display: flex;
   align-items: center;
   gap: 14px;
   margin-top: 20px;
 }
-.dact small {
+.purchase-actions small {
   font: 500 12.5px var(--mono);
   color: var(--ink-3);
 }
@@ -3569,13 +3569,13 @@ h1 {
   opacity: 1;
   transform: none;
 }
-.sent {
+.top-up-rule {
   margin: 0;
   font-size: 16px;
   line-height: 46px;
   color: var(--ink);
 }
-.sent.sub {
+.top-up-rule.sub {
   color: var(--ink-2);
 }
 .slot {
@@ -3617,22 +3617,22 @@ h1 {
   border-bottom-color: var(--red);
   color: var(--red);
 }
-.auto .sents {
+.auto .top-up-rules {
   transition: opacity 0.2s ease;
 }
-.auto:has(#au:not(:checked)) .sents {
+.auto:has(#enable-auto-top-up:not(:checked)) .top-up-rules {
   opacity: 0.4;
 }
-.auto .err {
+.auto .field-error {
   margin-top: 4px;
 }
 /* Card: a little physical card on the plan. */
-.cardrow {
+.payment-method {
   display: flex;
   align-items: center;
   gap: 24px;
 }
-.pcard {
+.card-illustration {
   flex: none;
   display: grid;
   grid-template-rows: auto 1fr auto;
@@ -3658,12 +3658,12 @@ h1 {
   background: rgba(255, 255, 255, 0.72);
   box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.4);
 }
-.pnum {
+.card-number {
   align-self: end;
   font: 500 13.5px var(--mono);
   letter-spacing: 0.08em;
 }
-.pfoot {
+.card-details {
   display: flex;
   justify-content: space-between;
   margin-top: 4px;
@@ -3672,21 +3672,21 @@ h1 {
   opacity: 0.85;
 }
 @media (hover: hover) and (pointer: fine) {
-  .cardrow:hover .pcard {
+  .payment-method:hover .card-illustration {
     transform: rotate(0) translateY(-2px);
   }
 }
-.cinfo b {
+.payment-details b {
   display: block;
   font-weight: 600;
 }
-.cinfo small {
+.payment-details small {
   display: block;
   margin-top: 2px;
   font-size: 13px;
   color: var(--ink-3);
 }
-.cinfo .btn {
+.payment-details .btn {
   margin: 6px 0 0 calc(-1 * var(--px));
 }
 /* History: a torn receipt. */
@@ -3709,7 +3709,7 @@ h1 {
     linear-gradient(135deg, #fbfcfe 25%, transparent 25%) -8px 0/16px 16px repeat-x,
     linear-gradient(225deg, #fbfcfe 25%, transparent 25%) -8px 0/16px 16px repeat-x;
 }
-.rtop {
+.receipt > header {
   display: flex;
   justify-content: space-between;
   padding-bottom: 10px;
@@ -3719,12 +3719,12 @@ h1 {
   text-transform: uppercase;
   color: var(--ink-3);
 }
-.hist {
+.receipt ol {
   margin: 0;
   padding: 0;
   list-style: none;
 }
-.hist li {
+.receipt ol li {
   display: grid;
   grid-template-columns: 60px minmax(0, 1fr) auto;
   gap: 12px;
@@ -3732,26 +3732,26 @@ h1 {
   padding: 11px 0;
   font-size: 14px;
 }
-.hist li + li {
+.receipt ol li + li {
   border-top: 1px dashed var(--line);
 }
-.hd {
+.receipt li > :first-child {
   font: 500 12.5px var(--mono);
   color: var(--ink-3);
 }
-.ha {
+.receipt li > strong {
   font: 600 14px var(--mono);
   color: var(--green);
 }
-.hist li.fresh {
+.receipt ol li.fresh {
   animation: rise 0.5s var(--spring);
 }
 @media (prefers-reduced-motion: reduce) {
-  .tq i,
-  .tf::after,
-  .tmark,
-  .pcard,
-  .hist li {
+  .tank-levels i,
+  .current-level::after,
+  .threshold-marker,
+  .card-illustration,
+  .receipt ol li {
     transition: none !important;
     animation: none !important;
   }
@@ -3760,32 +3760,32 @@ h1 {
   .wallet {
     padding: 24px 20px 20px;
   }
-  .wbal {
+  .wallet-balance {
     font-size: 38px;
   }
-  .bgrid {
+  .billing-columns {
     grid-template-columns: 1fr;
   }
-  .bcol {
+  .billing-column {
     padding: 28px 20px;
     gap: 40px;
   }
-  .bcol + .bcol {
+  .billing-column + .billing-column {
     border-left: 0;
     border-top: 1px solid var(--line);
   }
-  .cardrow {
+  .payment-method {
     gap: 20px;
   }
-  .pcard {
+  .card-illustration {
     width: 140px;
     height: 90px;
   }
 }
-.nw {
+.keep-together {
   white-space: nowrap;
 }
-.slot:has(input:placeholder-shown) .cur {
+.slot:has(input:placeholder-shown) .currency-symbol {
   display: none;
 }
 .slot input::placeholder {
@@ -3793,15 +3793,15 @@ h1 {
 }
 
 /* Link subscriptions: one socket per vendor. Unplugged = dashed tile, faded mark. */
-.subs {
+.subscriptions {
   padding: 32px;
   border-top: 1px solid var(--line);
 }
-.subs h2 {
+.subscriptions h2 {
   margin: 0 0 16px;
   font: 600 15px/20px var(--ui);
 }
-.socks {
+.subscriptions > ul {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 12px;
@@ -3810,7 +3810,7 @@ h1 {
   list-style: none;
   align-items: start;
 }
-.sock {
+.subscriptions > ul > li {
   display: grid;
   grid-template-columns: 40px minmax(0, 1fr) auto;
   column-gap: 14px;
@@ -3821,12 +3821,12 @@ h1 {
   border-radius: 14px;
   background: #fff;
 }
-.sock.off {
+.subscriptions > ul > li.disconnected {
   border-style: dashed;
   border-color: #c6d3e8;
   background: #fbfcfe;
 }
-.vlogo {
+.provider-logo {
   display: grid;
   place-items: center;
   width: 40px;
@@ -3837,34 +3837,34 @@ h1 {
     inset 0 0 0 1px var(--line-2),
     0 3px 0 var(--line-2);
 }
-.vlogo iconify-icon[icon="ri:claude-fill"] { color: #d97757; }
-.vlogo iconify-icon[icon="ri:openai-fill"] { color: #0d0d0d; }
-.vlogo iconify-icon {
+.provider-logo iconify-icon[icon="ri:claude-fill"] { color: #d97757; }
+.provider-logo iconify-icon[icon="ri:openai-fill"] { color: #0d0d0d; }
+.provider-logo iconify-icon {
   width: 22px;
   height: 22px;
 }
-.sock.off .vlogo {
+.subscriptions > ul > li.disconnected .provider-logo {
   border: 1.5px dashed #c6d3e8;
   background: none;
   box-shadow: none;
 }
-.sock.off .vlogo iconify-icon {
+.subscriptions > ul > li.disconnected .provider-logo iconify-icon {
   filter: grayscale(1);
   opacity: 0.4;
 }
-.sinfo {
+.provider-details {
   display: grid;
   gap: 2px;
   min-width: 0;
 }
-.sinfo b {
+.provider-details b {
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
   font-weight: 600;
   line-height: 20px;
 }
-.sst {
+.connection-status {
   display: flex;
   align-items: center;
   gap: 6px;
@@ -3874,7 +3874,7 @@ h1 {
   line-height: 18px;
   color: var(--ink-3);
 }
-.sock.on .sst::before {
+.subscriptions > ul > li.connected .connection-status::before {
   content: "";
   flex: none;
   width: 7px;
@@ -3882,24 +3882,24 @@ h1 {
   border-radius: 50%;
   background: var(--green);
 }
-.sock.bad .sst {
+.subscriptions > ul > li.bad .connection-status {
   color: var(--red);
 }
-.sock.bad .sst::before {
+.subscriptions > ul > li.bad .connection-status::before {
   background: var(--red);
 }
-.sa {
+.subscription-actions {
   display: flex;
   align-items: center;
   gap: 2px;
 }
-.sx {
+.connection-guide {
   grid-column: 1/-1;
   margin-top: 12px;
   padding-top: 12px;
   border-top: 1px dashed var(--line-2);
 }
-.sx textarea {
+.connection-guide textarea {
   display: block;
   width: 100%;
   min-height: 72px;
@@ -3910,29 +3910,30 @@ h1 {
   font: 500 13px/1.45 var(--mono);
   resize: vertical;
 }
-.sx textarea:focus {
+.connection-guide textarea:focus {
   outline: 2px solid var(--blue);
   outline-offset: -1px;
 }
-.sx textarea[aria-invalid] {
+.connection-guide textarea[aria-invalid] {
   border-color: var(--red);
 }
-.sxa {
+.guide-actions {
   display: flex;
   align-items: center;
   justify-content: flex-end;
   gap: 8px;
   margin-top: 12px;
 }
-.sx > .sxa:first-child {
+.connection-guide > .guide-actions:first-child {
   margin-top: 0;
 }
-.sxa p {
+.guide-actions p {
   margin: 0 auto 0 0;
   font-size: 14px;
   color: var(--ink-2);
 }
 .steps {
+  counter-reset: guide-step;
   display: grid;
   gap: 16px;
   margin: 0;
@@ -3940,6 +3941,7 @@ h1 {
   list-style: none;
 }
 .steps li {
+  counter-increment: guide-step;
   position: relative;
   display: grid;
   grid-template-columns: 24px minmax(0, 1fr);
@@ -3957,7 +3959,10 @@ h1 {
   border-left-style: solid;
   border-color: #9fd6b5;
 }
-.sn {
+.steps li::after {
+  content: counter(guide-step);
+  grid-column: 1;
+  grid-row: 1;
   display: grid;
   place-items: center;
   width: 24px;
@@ -3972,21 +3977,19 @@ h1 {
     color 0.2s ease,
     box-shadow 0.2s ease;
 }
-.sn svg {
-  width: 12px;
-  height: 12px;
-}
-.steps li.now .sn {
+
+.steps li.now::after {
   background: var(--blue);
   color: #fff;
   box-shadow: 0 2px 0 #1e4fa8;
 }
-.steps li.done .sn {
+.steps li.done::after {
   background: #e3f4ea;
   color: var(--green);
   box-shadow: inset 0 0 0 1.5px #9fd6b5;
 }
-.sb {
+.step-content {
+  grid-column: 2;
   min-width: 0;
 }
 .steps .t {
@@ -4000,7 +4003,7 @@ h1 {
 .steps li:is(.now, .done) .t {
   color: var(--ink);
 }
-.cmd {
+.terminal-command {
   display: flex;
   align-items: center;
   gap: 4px;
@@ -4010,7 +4013,7 @@ h1 {
   background: #f3f6fa;
   box-shadow: inset 0 1px 2px rgba(29, 43, 68, 0.09);
 }
-.cmd code {
+.terminal-command code {
   flex: 1;
   min-width: 0;
   padding: 6px 0;
@@ -4018,10 +4021,10 @@ h1 {
   font: 500 13px/20px var(--mono);
   color: var(--ink);
 }
-.cmd .ok {
+.terminal-command .ok {
   color: var(--green);
 }
-.guide textarea {
+.connection-guide textarea {
   display: block;
   width: 100%;
   min-height: 52px;
@@ -4033,20 +4036,20 @@ h1 {
   font: 500 13px/1.45 var(--mono);
   resize: vertical;
 }
-.guide textarea:focus {
+.connection-guide textarea:focus {
   outline: 2px solid var(--blue);
   outline-offset: -1px;
 }
-.guide textarea[aria-invalid] {
+.connection-guide textarea[aria-invalid] {
   border-color: var(--red);
 }
-.guide .sxa {
+.connection-guide .guide-actions {
   margin-top: 16px;
 }
-.sock.just .vlogo {
+.subscriptions > ul > li.just .provider-logo {
   animation: plugin 0.5s var(--spring);
 }
-.sock.just .sst::before {
+.subscriptions > ul > li.just .connection-status::before {
   animation: blink-on 0.6s ease;
 }
 @keyframes plugin {
@@ -4068,16 +4071,16 @@ h1 {
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .sock.just .vlogo,
-  .sock.just .sst::before {
+  .subscriptions > ul > li.just .provider-logo,
+  .subscriptions > ul > li.just .connection-status::before {
     animation: none;
   }
 }
 @media (max-width: 640px) {
-  .subs {
+  .subscriptions {
     padding: 28px 20px;
   }
-  .socks {
+  .subscriptions > ul {
     grid-template-columns: 1fr;
   }
 }
@@ -4914,16 +4917,16 @@ h1 {
   background: #fff;
   box-shadow: 0 0 0 1px rgba(29, 43, 68, 0.04);
 }
-#billing .bgrid {
+#billing .billing-columns {
   gap: 16px;
 }
-#billing .bcol {
+#billing .billing-column {
   border: 0;
   border-radius: 20px;
   background: #fff;
   box-shadow: 0 0 0 1px rgba(29, 43, 68, 0.04);
 }
-#billing .subs {
+#billing .subscriptions {
   border: 0;
   border-radius: 20px;
   background: #fff;
@@ -5090,7 +5093,7 @@ h1 {
   .psec .mrow > * {
     grid-area: auto;
   }
-  .psec .mrow .err,
+  .psec .mrow .field-error,
   .psec .mrow .dns {
     grid-column: 1/-1;
   }
@@ -5174,14 +5177,14 @@ h1 {
 .rig.built .okey i {
   animation: none;
 }
-.tf::after {
+.current-level::after {
   display: none;
 }
-.sock.just .vlogo {
+.subscriptions > ul > li.just .provider-logo {
   animation: none;
 }
-.pcard,
-.cardrow:hover .pcard {
+.card-illustration,
+.payment-method:hover .card-illustration {
   transform: none;
 }
 
@@ -5419,24 +5422,24 @@ dialog.panel {
     }
   }
 
-  & .err {
+  & .field-error {
     display: none;
   }
 
-  &:has(#au-t:user-invalid) #au-t-error,
-  &:has(#au-a:user-invalid) #au-a-error,
-  &:has(#au-c:user-invalid) #au-c-error {
+  &:has(#top-up-threshold:user-invalid) #threshold-error,
+  &:has(#top-up-amount:user-invalid) #top-up-amount-error,
+  &:has(#monthly-limit:user-invalid) #monthly-limit-error {
     display: block;
   }
 }
 
 /* AI plans: a hidden checkbox opens each connect guide. */
-.sock {
-  &:not(:has(.connect-toggle:checked)) .guide {
+.subscriptions > ul > li {
+  &:not(:has(.connect-toggle:checked)) .connection-guide {
     display: none;
   }
 
-  &:has(.connect-toggle:checked) .sa {
+  &:has(.connect-toggle:checked) .subscription-actions {
     display: none;
   }
 }

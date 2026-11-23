@@ -21,16 +21,16 @@
     <!-- Wallet balance -->
     <section
       class="wallet"
-      aria-labelledby="w-cap"
+      aria-labelledby="balance-heading"
     >
       <span
         class="wcap"
-        id="w-cap"
+        id="balance-heading"
       >
         Balance
       </span>
       <output
-        class="wbal"
+        class="wallet-balance"
         aria-live="polite"
       >
         $24.60
@@ -45,14 +45,14 @@
         aria-hidden="true"
         style="--t: 0.03333333333333333"
       >
-        <div class="tin">
-          <div class="tq">
-            <i class="tg"></i>
-            <i class="tf"></i>
+        <div class="tank-interior">
+          <div class="tank-levels">
+            <i class="projected-level"></i>
+            <i class="current-level"></i>
           </div>
         </div>
-        <div class="tmw">
-          <span class="tmark">
+        <div class="threshold-track">
+          <span class="threshold-marker">
             <span>
               Auto top-up
               <b>$5</b>
@@ -61,7 +61,7 @@
         </div>
       </div>
       <div
-        class="tscale"
+        class="tank-scale"
         aria-hidden="true"
         style="--n: 15"
       >
@@ -71,41 +71,41 @@
         <span>$150</span>
       </div>
     </section>
-    <div class="bgrid">
-      <div class="bcol">
+    <div class="billing-columns">
+      <div class="billing-column">
 
         <!-- Add credits -->
         <section
           class="bsec"
         >
           <h2>Add credits</h2>
-          <div class="dtop">
+          <div class="credit-preview">
             <output
               class="damt"
-              id="d-amt"
-              for="amt"
+              id="selected-amount"
+              for="credit-amount"
             >
               $20
             </output>
-            <span class="dafter">
+            <span class="projected-total">
               +
               <span id="current-credit-balance">$24.60</span>
               =
-              <b id="d-after">$44.60</b>
+              <b id="projected-balance">$44.60</b>
             </span>
           </div>
           <input
             class="range"
             type="range"
-            id="amt"
+            id="credit-amount"
             aria-label="Credit amount"
             oninput="
               const amount = this.valueAsNumber;
-              const balance = Number(document.querySelector('.wbal').textContent.trim().slice(1));
+              const balance = Number(document.querySelector('.wallet-balance').textContent.trim().slice(1));
               this.closest('main').style.setProperty('--credit-amount', amount);
               this.style.setProperty('--p', (amount - 10) / 90);
-              document.getElementById('d-amt').textContent = '$' + amount;
-              document.getElementById('d-after').textContent = '$' + (balance + amount).toFixed(2);
+              document.getElementById('selected-amount').textContent = '$' + amount;
+              document.getElementById('projected-balance').textContent = '$' + (balance + amount).toFixed(2);
               document.getElementById('add-label').textContent = 'Add $' + amount;
             "
             min="10"
@@ -115,23 +115,23 @@
             style="--p: 0.1111111111111111"
           />
           <div
-            class="druler"
+            class="slider-ticks"
             aria-hidden="true"
           ></div>
           <div
-            class="dends"
+            class="slider-limits"
             aria-hidden="true"
           >
             <span>$10</span>
             <span>$100</span>
           </div>
-          <div class="dact">
+          <div class="purchase-actions">
             <button
               class="btn primary"
               type="button"
               onclick="
-                const slider = document.getElementById('amt');
-                const wallet = document.querySelector('.wbal');
+                const slider = document.getElementById('credit-amount');
+                const wallet = document.querySelector('.wallet-balance');
                 const balance = Number(wallet.textContent.trim().slice(1)) + slider.valueAsNumber;
                 const formattedBalance = '$' + balance.toFixed(2);
                 wallet.textContent = formattedBalance;
@@ -142,7 +142,7 @@
                 slider.dispatchEvent(new Event('input'));
               "
             >
-              <span class="f"><span id="add-label">Add $20</span></span>
+              <span class="f" id="add-label">Add $20</span>
             </button>
             <small>Charged to •••• 4242</small>
           </div>
@@ -164,45 +164,45 @@
                 type="checkbox"
                 role="switch"
                 class="switch"
-                id="au"
+                id="enable-auto-top-up"
                 aria-label="Auto top-up"
                 checked=""
               />
               <i><b></b></i>
             </span>
           </div>
-          <div class="sents">
-            <p class="sent">
+          <div class="top-up-rules">
+            <p class="top-up-rule">
               When my balance drops below
-              <span class="nw">
+              <span class="keep-together">
                 <label class="slot">
                   $
                   <input
-                    id="au-t"
+                    id="top-up-threshold"
                     type="number"
                     min="1"
                     max="100"
                     step="1"
                     value="5"
-                    aria-describedby="au-t-error"
+                    aria-describedby="threshold-error"
                     autocomplete="off"
                     aria-label="Top up below this amount"
                   />
                 </label>
                 ,
               </span>
-              <span class="nw">
+              <span class="keep-together">
                 add
                 <label class="slot">
                   $
                   <input
-                    id="au-a"
+                    id="top-up-amount"
                     type="number"
                     min="5"
                     max="500"
                     step="1"
                     value="20"
-                    aria-describedby="au-a-error"
+                    aria-describedby="top-up-amount-error"
                     autocomplete="off"
                     aria-label="Amount to add each time"
                   />
@@ -210,17 +210,17 @@
                 .
               </span>
             </p>
-            <p class="sent sub">
+            <p class="top-up-rule sub">
               Add at most
               <label class="slot">
-                <span class="cur">$</span>
+                <span class="currency-symbol">$</span>
                 <input
-                  id="au-c"
+                  id="monthly-limit"
                   type="number"
                   min="5"
                   max="1000"
                   step="1"
-                  aria-describedby="au-c-error"
+                  aria-describedby="monthly-limit-error"
                   autocomplete="off"
                   placeholder="no limit"
                   aria-label="Monthly top-up limit, optional"
@@ -230,45 +230,45 @@
             </p>
           </div>
           <p
-            class="err"
-            id="au-t-error"
+            class="field-error"
+            id="threshold-error"
           >
             Pick a trigger from $1 to $100.
           </p>
           <p
-            class="err"
-            id="au-a-error"
+            class="field-error"
+            id="top-up-amount-error"
           >
             Add between $5 and $500 each time.
           </p>
           <p
-            class="err"
-            id="au-c-error"
+            class="field-error"
+            id="monthly-limit-error"
           >
             Set a monthly limit from $5 to $1000, or leave it as any.
           </p>
         </section>
       </div>
-      <div class="bcol">
+      <div class="billing-column">
 
         <!-- Payment card -->
         <section
           class="bsec"
         >
           <h2>Payment card</h2>
-          <div class="cardrow">
+          <div class="payment-method">
             <div
-              class="pcard"
+              class="card-illustration"
               aria-hidden="true"
             >
               <span class="chip"></span>
-              <span class="pnum">•••• 4242</span>
-              <span class="pfoot">
+              <span class="card-number">•••• 4242</span>
+              <span class="card-details">
                 <span>08/28</span>
                 <span>VISA</span>
               </span>
             </div>
-            <div class="cinfo">
+            <div class="payment-details">
               <b>Visa ending 4242</b>
               <small>Expires 08/28</small>
               <button class="btn sm ghost tert">
@@ -284,32 +284,30 @@
         >
           <h2>Credit history</h2>
           <div class="receipt">
-            <div class="rtop">
+            <header>
               <span>Credits added</span>
               <span>4</span>
-            </div>
-            <ol
-              class="hist"
-            >
+            </header>
+            <ol>
               <li>
-                <span class="hd">Oct 14</span>
+                <span>Oct 14</span>
                 <span>Auto top-up</span>
-                <span class="ha">+$20.00</span>
+                <strong>+$20.00</strong>
               </li>
               <li>
-                <span class="hd">Sep 30</span>
+                <span>Sep 30</span>
                 <span>Added credits</span>
-                <span class="ha">+$25.00</span>
+                <strong>+$25.00</strong>
               </li>
               <li>
-                <span class="hd">Sep 21</span>
+                <span>Sep 21</span>
                 <span>Auto top-up</span>
-                <span class="ha">+$20.00</span>
+                <strong>+$20.00</strong>
               </li>
               <li>
-                <span class="hd">Sep 3</span>
+                <span>Sep 3</span>
                 <span>Welcome credit</span>
-                <span class="ha">+$3.00</span>
+                <strong>+$3.00</strong>
               </li>
             </ol>
           </div>
@@ -319,24 +317,22 @@
 
     <!-- Link subscriptions -->
     <section
-      class="subs"
+      class="subscriptions"
     >
       <h2>Link subscriptions</h2>
-      <ul
-        class="socks"
-      >
-        <li class="sock on">
+      <ul>
+        <li class="connected">
           <span
-            class="vlogo"
+            class="provider-logo"
             aria-hidden="true"
           >
             <iconify-icon icon="ri:claude-fill" height="22" aria-hidden="true"></iconify-icon>
           </span>
-          <div class="sinfo">
+          <div class="provider-details">
             <b>Claude Code</b>
-            <span class="sst">Max plan</span>
+            <span class="connection-status">Max plan</span>
           </div>
-          <div class="sa">
+          <div class="subscription-actions">
             <button
               class="tert icon"
               title="Replace sign-in"
@@ -353,7 +349,7 @@
             </button>
           </div>
         </li>
-        <li class="sock off">
+        <li class="disconnected">
           <input
             class="connect-toggle"
             type="checkbox"
@@ -361,16 +357,16 @@
             hidden
           />
           <span
-            class="vlogo"
+            class="provider-logo"
             aria-hidden="true"
           >
             <iconify-icon icon="ri:openai-fill" height="22" aria-hidden="true"></iconify-icon>
           </span>
-          <div class="sinfo">
+          <div class="provider-details">
             <b>Codex</b>
-            <span class="sst">Not connected</span>
+            <span class="connection-status">Not connected</span>
           </div>
-          <div class="sa">
+          <div class="subscription-actions">
             <label
               class="btn sm"
               for="connect-codex"
@@ -381,18 +377,12 @@
               </span>
             </label>
           </div>
-          <div class="sx guide">
+          <div class="connection-guide">
             <ol class="steps">
               <li class="now">
-                <span
-                  class="sn"
-                  aria-hidden="true"
-                >
-                  1
-                </span>
-                <div class="sb">
+                <div class="step-content">
                   <span class="t">Run this in a terminal</span>
-                  <div class="cmd">
+                  <div class="terminal-command">
                     <code>codex login &amp;&amp; cat ~/.codex/auth.json</code>
                     <button
                       class="tert icon"
@@ -408,30 +398,18 @@
                 </div>
               </li>
               <li>
-                <span
-                  class="sn"
-                  aria-hidden="true"
-                >
-                  2
-                </span>
-                <div class="sb"><span class="t">Sign in when your browser opens</span></div>
+                <div class="step-content"><span class="t">Sign in when your browser opens</span></div>
               </li>
               <li>
-                <span
-                  class="sn"
-                  aria-hidden="true"
-                >
-                  3
-                </span>
-                <div class="sb">
+                <div class="step-content">
                   <label
                     class="t"
-                    for="sx-codex"
+                    for="codex-credentials"
                   >
                     Paste what it prints
                   </label>
                   <textarea
-                    id="sx-codex"
+                    id="codex-credentials"
                     rows="2"
                     spellcheck="false"
                     autocapitalize="off"
@@ -441,7 +419,7 @@
                 </div>
               </li>
             </ol>
-            <div class="sxa">
+            <div class="guide-actions">
               <label
                 class="btn sm ghost tert"
                 for="connect-codex"
@@ -454,7 +432,7 @@
                 onclick="
                   navigator.clipboard
                     .readText()
-                    .then((text) => (document.getElementById('sx-codex').value = text))
+                    .then((text) => (document.getElementById('codex-credentials').value = text))
                 "
               >
                 <span class="f">Paste</span>
