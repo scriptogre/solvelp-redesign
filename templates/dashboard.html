@@ -11,7 +11,12 @@
       data-new
     >
       <span class="f">
-        <iconify-icon icon="lucide:plus" width="14" height="14" aria-hidden="true"></iconify-icon>
+        <iconify-icon
+          icon="lucide:plus"
+          width="14"
+          height="14"
+          aria-hidden="true"
+        ></iconify-icon>
         New instance
       </span>
     </button>
@@ -33,9 +38,8 @@
       class="list"
       id="own"
     >
-      {% for instance in instances | rejectattr("owner") %}
-        {% include "_instance.html" %}
-      {% endfor %}
+      {% for instance in instances | rejectattr("owner") %} {% include "_instance.html" %} {% endfor
+      %}
     </div>
   </section>
   <section
@@ -60,28 +64,4 @@
     </div>
   </section>
 </main>
-
-<div
-  class="scrim"
-  id="scrim"
-></div>
-<aside
-  class="panel"
-  id="panel"
-  role="dialog"
-  aria-modal="true"
-  aria-labelledby="p-name"
-  hidden
-></aside>
-<div
-  class="sr"
-  id="live"
-  aria-live="polite"
-></div>
-<div
-  class="toast"
-  id="toast"
-  role="status"
-  aria-live="polite"
-></div>
 {% endblock %}
