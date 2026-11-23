@@ -5363,3 +5363,20 @@ a.btn {
     transform: none;
   }
 }
+/* Instance side panel: a native popover pinned to the right edge. */
+.panel[popover] {
+  inset: 0 0 0 auto;
+  height: auto;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.panel[popover]:not(:popover-open) {
+  display: none;
+}
+.panel[popover]:popover-open {
+  transform: none;
+}
+.panel[popover]::backdrop {
+  background: rgba(29, 43, 68, 0.26);
+}
