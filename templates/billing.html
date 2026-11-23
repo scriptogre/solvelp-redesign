@@ -89,7 +89,7 @@
             </output>
             <span class="dafter">
               +
-              <span>$24.60</span>
+              <span id="current-credit-balance">$24.60</span>
               =
               <b id="d-after">$44.60</b>
             </span>
@@ -98,11 +98,14 @@
             class="range"
             type="range"
             id="amt"
+            aria-label="Credit amount"
             oninput="
-              const amount = +this.value;
+              const amount = this.valueAsNumber;
+              const balance = Number(document.querySelector('.wbal').textContent.trim().slice(1));
+              document.querySelector('.tank').style.setProperty('--g', Math.min(1, (balance + amount) / 150));
               this.style.setProperty('--p', (amount - 10) / 90);
               document.getElementById('d-amt').textContent = '$' + amount;
-              document.getElementById('d-after').textContent = '$' + (24.6 + amount).toFixed(2);
+              document.getElementById('d-after').textContent = '$' + (balance + amount).toFixed(2);
               document.getElementById('add-label').textContent = 'Add $' + amount;
             "
             min="10"
@@ -123,7 +126,22 @@
             <span>$100</span>
           </div>
           <div class="dact">
-            <button class="btn primary">
+            <button
+              class="btn primary"
+              type="button"
+              onclick="
+                const slider = document.getElementById('amt');
+                const wallet = document.querySelector('.wbal');
+                const balance = Number(wallet.textContent.trim().slice(1)) + slider.valueAsNumber;
+                const formattedBalance = '$' + balance.toFixed(2);
+                wallet.textContent = formattedBalance;
+                document.getElementById('current-credit-balance').textContent = formattedBalance;
+                document.querySelector('.tank').style.setProperty('--b', Math.min(1, balance / 150));
+                document.querySelector('.wallet .msub').textContent =
+                  '≈ ' + Math.floor(balance / 0.68) + ' days at $0.68/day';
+                slider.dispatchEvent(new Event('input'));
+              "
+            >
               <span class="f"><span id="add-label">Add $20</span></span>
             </button>
             <small>Charged to •••• 4242</small>
@@ -147,6 +165,7 @@
                 role="switch"
                 class="switch"
                 id="au"
+                aria-label="Auto top-up"
                 checked=""
               />
               <i><b></b></i>
