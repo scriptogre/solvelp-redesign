@@ -43,29 +43,20 @@
 <dialog
   id="new-instance"
   closedby="any"
-  aria-labelledby="new-instance-title"
+  aria-label="New instance"
 >
   <form method="dialog">
-    <h2 id="new-instance-title">New instance</h2>
+    <h2>New instance</h2>
     <label>
       Name
       <input
         name="name"
         required
-        autocomplete="off"
-        placeholder="Instance name"
       />
     </label>
     <footer>
-      <button
-        class="btn sm ghost tert"
-        type="button"
-        commandfor="new-instance"
-        command="close"
-      >
-        <span class="f">Cancel</span>
-      </button>
-      <button class="btn sm primary"><span class="f">Create</span></button>
+      <button>Create</button>
+      <button formnovalidate>Cancel</button>
     </footer>
   </form>
 </dialog>
