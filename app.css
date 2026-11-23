@@ -217,16 +217,16 @@ html {
   }
 }
 .acct:active .coin i,
-#acct[aria-expanded="true"] .coin i {
+#acct:has(+ :popover-open) .coin i {
   transform: translateY(2px);
   transition-duration: var(--press);
 }
-#acct[aria-expanded="true"] .coin i {
+#acct:has(+ :popover-open) .coin i {
   box-shadow:
     inset 0 0 0 1.5px var(--blue),
     inset 0 1px 0 #fff;
 }
-#acct[aria-expanded="true"] b {
+#acct:has(+ :popover-open) b {
   color: var(--ink);
 }
 .avatar {
@@ -243,11 +243,13 @@ html {
 }
 /* menu: a white plate with the same 3px edge as the keys */
 .acctmenu {
-  position: absolute;
-  right: 0;
-  top: calc(100% + 8px);
-  z-index: 30;
+  /* The popover sits in the top layer, so it anchors to its button. */
+  inset: auto;
+  margin: 8px 0 0;
+  top: anchor(bottom);
+  right: anchor(right);
   width: 256px;
+  border: 0;
   display: grid;
   gap: 2px;
   padding: 8px;
@@ -272,7 +274,7 @@ html {
     transform: translateY(-4px);
   }
 }
-.acctmenu[hidden] {
+.acctmenu:not(:popover-open) {
   display: none;
 }
 .mhead {

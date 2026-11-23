@@ -39,10 +39,7 @@
         <div class="acctwrap">
           <button
             class="acct"
-            id="acct"
-            aria-haspopup="menu"
-            aria-expanded="false"
-            aria-controls="acctmenu"
+            id="acct" popovertarget="acctmenu"
             aria-label="Account menu, balance $24.60"
           >
             <b>$24.60</b>
@@ -55,10 +52,7 @@
           </button>
           <div
             class="acctmenu"
-            id="acctmenu"
-            role="menu"
-            aria-labelledby="acct"
-            hidden
+            id="acctmenu" popover
           >
             <div
               class="mhead head-plate"
@@ -74,9 +68,7 @@
               </span>
             </div>
             <a
-              role="menuitem"
               href="billing.html"
-              tabindex="-1"
             >
               <svg
                 width="16"
@@ -100,9 +92,7 @@
               Billing
             </a>
             <a
-              role="menuitem"
               href="usage.html"
-              tabindex="-1"
             >
               <svg
                 width="16"
@@ -120,12 +110,9 @@
             </a>
             <div
               class="msep"
-              role="separator"
             ></div>
             <a
-              role="menuitem"
               href="landing.html"
-              tabindex="-1"
               class="out"
             >
               <svg

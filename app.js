@@ -1164,46 +1164,6 @@ document.addEventListener('input', (ev) => {
     $('#m-dns').hidden = !cu;
   }
 });
-/* Account menu: avatar button toggles it; arrows move, Escape closes. */
-const acct = $('#acct'),
-  menu = $('#acctmenu'),
-  items = () => [...menu.querySelectorAll('[role=menuitem]')];
-function setMenu(open, focusFirst) {
-  menu.hidden = !open;
-  acct.setAttribute('aria-expanded', open);
-  if (open && focusFirst) items()[0].focus();
-}
-acct.addEventListener('click', () => setMenu(menu.hidden, true));
-document.addEventListener('pointerdown', (ev) => {
-  if (!menu.hidden && !ev.target.closest('.acctwrap')) setMenu(false);
-});
-document.addEventListener(
-  'keydown',
-  (ev) => {
-    if (menu.hidden) return;
-    const l = items(),
-      i = l.indexOf(document.activeElement);
-    if (ev.key === 'Escape') {
-      ev.preventDefault();
-      ev.stopImmediatePropagation();
-      setMenu(false);
-      acct.focus();
-    } else if (ev.key === 'ArrowDown') {
-      ev.preventDefault();
-      l[(i + 1) % l.length].focus();
-    } else if (ev.key === 'ArrowUp') {
-      ev.preventDefault();
-      l[(i - 1 + l.length) % l.length].focus();
-    } else if (ev.key === 'Home') {
-      ev.preventDefault();
-      l[0].focus();
-    } else if (ev.key === 'End') {
-      ev.preventDefault();
-      l.at(-1).focus();
-    } else if (ev.key === 'Tab') setMenu(false);
-  },
-  true,
-);
 document.addEventListener('keydown', (ev) => {
   if (ev.target.id === 'rn') {
     if (ev.key === 'Enter') {
