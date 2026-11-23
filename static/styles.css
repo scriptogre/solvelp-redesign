@@ -5237,3 +5237,129 @@ label.pwr > input {
 #account-button {
   anchor-name: --account-button;
 }
+
+/* Sign-in page */
+
+a.btn {
+  text-decoration: none;
+}
+
+.bk {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: var(--w, 150px);
+  height: 26px;
+  border-radius: 6px;
+  background: var(--c);
+  box-shadow:
+    inset 0 -4px 0 rgba(29, 43, 68, 0.14),
+    inset 0 1px 0 rgba(255, 255, 255, 0.35);
+  transform: translateX(var(--x, 0)) rotate(var(--r, 0deg));
+  font: 600 13px/1 var(--mono);
+  color: var(--ink-3);
+}
+
+.bk::before {
+  content: "";
+  position: absolute;
+  left: 8px;
+  right: 8px;
+  top: -5px;
+  height: 7px;
+  background: radial-gradient(circle at 5px 5px, var(--c) 4.5px, transparent 5px) 0 0/16px 7px
+    repeat-x;
+}
+
+.bk.q {
+  background: #f6f8fb;
+  box-shadow: none;
+  border: 1.5px dashed #b8c3d3;
+}
+
+.bk.q::before {
+  display: none;
+}
+
+.drop {
+  position: relative;
+  display: flex;
+  gap: 6px;
+  width: max-content;
+  margin: 0 auto;
+  padding-top: 60px;
+}
+
+.drop .slot {
+  background: transparent;
+}
+
+.drop .fly {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  z-index: 1;
+  animation: fall 0.8s var(--spring) 0.5s backwards;
+}
+
+/* Sign in */
+.auth {
+  display: grid;
+  place-items: center;
+  min-height: calc(100vh - 61px);
+  padding: 48px 16px;
+}
+
+.authcard {
+  width: min(100%, 400px);
+  overflow: hidden;
+  border-radius: 18px;
+  background: #fff;
+  box-shadow:
+    0 0 0 1px var(--line-2),
+    0 4px 0 var(--line-2),
+    0 32px 48px -24px rgba(29, 43, 68, 0.26);
+}
+
+.ahead {
+  display: grid;
+  place-items: end center;
+  height: 128px;
+  padding-bottom: 24px;
+}
+
+.ahead .drop {
+  padding-top: 0;
+}
+
+.abody {
+  padding: 32px 32px 28px;
+  text-align: center;
+}
+
+.abody h1 {
+  margin: 0 0 6px;
+  font: 600 26px/1.15 var(--display);
+}
+
+.abody > p {
+  margin: 0 0 28px;
+  color: var(--ink-2);
+}
+
+#stories label:has(input:focus-visible) .f::before {
+  opacity: 1;
+}
+
+@keyframes fall {
+  0% {
+    opacity: 0;
+    transform: translateY(-56px);
+  }
+  40% {
+    opacity: 1;
+  }
+  100% {
+    transform: none;
+  }
+}
