@@ -3,7 +3,7 @@
 {% block title %}Billing{% endblock %}
 
 {% block content %}
-<main id="billing">
+<main id="billing" style="--balance: 24.6; --credit-amount: 20">
   <a
     class="btn tert sm back"
     href="dashboard.html"
@@ -43,7 +43,7 @@
       <div
         class="tank"
         aria-hidden="true"
-        style="--b: 0.164; --g: 0.29733333333333334; --t: 0.03333333333333333"
+        style="--t: 0.03333333333333333"
       >
         <div class="tin">
           <div class="tq">
@@ -102,7 +102,7 @@
             oninput="
               const amount = this.valueAsNumber;
               const balance = Number(document.querySelector('.wbal').textContent.trim().slice(1));
-              document.querySelector('.tank').style.setProperty('--g', Math.min(1, (balance + amount) / 150));
+              this.closest('main').style.setProperty('--credit-amount', amount);
               this.style.setProperty('--p', (amount - 10) / 90);
               document.getElementById('d-amt').textContent = '$' + amount;
               document.getElementById('d-after').textContent = '$' + (balance + amount).toFixed(2);
@@ -136,7 +136,7 @@
                 const formattedBalance = '$' + balance.toFixed(2);
                 wallet.textContent = formattedBalance;
                 document.getElementById('current-credit-balance').textContent = formattedBalance;
-                document.querySelector('.tank').style.setProperty('--b', Math.min(1, balance / 150));
+                this.closest('main').style.setProperty('--balance', balance);
                 document.querySelector('.wallet .msub').textContent =
                   '≈ ' + Math.floor(balance / 0.68) + ' days at $0.68/day';
                 slider.dispatchEvent(new Event('input'));

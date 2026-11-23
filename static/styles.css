@@ -3333,13 +3333,13 @@ h1 {
 }
 .tg {
   background: repeating-linear-gradient(-45deg, #c9daf7 0 5px, #dfe9fb 5px 10px);
-  transform: translateX(calc((var(--g) - 1) * 100%));
+  transform: translateX(calc((min(1, (var(--balance) + var(--credit-amount)) / 150) - 1) * 100%));
 }
 .tf {
   overflow: hidden;
   background: linear-gradient(#5b95f0, var(--blue));
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35);
-  transform: translateX(calc((var(--b) - 1) * 100%));
+  transform: translateX(calc((min(1, var(--balance) / 150) - 1) * 100%));
 }
 .tf::after {
   content: "";
