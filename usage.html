@@ -1,0 +1,356 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1"
+    />
+    <title>Usage · Solveit</title>
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 22'%3E%3Crect x='1.5' y='1.5' width='19' height='19' rx='5.5' fill='%23EAF1FC' stroke='%232F6FDB' stroke-width='1.6'/%3E%3Cpath d='M6.5 11.2l3 3 6-6.4' fill='none' stroke='%232F6FDB' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"
+    />
+    <link
+      rel="preconnect"
+      href="https://fonts.googleapis.com"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Figtree:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="app.css"
+    />
+  </head>
+  <body ontouchstart="">
+    <header class="top">
+      <div class="top-in">
+        <a
+          class="logo"
+          href="dashboard.html"
+          aria-label="Solveit home"
+        >
+          <svg
+            class="mark"
+            width="22"
+            height="22"
+            viewBox="0 0 22 22"
+            aria-hidden="true"
+          >
+            <rect
+              x="1.5"
+              y="1.5"
+              width="19"
+              height="19"
+              rx="5.5"
+              fill="#EAF1FC"
+              stroke="#2F6FDB"
+              stroke-width="1.5"
+            />
+            <path
+              d="M6.5 11.2l3 3 6-6.4"
+              fill="none"
+              stroke="#2F6FDB"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+          </svg>
+          <span class="wm">Solveit</span>
+        </a>
+        <div class="sp"></div>
+        <div class="acctwrap">
+          <button
+            class="acct"
+            id="acct"
+            aria-haspopup="menu"
+            aria-expanded="false"
+            aria-controls="acctmenu"
+            aria-label="Account menu, balance $24.60"
+          >
+            <b>$24.60</b>
+            <span
+              class="coin"
+              aria-hidden="true"
+            >
+              <i>CT</i>
+            </span>
+          </button>
+          <div
+            class="acctmenu"
+            id="acctmenu"
+            role="menu"
+            aria-labelledby="acct"
+            hidden
+          >
+            <div
+              class="mhead head-plate"
+              aria-hidden="true"
+            >
+              <span class="avatar lift">CT</span>
+              <span class="mid">
+                <span>chris@example.com</span>
+                <small>
+                  Balance
+                  <b>$24.60</b>
+                </small>
+              </span>
+            </div>
+            <a
+              role="menuitem"
+              href="billing.html"
+              tabindex="-1"
+            >
+              <svg
+                width="16"
+                height="16"
+                viewBox="0 0 16 16"
+                aria-hidden="true"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.5"
+                stroke-linejoin="round"
+              >
+                <rect
+                  x="1.8"
+                  y="3.5"
+                  width="12.4"
+                  height="9"
+                  rx="2"
+                />
+                <path d="M1.8 6.5h12.4M4.5 10h2.5" />
+              </svg>
+              Billing
+            </a>
+            <a
+              role="menuitem"
+              href="usage.html"
+              tabindex="-1"
+            >
+              <svg
+                width="16"
+                height="16"
+                viewBox="0 0 16 16"
+                aria-hidden="true"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.5"
+                stroke-linecap="round"
+              >
+                <path d="M2.5 13.5h11M4.5 11V8M8 11V4M11.5 11V6.5" />
+              </svg>
+              Usage
+            </a>
+            <div
+              class="msep"
+              role="separator"
+            ></div>
+            <a
+              role="menuitem"
+              href="landing.html"
+              tabindex="-1"
+              class="out"
+            >
+              <svg
+                width="16"
+                height="16"
+                viewBox="0 0 16 16"
+                aria-hidden="true"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.5"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path
+                  d="M6.5 2.5h-3a1 1 0 0 0-1 1v9a1 1 0 0 0 1 1h3M10.5 11 13.5 8l-3-3M13.5 8H6"
+                />
+              </svg>
+              Sign out
+            </a>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main id="usage">
+      <a
+        class="btn tert sm back"
+        href="dashboard.html"
+      >
+        <span class="f">
+          <svg
+            width="14"
+            height="14"
+            viewBox="0 0 16 16"
+            aria-hidden="true"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="M13 8H3M7 4 3 8l4 4" />
+          </svg>
+          Instances
+        </span>
+      </a>
+      <div class="head">
+        <h1
+          id="u-h"
+          tabindex="-1"
+        >
+          Usage
+        </h1>
+      </div>
+      <div class="sheet">
+        <section
+          class="meter"
+          aria-label="This month"
+        >
+          <div>
+            <span class="wcap">Spent in October</span>
+            <span
+              class="mbig"
+              id="u-tot"
+            ></span>
+            <span
+              class="msub"
+              id="u-avg"
+            ></span>
+          </div>
+          <div class="runway">
+            <p id="u-run"></p>
+            <ol
+              class="ways"
+              id="u-ways"
+              aria-hidden="true"
+            ></ol>
+            <div
+              class="dim"
+              id="u-dim"
+              aria-hidden="true"
+            >
+              <span></span>
+            </div>
+            <div
+              class="wlegs"
+              aria-hidden="true"
+            >
+              <span>Today</span>
+              <span id="u-end"></span>
+            </div>
+          </div>
+        </section>
+        <section
+          class="usec"
+          aria-labelledby="ud-h"
+        >
+          <div class="uh">
+            <h2 id="ud-h">Daily spend</h2>
+            <fieldset class="rf">
+              <legend class="sr">Show</legend>
+              <label>
+                <input
+                  type="radio"
+                  name="rf"
+                  id="rf-all"
+                  checked
+                />
+                All
+              </label>
+              <label class="compute">
+                <input
+                  type="radio"
+                  name="rf"
+                  id="rf-compute"
+                />
+                <span class="key"></span>
+                Compute
+                <b id="t-compute"></b>
+              </label>
+              <label class="ai">
+                <input
+                  type="radio"
+                  name="rf"
+                  id="rf-ai"
+                />
+                <span class="key"></span>
+                AI
+                <b id="t-ai"></b>
+              </label>
+              <label class="storage">
+                <input
+                  type="radio"
+                  name="rf"
+                  id="rf-storage"
+                />
+                <span class="key"></span>
+                Storage
+                <b id="t-storage"></b>
+              </label>
+            </fieldset>
+          </div>
+          <div class="chart">
+            <ol
+              class="days"
+              id="u-days"
+            ></ol>
+            <i
+              class="avg"
+              id="u-avgl"
+              aria-hidden="true"
+            >
+              <span></span>
+            </i>
+          </div>
+          <div
+            class="xax"
+            aria-hidden="true"
+          >
+            <span class="wide">Sep 20</span>
+            <span class="wide">Sep 27</span>
+            <span>Oct 4</span>
+            <span>Oct 11</span>
+            <span>Today</span>
+          </div>
+        </section>
+        <section
+          class="usec"
+          aria-labelledby="ui-h"
+        >
+          <div class="uh"><h2 id="ui-h">By instance</h2></div>
+          <ol
+            class="planks"
+            id="u-inst"
+          ></ol>
+        </section>
+      </div>
+    </main>
+
+    <footer class="foot">
+      <nav aria-label="Solveit">
+        <a href="landing.html">About Solveit</a>
+        <a href="terms.html">Terms</a>
+        <a href="privacy.html">Privacy</a>
+      </nav>
+    </footer>
+
+    <div
+      class="sr"
+      id="live"
+      aria-live="polite"
+    ></div>
+    <div
+      class="toast"
+      id="toast"
+      role="status"
+      aria-live="polite"
+    ></div>
+
+    <script src="app.js"></script>
+  </body>
+</html>

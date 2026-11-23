@@ -1,0 +1,687 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1"
+    />
+    <title>Instances · Solveit</title>
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 22'%3E%3Crect x='1.5' y='1.5' width='19' height='19' rx='5.5' fill='%23EAF1FC' stroke='%232F6FDB' stroke-width='1.6'/%3E%3Cpath d='M6.5 11.2l3 3 6-6.4' fill='none' stroke='%232F6FDB' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"
+    />
+    <link
+      rel="preconnect"
+      href="https://fonts.googleapis.com"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Figtree:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="app.css"
+    />
+  </head>
+  <body ontouchstart="">
+    <header class="top">
+      <div class="top-in">
+        <a
+          class="logo"
+          href="dashboard.html"
+          aria-label="Solveit home"
+        >
+          <svg
+            class="mark"
+            width="22"
+            height="22"
+            viewBox="0 0 22 22"
+            aria-hidden="true"
+          >
+            <rect
+              x="1.5"
+              y="1.5"
+              width="19"
+              height="19"
+              rx="5.5"
+              fill="#EAF1FC"
+              stroke="#2F6FDB"
+              stroke-width="1.5"
+            />
+            <path
+              d="M6.5 11.2l3 3 6-6.4"
+              fill="none"
+              stroke="#2F6FDB"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+          </svg>
+          <span class="wm">Solveit</span>
+        </a>
+        <div class="sp"></div>
+        <div class="acctwrap">
+          <button
+            class="acct"
+            id="acct"
+            aria-haspopup="menu"
+            aria-expanded="false"
+            aria-controls="acctmenu"
+            aria-label="Account menu, balance $24.60"
+          >
+            <b>$24.60</b>
+            <span
+              class="coin"
+              aria-hidden="true"
+            >
+              <i>CT</i>
+            </span>
+          </button>
+          <div
+            class="acctmenu"
+            id="acctmenu"
+            role="menu"
+            aria-labelledby="acct"
+            hidden
+          >
+            <div
+              class="mhead head-plate"
+              aria-hidden="true"
+            >
+              <span class="avatar lift">CT</span>
+              <span class="mid">
+                <span>chris@example.com</span>
+                <small>
+                  Balance
+                  <b>$24.60</b>
+                </small>
+              </span>
+            </div>
+            <a
+              role="menuitem"
+              href="billing.html"
+              tabindex="-1"
+            >
+              <svg
+                width="16"
+                height="16"
+                viewBox="0 0 16 16"
+                aria-hidden="true"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.5"
+                stroke-linejoin="round"
+              >
+                <rect
+                  x="1.8"
+                  y="3.5"
+                  width="12.4"
+                  height="9"
+                  rx="2"
+                />
+                <path d="M1.8 6.5h12.4M4.5 10h2.5" />
+              </svg>
+              Billing
+            </a>
+            <a
+              role="menuitem"
+              href="usage.html"
+              tabindex="-1"
+            >
+              <svg
+                width="16"
+                height="16"
+                viewBox="0 0 16 16"
+                aria-hidden="true"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.5"
+                stroke-linecap="round"
+              >
+                <path d="M2.5 13.5h11M4.5 11V8M8 11V4M11.5 11V6.5" />
+              </svg>
+              Usage
+            </a>
+            <div
+              class="msep"
+              role="separator"
+            ></div>
+            <a
+              role="menuitem"
+              href="landing.html"
+              tabindex="-1"
+              class="out"
+            >
+              <svg
+                width="16"
+                height="16"
+                viewBox="0 0 16 16"
+                aria-hidden="true"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.5"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path
+                  d="M6.5 2.5h-3a1 1 0 0 0-1 1v9a1 1 0 0 0 1 1h3M10.5 11 13.5 8l-3-3M13.5 8H6"
+                />
+              </svg>
+              Sign out
+            </a>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main
+      id="dash"
+      data-list="d"
+    >
+      <div class="head">
+        <h1 tabindex="-1">Instances</h1>
+        <div class="sp"></div>
+        <button
+          class="btn"
+          data-new
+        >
+          <span class="f">
+            <svg
+              width="14"
+              height="14"
+              viewBox="0 0 14 14"
+              aria-hidden="true"
+            >
+              <path
+                d="M7 1v12M1 7h12"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+              />
+            </svg>
+            New instance
+          </span>
+        </button>
+      </div>
+      <section
+        class="group"
+        aria-labelledby="g-own"
+      >
+        <div class="ghead">
+          <h2 id="g-own">Yours</h2>
+          <span
+            class="n"
+            id="n-own"
+          >
+            3
+          </span>
+        </div>
+        <div
+          class="list"
+          id="own"
+        >
+          <div
+            class="row u"
+            data-id="1"
+            data-state="running"
+            tabindex="-1"
+          >
+            <span class="pl"></span>
+            <label class="pwr"><input type="checkbox" aria-label="Power thesis-analysis" checked>
+              <span class="hit"></span>
+              <span class="tip">Turn off</span>
+              <i>
+                <b class="led"></b>
+                <svg
+                  width="18"
+                  height="18"
+                  viewBox="0 0 16 16"
+                  aria-hidden="true"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.6"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="M8 2v5.5"></path>
+                  <path d="M4.6 4.3a5 5 0 1 0 6.8 0"></path>
+                </svg>
+              </i>
+            </label>
+            <button
+              class="rinfo"
+              data-manage=""
+              aria-label="Details for thesis-analysis"
+            >
+              <span class="nm">thesis-analysis</span>
+              <span class="sub"><span class="on">Running</span><span class="off">Stopped</span> · 12 min ago</span>
+            </button>
+            <span class="rkey"><button
+                class="okey life"
+                data-open=""
+                aria-label="Open thesis-analysis"
+              >
+                <i>
+                  <svg
+                    width="16"
+                    height="16"
+                    viewBox="0 0 16 16"
+                    aria-hidden="true"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.6"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <path d="M9.5 2.5h2.5a1.5 1.5 0 0 1 1.5 1.5v8a1.5 1.5 0 0 1-1.5 1.5H9.5"></path>
+                    <path d="M2.5 8h7.5M7 5l3 3-3 3"></path>
+                  </svg>
+                </i>
+              </button><button
+                class="okey plan"
+                disabled=""
+                aria-label="Open thesis-analysis (turn it on first)"
+              >
+                <i><span class="fill"></span>
+                  <svg
+                    width="16"
+                    height="16"
+                    viewBox="0 0 16 16"
+                    aria-hidden="true"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.6"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <path d="M9.5 2.5h2.5a1.5 1.5 0 0 1 1.5 1.5v8a1.5 1.5 0 0 1-1.5 1.5H9.5"></path>
+                    <path d="M2.5 8h7.5M7 5l3 3-3 3"></path>
+                  </svg>
+                </i>
+              </button>
+            </span>
+          </div>
+          <div
+            class="row u"
+            data-id="2"
+            data-state="stopped"
+            tabindex="-1"
+          >
+            <span class="pl"></span>
+            <label class="pwr"><input type="checkbox" aria-label="Power personal">
+              <span class="hit"></span>
+              <span class="tip">Turn on</span>
+              <i>
+                <b class="led"></b>
+                <svg
+                  width="18"
+                  height="18"
+                  viewBox="0 0 16 16"
+                  aria-hidden="true"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.6"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="M8 2v5.5"></path>
+                  <path d="M4.6 4.3a5 5 0 1 0 6.8 0"></path>
+                </svg>
+              </i>
+            </label>
+            <button
+              class="rinfo"
+              data-manage=""
+              aria-label="Details for personal"
+            >
+              <span class="nm">personal</span>
+              <span class="sub"><span class="on">Running</span><span class="off">Stopped</span> · yesterday</span>
+            </button>
+            <span class="rkey"><button
+                class="okey life"
+                data-open=""
+                aria-label="Open personal"
+              >
+                <i>
+                  <svg
+                    width="16"
+                    height="16"
+                    viewBox="0 0 16 16"
+                    aria-hidden="true"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.6"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <path d="M9.5 2.5h2.5a1.5 1.5 0 0 1 1.5 1.5v8a1.5 1.5 0 0 1-1.5 1.5H9.5"></path>
+                    <path d="M2.5 8h7.5M7 5l3 3-3 3"></path>
+                  </svg>
+                </i>
+              </button><button
+                class="okey plan"
+                disabled=""
+                aria-label="Open personal (turn it on first)"
+              >
+                <i><span class="fill"></span>
+                  <svg
+                    width="16"
+                    height="16"
+                    viewBox="0 0 16 16"
+                    aria-hidden="true"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.6"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <path d="M9.5 2.5h2.5a1.5 1.5 0 0 1 1.5 1.5v8a1.5 1.5 0 0 1-1.5 1.5H9.5"></path>
+                    <path d="M2.5 8h7.5M7 5l3 3-3 3"></path>
+                  </svg>
+                </i>
+              </button>
+            </span>
+          </div>
+          <div
+            class="row u"
+            data-id="3"
+            data-state="stopped"
+            tabindex="-1"
+          >
+            <span class="pl"></span>
+            <label class="pwr"><input type="checkbox" aria-label="Power ml-course-fastai-lesson-7-experiments-long-name">
+              <span class="hit"></span>
+              <span class="tip">Turn on</span>
+              <i>
+                <b class="led"></b>
+                <svg
+                  width="18"
+                  height="18"
+                  viewBox="0 0 16 16"
+                  aria-hidden="true"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.6"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="M8 2v5.5"></path>
+                  <path d="M4.6 4.3a5 5 0 1 0 6.8 0"></path>
+                </svg>
+              </i>
+            </label>
+            <button
+              class="rinfo"
+              data-manage=""
+              aria-label="Details for ml-course-fastai-lesson-7-experiments-long-name"
+            >
+              <span class="nm">ml-course-fastai-lesson-7-experiments-long-name</span>
+              <span class="sub"><span class="on">Running</span><span class="off">Stopped</span> · 3 days ago</span>
+            </button>
+            <span class="rkey"><button
+                class="okey life"
+                data-open=""
+                aria-label="Open ml-course-fastai-lesson-7-experiments-long-name"
+              >
+                <i>
+                  <svg
+                    width="16"
+                    height="16"
+                    viewBox="0 0 16 16"
+                    aria-hidden="true"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.6"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <path d="M9.5 2.5h2.5a1.5 1.5 0 0 1 1.5 1.5v8a1.5 1.5 0 0 1-1.5 1.5H9.5"></path>
+                    <path d="M2.5 8h7.5M7 5l3 3-3 3"></path>
+                  </svg>
+                </i>
+              </button><button
+                class="okey plan"
+                disabled=""
+                aria-label="Open ml-course-fastai-lesson-7-experiments-long-name (turn it on first)"
+              >
+                <i><span class="fill"></span>
+                  <svg
+                    width="16"
+                    height="16"
+                    viewBox="0 0 16 16"
+                    aria-hidden="true"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.6"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <path d="M9.5 2.5h2.5a1.5 1.5 0 0 1 1.5 1.5v8a1.5 1.5 0 0 1-1.5 1.5H9.5"></path>
+                    <path d="M2.5 8h7.5M7 5l3 3-3 3"></path>
+                  </svg>
+                </i>
+              </button>
+            </span>
+          </div>
+        </div>
+      </section>
+      <section
+        class="group"
+        aria-labelledby="g-shared"
+      >
+        <div class="ghead">
+          <h2 id="g-shared">Shared with you</h2>
+          <span
+            class="n"
+            id="n-shared"
+          >
+            2
+          </span>
+        </div>
+        <div
+          class="list"
+          id="shared"
+        >
+          <div
+            class="row u"
+            data-id="4"
+            data-state="running"
+            tabindex="-1"
+          >
+            <span class="pl"></span>
+            <label class="pwr"><input type="checkbox" aria-label="Power answerai-onboarding" checked>
+              <span class="hit"></span>
+              <span class="tip">Turn off</span>
+              <i>
+                <b class="led"></b>
+                <svg
+                  width="18"
+                  height="18"
+                  viewBox="0 0 16 16"
+                  aria-hidden="true"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.6"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="M8 2v5.5"></path>
+                  <path d="M4.6 4.3a5 5 0 1 0 6.8 0"></path>
+                </svg>
+              </i>
+            </label>
+            <button
+              class="rinfo"
+              data-manage=""
+              aria-label="Details for answerai-onboarding"
+            >
+              <span class="nm">answerai-onboarding</span>
+              <span class="sub"><span class="on">Running</span><span class="off">Stopped</span> · Jeremy Howard · 1 h ago</span>
+            </button>
+            <span class="rkey"><button
+                class="okey life"
+                data-open=""
+                aria-label="Open answerai-onboarding"
+              >
+                <i>
+                  <svg
+                    width="16"
+                    height="16"
+                    viewBox="0 0 16 16"
+                    aria-hidden="true"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.6"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <path d="M9.5 2.5h2.5a1.5 1.5 0 0 1 1.5 1.5v8a1.5 1.5 0 0 1-1.5 1.5H9.5"></path>
+                    <path d="M2.5 8h7.5M7 5l3 3-3 3"></path>
+                  </svg>
+                </i>
+              </button><button
+                class="okey plan"
+                disabled=""
+                aria-label="Open answerai-onboarding (turn it on first)"
+              >
+                <i><span class="fill"></span>
+                  <svg
+                    width="16"
+                    height="16"
+                    viewBox="0 0 16 16"
+                    aria-hidden="true"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.6"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <path d="M9.5 2.5h2.5a1.5 1.5 0 0 1 1.5 1.5v8a1.5 1.5 0 0 1-1.5 1.5H9.5"></path>
+                    <path d="M2.5 8h7.5M7 5l3 3-3 3"></path>
+                  </svg>
+                </i>
+              </button>
+            </span>
+          </div>
+          <div
+            class="row u"
+            data-id="5"
+            data-state="stopped"
+            tabindex="-1"
+          >
+            <span class="pl"></span>
+            <label class="pwr"><input type="checkbox" aria-label="Power stats-homework" disabled>
+              <span class="hit"></span>
+              <span class="tip">Turn on</span>
+              <i>
+                <b class="led"></b>
+                <svg
+                  width="18"
+                  height="18"
+                  viewBox="0 0 16 16"
+                  aria-hidden="true"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.6"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="M8 2v5.5"></path>
+                  <path d="M4.6 4.3a5 5 0 1 0 6.8 0"></path>
+                </svg>
+              </i>
+            </label>
+            <button
+              class="rinfo"
+              data-manage=""
+              aria-label="Details for stats-homework"
+            >
+              <span class="nm">stats-homework</span>
+              <span class="sub"><span class="on">Running</span><span class="off">Stopped</span> · Maya Chen · Oct 2</span>
+            </button>
+            <span class="rkey"><button
+                class="okey life"
+                data-open=""
+                aria-label="Open stats-homework"
+              >
+                <i>
+                  <svg
+                    width="16"
+                    height="16"
+                    viewBox="0 0 16 16"
+                    aria-hidden="true"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.6"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <path d="M9.5 2.5h2.5a1.5 1.5 0 0 1 1.5 1.5v8a1.5 1.5 0 0 1-1.5 1.5H9.5"></path>
+                    <path d="M2.5 8h7.5M7 5l3 3-3 3"></path>
+                  </svg>
+                </i>
+              </button><button
+                class="okey plan"
+                disabled=""
+                aria-label="Open stats-homework (turn it on first)"
+              >
+                <i><span class="fill"></span>
+                  <svg
+                    width="16"
+                    height="16"
+                    viewBox="0 0 16 16"
+                    aria-hidden="true"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.6"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <path d="M9.5 2.5h2.5a1.5 1.5 0 0 1 1.5 1.5v8a1.5 1.5 0 0 1-1.5 1.5H9.5"></path>
+                    <path d="M2.5 8h7.5M7 5l3 3-3 3"></path>
+                  </svg>
+                </i>
+              </button>
+            </span>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="foot">
+      <nav aria-label="Solveit">
+        <a href="landing.html">About Solveit</a>
+        <a href="terms.html">Terms</a>
+        <a href="privacy.html">Privacy</a>
+      </nav>
+    </footer>
+
+    <div
+      class="scrim"
+      id="scrim"
+    ></div>
+    <aside
+      class="panel"
+      id="panel"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="p-name"
+      hidden
+    ></aside>
+    <div
+      class="sr"
+      id="live"
+      aria-live="polite"
+    ></div>
+    <div
+      class="toast"
+      id="toast"
+      role="status"
+      aria-live="polite"
+    ></div>
+
+    <script src="app.js"></script>
+  </body>
+</html>
