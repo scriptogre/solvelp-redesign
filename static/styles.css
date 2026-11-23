@@ -3854,7 +3854,9 @@ h1 {
     inset 0 0 0 1px var(--line-2),
     0 3px 0 var(--line-2);
 }
-.vlogo svg {
+.vlogo iconify-icon[icon="ri:claude-fill"] { color: #d97757; }
+.vlogo iconify-icon[icon="ri:openai-fill"] { color: #0d0d0d; }
+.vlogo iconify-icon {
   width: 22px;
   height: 22px;
 }
@@ -3863,7 +3865,7 @@ h1 {
   background: none;
   box-shadow: none;
 }
-.sock.off .vlogo svg {
+.sock.off .vlogo iconify-icon {
   filter: grayscale(1);
   opacity: 0.4;
 }
