@@ -329,7 +329,7 @@ html {
   font-weight: 500;
   color: var(--ink);
 }
-.account-menu a svg {
+.account-menu a :is(svg, iconify-icon) {
   flex: none;
   color: var(--ink-3);
 }
@@ -339,14 +339,14 @@ html {
 .account-menu a:focus-visible {
   background: var(--blue-soft);
 }
-.account-menu a:focus-visible svg {
+.account-menu a:focus-visible :is(svg, iconify-icon) {
   color: var(--blue);
 }
 @media (hover: hover) and (pointer: fine) {
   .account-menu a:hover {
     background: var(--blue-soft);
   }
-  .account-menu a:hover svg {
+  .account-menu a:hover :is(svg, iconify-icon) {
     color: var(--blue);
   }
 }
@@ -495,7 +495,7 @@ h1 {
   box-shadow: inset 0 2px 4px rgba(29, 43, 68, 0.18);
   opacity: 0;
 }
-.f svg {
+.f :is(svg, iconify-icon) {
   flex: none;
 }
 @media (hover: hover) and (pointer: fine) {
@@ -1542,8 +1542,8 @@ h1 {
   text-align: left;
   gap: 10px;
 }
-.zone > .dlbtn .f svg,
-.zone > div > [data-del] .f svg {
+.zone > .dlbtn .f :is(svg, iconify-icon),
+.zone > div > [data-del] .f :is(svg, iconify-icon) {
   width: 16px;
   height: 16px;
 }
@@ -4882,7 +4882,7 @@ h1 {
   box-shadow: none;
   color: var(--ink-3);
 }
-.psec .sh .hi svg {
+.psec .sh .hi :is(svg, iconify-icon) {
   width: 18px;
   height: 18px;
 }
