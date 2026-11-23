@@ -5450,3 +5450,44 @@ dialog.panel {
     display: none;
   }
 }
+
+/* New instance: a small modal form. */
+dialog.new-instance {
+  width: min(360px, calc(100% - 32px));
+  padding: 24px;
+  border: 0;
+  border-radius: 16px;
+  background: #fff;
+  box-shadow:
+    0 0 0 1px var(--line-2),
+    0 24px 48px -16px rgba(29, 43, 68, 0.35);
+
+  &::backdrop {
+    background: rgba(29, 43, 68, 0.26);
+  }
+
+  & form {
+    display: grid;
+    gap: 12px;
+  }
+
+  & h2 {
+    margin: 0;
+    font-family: var(--display);
+    font-size: 21px;
+  }
+
+  & input {
+    height: 44px;
+    padding: 0 14px;
+    border: 1px solid var(--line-2);
+    border-radius: 10px;
+    font: inherit;
+  }
+
+  & .actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+  }
+}
