@@ -137,10 +137,10 @@ html {
 }
 /* account: balance as quiet text; the avatar is a raised disc. It lifts on hover,
    sets down while the menu is open, and the menu unfolds from it. */
-.acctwrap {
+.account {
   position: relative;
 }
-.acct {
+.account-button {
   display: flex;
   align-items: center;
   gap: 12px;
@@ -153,7 +153,7 @@ html {
   cursor: pointer;
   touch-action: manipulation;
 }
-.acct b {
+.account-button b {
   font: 500 13px var(--mono);
   color: var(--ink-2);
   transition: color 0.15s ease;
@@ -206,27 +206,27 @@ html {
     box-shadow 0.15s ease;
 }
 @media (hover: hover) and (pointer: fine) {
-  .acct:hover .coin i {
+  .account-button:hover .coin i {
     transform: translateY(-2px);
   }
-  .acct:hover .coin::after {
+  .account-button:hover .coin::after {
     opacity: 1;
   }
-  .acct:hover b {
+  .account-button:hover b {
     color: var(--ink);
   }
 }
-.acct:active .coin i,
-#acct:has(+ :popover-open) .coin i {
+.account-button:active .coin i,
+#account-button:has(+ :popover-open) .coin i {
   transform: translateY(2px);
   transition-duration: var(--press);
 }
-#acct:has(+ :popover-open) .coin i {
+#account-button:has(+ :popover-open) .coin i {
   box-shadow:
     inset 0 0 0 1.5px var(--blue),
     inset 0 1px 0 #fff;
 }
-#acct:has(+ :popover-open) b {
+#account-button:has(+ :popover-open) b {
   color: var(--ink);
 }
 .avatar {
@@ -242,9 +242,9 @@ html {
   flex: none;
 }
 /* menu: a white plate with the same 3px edge as the keys */
-.acctmenu {
+.account-menu {
   /* The popover sits in the top layer, so it anchors to its button. */
-  position-anchor: --acct;
+  position-anchor: --account-button;
   inset: auto;
   margin: 8px 0 0;
   top: anchor(bottom);
@@ -275,10 +275,10 @@ html {
     transform: translateY(-4px);
   }
 }
-.acctmenu:not(:popover-open) {
+.account-menu:not(:popover-open) {
   display: none;
 }
-.mhead {
+.account-summary {
   display: flex;
   align-items: center;
   gap: 12px;
@@ -286,7 +286,7 @@ html {
   margin: -8px -8px 6px;
   border-radius: 14px 14px 0 0;
 }
-.mhead .avatar {
+.account-summary .avatar {
   width: 36px;
   height: 38px;
   padding-bottom: 2px;
@@ -316,7 +316,7 @@ html {
   font: 600 12.5px var(--mono);
   color: var(--ink);
 }
-.acctmenu a {
+.account-menu a {
   animation: rise 0.32s var(--spring) backwards;
   display: flex;
   align-items: center;
@@ -329,34 +329,34 @@ html {
   font-weight: 500;
   color: var(--ink);
 }
-.acctmenu a svg {
+.account-menu a svg {
   flex: none;
   color: var(--ink-3);
 }
-.acctmenu a:focus {
+.account-menu a:focus {
   outline: 0;
 }
-.acctmenu a:focus-visible {
+.account-menu a:focus-visible {
   background: var(--blue-soft);
 }
-.acctmenu a:focus-visible svg {
+.account-menu a:focus-visible svg {
   color: var(--blue);
 }
 @media (hover: hover) and (pointer: fine) {
-  .acctmenu a:hover {
+  .account-menu a:hover {
     background: var(--blue-soft);
   }
-  .acctmenu a:hover svg {
+  .account-menu a:hover svg {
     color: var(--blue);
   }
 }
-.acctmenu a:nth-of-type(2) {
+.account-menu a:nth-of-type(2) {
   animation-delay: 30ms;
 }
-.acctmenu a:nth-of-type(3) {
+.account-menu a:nth-of-type(3) {
   animation-delay: 60ms;
 }
-.acctmenu a:focus-visible {
+.account-menu a:focus-visible {
   box-shadow: inset 0 0 0 2px var(--blue);
 }
 .msep {
@@ -1916,8 +1916,8 @@ h1 {
   .coin i,
   .coin::after,
   .rkf::before,
-  .acctmenu,
-  .acctmenu a {
+  .account-menu,
+  .account-menu a {
     transition: none !important;
     animation: none !important;
   }
@@ -1970,7 +1970,7 @@ h1 {
     --gx: 15px;
     --gy: 56px;
   }
-  .acct b {
+  .account-button b {
     display: none;
   }
   main {
@@ -2100,7 +2100,7 @@ h1 {
   .field.port {
     width: 140px;
   }
-  .acct {
+  .account-button {
     padding: 0 8px 0 6px;
   }
   .pending {
@@ -5160,7 +5160,7 @@ h1 {
   transform: none;
   transition: none;
 }
-.acctmenu a {
+.account-menu a {
   animation: none;
 }
 .confirm {
@@ -5234,6 +5234,6 @@ label.pwr > input {
   transition: transform 1.45s cubic-bezier(0.45, 0, 0.25, 1);
 }
 
-#acct {
-  anchor-name: --acct;
+#account-button {
+  anchor-name: --account-button;
 }

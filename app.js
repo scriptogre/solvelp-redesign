@@ -1301,9 +1301,9 @@ function drawAuto() {
 }
 function syncBalance() {
   const v = money(BILL.bal);
-  $('#acct b').textContent = v;
-  $('#acct').setAttribute('aria-label', 'Account menu, balance ' + v);
-  $('.mhead small b').textContent = v;
+  $('#account-button b').textContent = v;
+  $('#account-button').setAttribute('aria-label', 'Account menu, balance ' + v);
+  $('.account-summary small b').textContent = v;
 }
 let savedT;
 function flashSaved() {
