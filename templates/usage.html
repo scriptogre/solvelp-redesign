@@ -1,96 +1,1337 @@
-{% extends "base.html" %}
-{% block title %}Usage{% endblock %}
-{% block content %}
-    <main id="usage">
-      <a class="btn tert sm back" href="dashboard.html">
-        <span class="f">
-          <svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M13 8H3M7 4 3 8l4 4"></path>
-          </svg>
-          Instances
+{% extends "base.html" %} {% block title %}Usage{% endblock %} {% block content %}
+<main id="usage">
+  <a
+    class="btn tert sm back"
+    href="dashboard.html"
+  >
+    <span class="f">
+      <svg
+        width="14"
+        height="14"
+        viewBox="0 0 16 16"
+        aria-hidden="true"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.8"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      >
+        <path d="M13 8H3M7 4 3 8l4 4"></path>
+      </svg>
+      Instances
+    </span>
+  </a>
+  <div class="head">
+    <h1
+      id="u-h"
+      tabindex="-1"
+    >
+      Usage
+    </h1>
+  </div>
+  <div class="sheet">
+    <section
+      class="meter"
+      aria-label="This month"
+    >
+      <div>
+        <span class="wcap">Spent in October</span>
+        <span
+          class="mbig"
+          id="u-tot"
+        >
+          $12.88
         </span>
-      </a>
-      <div class="head">
-        <h1 id="u-h" tabindex="-1">
-          Usage
-        </h1>
+        <span
+          class="msub"
+          id="u-avg"
+        >
+          $12.88 ÷ 19 days = $0.68/day
+        </span>
       </div>
-      <div class="sheet">
-        <section class="meter" aria-label="This month">
-          <div>
-            <span class="wcap">Spent in October</span>
-            <span class="mbig" id="u-tot">$12.88</span>
-            <span class="msub" id="u-avg">$12.88 ÷ 19 days = $0.68/day</span>
-          </div>
-          <div class="runway">
-            <p id="u-run">Auto top-up adds <b>$20</b> around <b>Nov 16</b>.</p>
-            <ol class="ways" id="u-ways" aria-hidden="true"><li class="today"></li><li class=""></li><li class=""></li><li class=""></li><li class=""></li><li class=""></li><li class=""></li><li class=""></li><li class=""></li><li class=""></li><li class=""></li><li class=""></li><li class=""></li><li class=""></li><li class=""></li><li class=""></li><li class=""></li><li class=""></li><li class=""></li><li class=""></li><li class=""></li><li class=""></li><li class=""></li><li class=""></li><li class=""></li><li class=""></li><li class=""></li><li class=""></li><li class="top"></li><li class=""></li><li class=""></li><li class=""></li><li class=""></li><li class=""></li><li class=""></li><li class=""></li><li class="after"></li><li class="after"></li><li class="after"></li><li class="after"></li><li class="after"></li><li class="after"></li><li class="after"></li><li class="after"></li><li class="after"></li></ol>
-            <div class="dim" id="u-dim" aria-hidden="true" style="--l: 28;">28 days<span></span>
-            </div>
-            <div class="wlegs" aria-hidden="true">
-              <span>Today</span>
-              <span id="u-end">Top-up ≈ Nov 16</span>
-            </div>
-          </div>
-        </section>
-        <section class="usec" aria-labelledby="ud-h">
-          <div class="uh">
-            <h2 id="ud-h">Daily spend</h2>
-            <fieldset class="rf">
-              <legend class="sr">Show</legend>
-              <label>
-                <input type="radio" name="rf" id="rf-all" checked="">
-                All
-              </label>
-              <label class="compute">
-                <input type="radio" name="rf" id="rf-compute">
-                <span class="key"></span>
-                Compute
-                <b id="t-compute">$16.71</b>
-              </label>
-              <label class="ai">
-                <input type="radio" name="rf" id="rf-ai">
-                <span class="key"></span>
-                AI
-                <b id="t-ai">$3.24</b>
-              </label>
-              <label class="storage">
-                <input type="radio" name="rf" id="rf-storage">
-                <span class="key"></span>
-                Storage
-                <b id="t-storage">$0.90</b>
-              </label>
-            </fieldset>
-          </div>
-          <div class="chart">
-            <ol class="days" id="u-days"><li tabindex="0" class="" style="height:20.4%" aria-label="Sep 20: $0.22"><i class="seg compute" style="flex:0.12"></i><i class="seg ai" style="flex:0.07"></i><i class="seg storage" style="flex:0.03"></i><span class="tip" aria-hidden="true"><b>Sep 20</b><span class="ia compute">Compute $0.12</span><span class="ia ai">AI $0.07</span><span class="ia storage">Storage $0.03</span></span></li><li tabindex="0" class="" style="height:53.7%" aria-label="Sep 21: $0.58"><i class="seg compute" style="flex:0.49"></i><i class="seg ai" style="flex:0.06"></i><i class="seg storage" style="flex:0.03"></i><span class="tip" aria-hidden="true"><b>Sep 21</b><span class="ia compute">Compute $0.49</span><span class="ia ai">AI $0.06</span><span class="ia storage">Storage $0.03</span></span></li><li tabindex="0" class="" style="height:83.3%" aria-label="Sep 22: $0.90"><i class="seg compute" style="flex:0.71"></i><i class="seg ai" style="flex:0.16"></i><i class="seg storage" style="flex:0.03"></i><span class="tip" aria-hidden="true"><b>Sep 22</b><span class="ia compute">Compute $0.71</span><span class="ia ai">AI $0.16</span><span class="ia storage">Storage $0.03</span></span></li><li tabindex="0" class="" style="height:71.3%" aria-label="Sep 23: $0.77"><i class="seg compute" style="flex:0.51"></i><i class="seg ai" style="flex:0.23"></i><i class="seg storage" style="flex:0.03"></i><span class="tip" aria-hidden="true"><b>Sep 23</b><span class="ia compute">Compute $0.51</span><span class="ia ai">AI $0.23</span><span class="ia storage">Storage $0.03</span></span></li><li tabindex="0" class="" style="height:85.2%" aria-label="Sep 24: $0.92"><i class="seg compute" style="flex:0.73"></i><i class="seg ai" style="flex:0.16"></i><i class="seg storage" style="flex:0.03"></i><span class="tip" aria-hidden="true"><b>Sep 24</b><span class="ia compute">Compute $0.73</span><span class="ia ai">AI $0.16</span><span class="ia storage">Storage $0.03</span></span></li><li tabindex="0" class="" style="height:84.3%" aria-label="Sep 25: $0.91"><i class="seg compute" style="flex:0.69"></i><i class="seg ai" style="flex:0.19"></i><i class="seg storage" style="flex:0.03"></i><span class="tip" aria-hidden="true"><b>Sep 25</b><span class="ia compute">Compute $0.69</span><span class="ia ai">AI $0.19</span><span class="ia storage">Storage $0.03</span></span></li><li tabindex="0" class="" style="height:53.7%" aria-label="Sep 26: $0.58"><i class="seg compute" style="flex:0.53"></i><i class="seg ai" style="flex:0.02"></i><i class="seg storage" style="flex:0.03"></i><span class="tip" aria-hidden="true"><b>Sep 26</b><span class="ia compute">Compute $0.53</span><span class="ia ai">AI $0.02</span><span class="ia storage">Storage $0.03</span></span></li><li tabindex="0" class="" style="height:37.0%" aria-label="Sep 27: $0.40"><i class="seg compute" style="flex:0.31"></i><i class="seg ai" style="flex:0.06"></i><i class="seg storage" style="flex:0.03"></i><span class="tip" aria-hidden="true"><b>Sep 27</b><span class="ia compute">Compute $0.31</span><span class="ia ai">AI $0.06</span><span class="ia storage">Storage $0.03</span></span></li><li tabindex="0" class="" style="height:69.4%" aria-label="Sep 28: $0.75"><i class="seg compute" style="flex:0.7"></i><i class="seg ai" style="flex:0.02"></i><i class="seg storage" style="flex:0.03"></i><span class="tip" aria-hidden="true"><b>Sep 28</b><span class="ia compute">Compute $0.70</span><span class="ia ai">AI $0.02</span><span class="ia storage">Storage $0.03</span></span></li><li tabindex="0" class="" style="height:79.6%" aria-label="Sep 29: $0.86"><i class="seg compute" style="flex:0.69"></i><i class="seg ai" style="flex:0.14"></i><i class="seg storage" style="flex:0.03"></i><span class="tip" aria-hidden="true"><b>Sep 29</b><span class="ia compute">Compute $0.69</span><span class="ia ai">AI $0.14</span><span class="ia storage">Storage $0.03</span></span></li><li tabindex="0" class="" style="height:100.0%" aria-label="Sep 30: $1.08"><i class="seg compute" style="flex:0.81"></i><i class="seg ai" style="flex:0.24"></i><i class="seg storage" style="flex:0.03"></i><span class="tip" aria-hidden="true"><b>Sep 30</b><span class="ia compute">Compute $0.81</span><span class="ia ai">AI $0.24</span><span class="ia storage">Storage $0.03</span></span></li><li tabindex="0" class="" style="height:54.6%" aria-label="Oct 1: $0.59"><i class="seg compute" style="flex:0.41"></i><i class="seg ai" style="flex:0.15"></i><i class="seg storage" style="flex:0.03"></i><span class="tip" aria-hidden="true"><b>Oct 1</b><span class="ia compute">Compute $0.41</span><span class="ia ai">AI $0.15</span><span class="ia storage">Storage $0.03</span></span></li><li tabindex="0" class="" style="height:97.2%" aria-label="Oct 2: $1.05"><i class="seg compute" style="flex:0.81"></i><i class="seg ai" style="flex:0.21"></i><i class="seg storage" style="flex:0.03"></i><span class="tip" aria-hidden="true"><b>Oct 2</b><span class="ia compute">Compute $0.81</span><span class="ia ai">AI $0.21</span><span class="ia storage">Storage $0.03</span></span></li><li tabindex="0" class="" style="height:48.1%" aria-label="Oct 3: $0.52"><i class="seg compute" style="flex:0.44"></i><i class="seg ai" style="flex:0.05"></i><i class="seg storage" style="flex:0.03"></i><span class="tip" aria-hidden="true"><b>Oct 3</b><span class="ia compute">Compute $0.44</span><span class="ia ai">AI $0.05</span><span class="ia storage">Storage $0.03</span></span></li><li tabindex="0" class="" style="height:63.0%" aria-label="Oct 4: $0.68"><i class="seg compute" style="flex:0.58"></i><i class="seg ai" style="flex:0.07"></i><i class="seg storage" style="flex:0.03"></i><span class="tip" aria-hidden="true"><b>Oct 4</b><span class="ia compute">Compute $0.58</span><span class="ia ai">AI $0.07</span><span class="ia storage">Storage $0.03</span></span></li><li tabindex="0" class="" style="height:62.0%" aria-label="Oct 5: $0.67"><i class="seg compute" style="flex:0.54"></i><i class="seg ai" style="flex:0.1"></i><i class="seg storage" style="flex:0.03"></i><span class="tip" aria-hidden="true"><b>Oct 5</b><span class="ia compute">Compute $0.54</span><span class="ia ai">AI $0.10</span><span class="ia storage">Storage $0.03</span></span></li><li tabindex="0" class="" style="height:83.3%" aria-label="Oct 6: $0.90"><i class="seg compute" style="flex:0.77"></i><i class="seg ai" style="flex:0.1"></i><i class="seg storage" style="flex:0.03"></i><span class="tip" aria-hidden="true"><b>Oct 6</b><span class="ia compute">Compute $0.77</span><span class="ia ai">AI $0.10</span><span class="ia storage">Storage $0.03</span></span></li><li tabindex="0" class="" style="height:50.9%" aria-label="Oct 7: $0.55"><i class="seg compute" style="flex:0.43"></i><i class="seg ai" style="flex:0.09"></i><i class="seg storage" style="flex:0.03"></i><span class="tip" aria-hidden="true"><b>Oct 7</b><span class="ia compute">Compute $0.43</span><span class="ia ai">AI $0.09</span><span class="ia storage">Storage $0.03</span></span></li><li tabindex="0" class="" style="height:63.0%" aria-label="Oct 8: $0.68"><i class="seg compute" style="flex:0.56"></i><i class="seg ai" style="flex:0.09"></i><i class="seg storage" style="flex:0.03"></i><span class="tip" aria-hidden="true"><b>Oct 8</b><span class="ia compute">Compute $0.56</span><span class="ia ai">AI $0.09</span><span class="ia storage">Storage $0.03</span></span></li><li tabindex="0" class="" style="height:94.4%" aria-label="Oct 9: $1.02"><i class="seg compute" style="flex:0.82"></i><i class="seg ai" style="flex:0.17"></i><i class="seg storage" style="flex:0.03"></i><span class="tip" aria-hidden="true"><b>Oct 9</b><span class="ia compute">Compute $0.82</span><span class="ia ai">AI $0.17</span><span class="ia storage">Storage $0.03</span></span></li><li tabindex="0" class="" style="height:53.7%" aria-label="Oct 10: $0.58"><i class="seg compute" style="flex:0.48"></i><i class="seg ai" style="flex:0.07"></i><i class="seg storage" style="flex:0.03"></i><span class="tip" aria-hidden="true"><b>Oct 10</b><span class="ia compute">Compute $0.48</span><span class="ia ai">AI $0.07</span><span class="ia storage">Storage $0.03</span></span></li><li tabindex="0" class="" style="height:18.5%" aria-label="Oct 11: $0.20"><i class="seg compute" style="flex:0.15"></i><i class="seg ai" style="flex:0.02"></i><i class="seg storage" style="flex:0.03"></i><span class="tip" aria-hidden="true"><b>Oct 11</b><span class="ia compute">Compute $0.15</span><span class="ia ai">AI $0.02</span><span class="ia storage">Storage $0.03</span></span></li><li tabindex="0" class="" style="height:75.0%" aria-label="Oct 12: $0.81"><i class="seg compute" style="flex:0.63"></i><i class="seg ai" style="flex:0.15"></i><i class="seg storage" style="flex:0.03"></i><span class="tip" aria-hidden="true"><b>Oct 12</b><span class="ia compute">Compute $0.63</span><span class="ia ai">AI $0.15</span><span class="ia storage">Storage $0.03</span></span></li><li tabindex="0" class="" style="height:60.2%" aria-label="Oct 13: $0.65"><i class="seg compute" style="flex:0.56"></i><i class="seg ai" style="flex:0.06"></i><i class="seg storage" style="flex:0.03"></i><span class="tip" aria-hidden="true"><b>Oct 13</b><span class="ia compute">Compute $0.56</span><span class="ia ai">AI $0.06</span><span class="ia storage">Storage $0.03</span></span></li><li tabindex="0" class="" style="height:78.7%" aria-label="Oct 14: $0.85"><i class="seg compute" style="flex:0.8"></i><i class="seg ai" style="flex:0.02"></i><i class="seg storage" style="flex:0.03"></i><span class="tip" aria-hidden="true"><b>Oct 14</b><span class="ia compute">Compute $0.80</span><span class="ia ai">AI $0.02</span><span class="ia storage">Storage $0.03</span></span></li><li tabindex="0" class="" style="height:61.1%" aria-label="Oct 15: $0.66"><i class="seg compute" style="flex:0.53"></i><i class="seg ai" style="flex:0.1"></i><i class="seg storage" style="flex:0.03"></i><span class="tip" aria-hidden="true"><b>Oct 15</b><span class="ia compute">Compute $0.53</span><span class="ia ai">AI $0.10</span><span class="ia storage">Storage $0.03</span></span></li><li tabindex="0" class="" style="height:91.7%" aria-label="Oct 16: $0.99"><i class="seg compute" style="flex:0.68"></i><i class="seg ai" style="flex:0.28"></i><i class="seg storage" style="flex:0.03"></i><span class="tip" aria-hidden="true"><b>Oct 16</b><span class="ia compute">Compute $0.68</span><span class="ia ai">AI $0.28</span><span class="ia storage">Storage $0.03</span></span></li><li tabindex="0" class="" style="height:38.9%" aria-label="Oct 17: $0.42"><i class="seg compute" style="flex:0.38"></i><i class="seg ai" style="flex:0.01"></i><i class="seg storage" style="flex:0.03"></i><span class="tip" aria-hidden="true"><b>Oct 17</b><span class="ia compute">Compute $0.38</span><span class="ia ai">AI $0.01</span><span class="ia storage">Storage $0.03</span></span></li><li tabindex="0" class="" style="height:34.3%" aria-label="Oct 18: $0.37"><i class="seg compute" style="flex:0.32"></i><i class="seg ai" style="flex:0.02"></i><i class="seg storage" style="flex:0.03"></i><span class="tip" aria-hidden="true"><b>Oct 18</b><span class="ia compute">Compute $0.32</span><span class="ia ai">AI $0.02</span><span class="ia storage">Storage $0.03</span></span></li><li tabindex="0" class="today" style="height:63.9%" aria-label="Oct 19 so far: $0.69"><i class="seg compute" style="flex:0.53"></i><i class="seg ai" style="flex:0.13"></i><i class="seg storage" style="flex:0.03"></i><span class="tip" aria-hidden="true"><b>Today so far</b><span class="ia compute">Compute $0.53</span><span class="ia ai">AI $0.13</span><span class="ia storage">Storage $0.03</span></span></li></ol>
-            <i class="avg" id="u-avgl" aria-hidden="true" style="--a: 0.628;">avg $0.68<span></span>
-            </i>
-          </div>
-          <div class="xax" aria-hidden="true">
-            <span class="wide">Sep 20</span>
-            <span class="wide">Sep 27</span>
-            <span>Oct 4</span>
-            <span>Oct 11</span>
-            <span>Today</span>
-          </div>
-        </section>
-        <section class="usec" aria-labelledby="ui-h">
-          <div class="uh"><h2 id="ui-h">By instance</h2></div>
-          <ol class="planks" id="u-inst"><li><span class="rb"><svg width="32" height="26" viewBox="0 0 44 36" aria-hidden="true"><rect x="11" y="6" width="8" height="8" rx="2" fill="#6A95DB"></rect><rect x="11" y="6" width="8" height="4" rx="2" fill="#8DB2EC"></rect><rect x="25" y="6" width="8" height="8" rx="2" fill="#6A95DB"></rect><rect x="25" y="6" width="8" height="4" rx="2" fill="#8DB2EC"></rect><rect x="4" y="14" width="36" height="18" rx="5" fill="#6A95DB"></rect><rect x="4" y="12" width="36" height="18" rx="5" fill="#8DB2EC"></rect></svg></span><div style="min-width:0"><span class="pn" title="research-notes">research-notes</span><div class="plate" style="width:100.0%" aria-hidden="true"><i class="compute" style="flex:7.4"></i><i class="ai" style="flex:3.1"></i><i class="storage" style="flex:0.4"></i></div></div><span class="pv">$10.90<small>66%</small></span></li><li><span class="rb"><svg width="32" height="26" viewBox="0 0 44 36" aria-hidden="true"><rect x="11" y="6" width="8" height="8" rx="2" fill="#6A95DB"></rect><rect x="11" y="6" width="8" height="4" rx="2" fill="#8DB2EC"></rect><rect x="25" y="6" width="8" height="8" rx="2" fill="#6A95DB"></rect><rect x="25" y="6" width="8" height="4" rx="2" fill="#8DB2EC"></rect><rect x="4" y="14" width="36" height="18" rx="5" fill="#6A95DB"></rect><rect x="4" y="12" width="36" height="18" rx="5" fill="#8DB2EC"></rect></svg></span><div style="min-width:0"><span class="pn" title="fastai-lesson-7">fastai-lesson-7</span><div class="plate" style="width:37.6%" aria-hidden="true"><i class="compute" style="flex:3.2"></i><i class="ai" style="flex:0.6"></i><i class="storage" style="flex:0.3"></i></div></div><span class="pv">$4.10<small>25%</small></span></li><li><span class="rb"><svg width="32" height="26" viewBox="0 0 44 36" aria-hidden="true"><rect x="11" y="6" width="8" height="8" rx="2" fill="#6A95DB"></rect><rect x="11" y="6" width="8" height="4" rx="2" fill="#8DB2EC"></rect><rect x="25" y="6" width="8" height="8" rx="2" fill="#6A95DB"></rect><rect x="25" y="6" width="8" height="4" rx="2" fill="#8DB2EC"></rect><rect x="4" y="14" width="36" height="18" rx="5" fill="#6A95DB"></rect><rect x="4" y="12" width="36" height="18" rx="5" fill="#8DB2EC"></rect></svg></span><div style="min-width:0"><span class="pn" title="sandbox">sandbox</span><div class="plate" style="width:14.7%" aria-hidden="true"><i class="compute" style="flex:1.1"></i><i class="ai" style="flex:0.3"></i><i class="storage" style="flex:0.2"></i></div></div><span class="pv">$1.60<small>10%</small></span></li></ol>
-        </section>
+      <div class="runway">
+        <p id="u-run">
+          Auto top-up adds
+          <b>$20</b>
+          around
+          <b>Nov 16</b>
+          .
+        </p>
+        <ol
+          class="ways"
+          id="u-ways"
+          aria-hidden="true"
+        >
+          <li class="today"></li>
+          <li class=""></li>
+          <li class=""></li>
+          <li class=""></li>
+          <li class=""></li>
+          <li class=""></li>
+          <li class=""></li>
+          <li class=""></li>
+          <li class=""></li>
+          <li class=""></li>
+          <li class=""></li>
+          <li class=""></li>
+          <li class=""></li>
+          <li class=""></li>
+          <li class=""></li>
+          <li class=""></li>
+          <li class=""></li>
+          <li class=""></li>
+          <li class=""></li>
+          <li class=""></li>
+          <li class=""></li>
+          <li class=""></li>
+          <li class=""></li>
+          <li class=""></li>
+          <li class=""></li>
+          <li class=""></li>
+          <li class=""></li>
+          <li class=""></li>
+          <li class="top"></li>
+          <li class=""></li>
+          <li class=""></li>
+          <li class=""></li>
+          <li class=""></li>
+          <li class=""></li>
+          <li class=""></li>
+          <li class=""></li>
+          <li class="after"></li>
+          <li class="after"></li>
+          <li class="after"></li>
+          <li class="after"></li>
+          <li class="after"></li>
+          <li class="after"></li>
+          <li class="after"></li>
+          <li class="after"></li>
+          <li class="after"></li>
+        </ol>
+        <div
+          class="dim"
+          id="u-dim"
+          aria-hidden="true"
+          style="--l: 28"
+        >
+          28 days
+          <span></span>
+        </div>
+        <div
+          class="wlegs"
+          aria-hidden="true"
+        >
+          <span>Today</span>
+          <span id="u-end">Top-up ≈ Nov 16</span>
+        </div>
       </div>
-    </main>
+    </section>
+    <section
+      class="usec"
+      aria-labelledby="ud-h"
+    >
+      <div class="uh">
+        <h2 id="ud-h">Daily spend</h2>
+        <fieldset class="rf">
+          <legend class="sr">Show</legend>
+          <label>
+            <input
+              type="radio"
+              name="rf"
+              id="rf-all"
+              checked=""
+            />
+            All
+          </label>
+          <label class="compute">
+            <input
+              type="radio"
+              name="rf"
+              id="rf-compute"
+            />
+            <span class="key"></span>
+            Compute
+            <b id="t-compute">$16.71</b>
+          </label>
+          <label class="ai">
+            <input
+              type="radio"
+              name="rf"
+              id="rf-ai"
+            />
+            <span class="key"></span>
+            AI
+            <b id="t-ai">$3.24</b>
+          </label>
+          <label class="storage">
+            <input
+              type="radio"
+              name="rf"
+              id="rf-storage"
+            />
+            <span class="key"></span>
+            Storage
+            <b id="t-storage">$0.90</b>
+          </label>
+        </fieldset>
+      </div>
+      <div class="chart">
+        <ol
+          class="days"
+          id="u-days"
+        >
+          <li
+            tabindex="0"
+            class=""
+            style="height: 20.4%"
+            aria-label="Sep 20: $0.22"
+          >
+            <i
+              class="seg compute"
+              style="flex: 0.12"
+            ></i>
+            <i
+              class="seg ai"
+              style="flex: 0.07"
+            ></i>
+            <i
+              class="seg storage"
+              style="flex: 0.03"
+            ></i>
+            <span
+              class="tip"
+              aria-hidden="true"
+            >
+              <b>Sep 20</b>
+              <span class="ia compute">Compute $0.12</span>
+              <span class="ia ai">AI $0.07</span>
+              <span class="ia storage">Storage $0.03</span>
+            </span>
+          </li>
+          <li
+            tabindex="0"
+            class=""
+            style="height: 53.7%"
+            aria-label="Sep 21: $0.58"
+          >
+            <i
+              class="seg compute"
+              style="flex: 0.49"
+            ></i>
+            <i
+              class="seg ai"
+              style="flex: 0.06"
+            ></i>
+            <i
+              class="seg storage"
+              style="flex: 0.03"
+            ></i>
+            <span
+              class="tip"
+              aria-hidden="true"
+            >
+              <b>Sep 21</b>
+              <span class="ia compute">Compute $0.49</span>
+              <span class="ia ai">AI $0.06</span>
+              <span class="ia storage">Storage $0.03</span>
+            </span>
+          </li>
+          <li
+            tabindex="0"
+            class=""
+            style="height: 83.3%"
+            aria-label="Sep 22: $0.90"
+          >
+            <i
+              class="seg compute"
+              style="flex: 0.71"
+            ></i>
+            <i
+              class="seg ai"
+              style="flex: 0.16"
+            ></i>
+            <i
+              class="seg storage"
+              style="flex: 0.03"
+            ></i>
+            <span
+              class="tip"
+              aria-hidden="true"
+            >
+              <b>Sep 22</b>
+              <span class="ia compute">Compute $0.71</span>
+              <span class="ia ai">AI $0.16</span>
+              <span class="ia storage">Storage $0.03</span>
+            </span>
+          </li>
+          <li
+            tabindex="0"
+            class=""
+            style="height: 71.3%"
+            aria-label="Sep 23: $0.77"
+          >
+            <i
+              class="seg compute"
+              style="flex: 0.51"
+            ></i>
+            <i
+              class="seg ai"
+              style="flex: 0.23"
+            ></i>
+            <i
+              class="seg storage"
+              style="flex: 0.03"
+            ></i>
+            <span
+              class="tip"
+              aria-hidden="true"
+            >
+              <b>Sep 23</b>
+              <span class="ia compute">Compute $0.51</span>
+              <span class="ia ai">AI $0.23</span>
+              <span class="ia storage">Storage $0.03</span>
+            </span>
+          </li>
+          <li
+            tabindex="0"
+            class=""
+            style="height: 85.2%"
+            aria-label="Sep 24: $0.92"
+          >
+            <i
+              class="seg compute"
+              style="flex: 0.73"
+            ></i>
+            <i
+              class="seg ai"
+              style="flex: 0.16"
+            ></i>
+            <i
+              class="seg storage"
+              style="flex: 0.03"
+            ></i>
+            <span
+              class="tip"
+              aria-hidden="true"
+            >
+              <b>Sep 24</b>
+              <span class="ia compute">Compute $0.73</span>
+              <span class="ia ai">AI $0.16</span>
+              <span class="ia storage">Storage $0.03</span>
+            </span>
+          </li>
+          <li
+            tabindex="0"
+            class=""
+            style="height: 84.3%"
+            aria-label="Sep 25: $0.91"
+          >
+            <i
+              class="seg compute"
+              style="flex: 0.69"
+            ></i>
+            <i
+              class="seg ai"
+              style="flex: 0.19"
+            ></i>
+            <i
+              class="seg storage"
+              style="flex: 0.03"
+            ></i>
+            <span
+              class="tip"
+              aria-hidden="true"
+            >
+              <b>Sep 25</b>
+              <span class="ia compute">Compute $0.69</span>
+              <span class="ia ai">AI $0.19</span>
+              <span class="ia storage">Storage $0.03</span>
+            </span>
+          </li>
+          <li
+            tabindex="0"
+            class=""
+            style="height: 53.7%"
+            aria-label="Sep 26: $0.58"
+          >
+            <i
+              class="seg compute"
+              style="flex: 0.53"
+            ></i>
+            <i
+              class="seg ai"
+              style="flex: 0.02"
+            ></i>
+            <i
+              class="seg storage"
+              style="flex: 0.03"
+            ></i>
+            <span
+              class="tip"
+              aria-hidden="true"
+            >
+              <b>Sep 26</b>
+              <span class="ia compute">Compute $0.53</span>
+              <span class="ia ai">AI $0.02</span>
+              <span class="ia storage">Storage $0.03</span>
+            </span>
+          </li>
+          <li
+            tabindex="0"
+            class=""
+            style="height: 37%"
+            aria-label="Sep 27: $0.40"
+          >
+            <i
+              class="seg compute"
+              style="flex: 0.31"
+            ></i>
+            <i
+              class="seg ai"
+              style="flex: 0.06"
+            ></i>
+            <i
+              class="seg storage"
+              style="flex: 0.03"
+            ></i>
+            <span
+              class="tip"
+              aria-hidden="true"
+            >
+              <b>Sep 27</b>
+              <span class="ia compute">Compute $0.31</span>
+              <span class="ia ai">AI $0.06</span>
+              <span class="ia storage">Storage $0.03</span>
+            </span>
+          </li>
+          <li
+            tabindex="0"
+            class=""
+            style="height: 69.4%"
+            aria-label="Sep 28: $0.75"
+          >
+            <i
+              class="seg compute"
+              style="flex: 0.7"
+            ></i>
+            <i
+              class="seg ai"
+              style="flex: 0.02"
+            ></i>
+            <i
+              class="seg storage"
+              style="flex: 0.03"
+            ></i>
+            <span
+              class="tip"
+              aria-hidden="true"
+            >
+              <b>Sep 28</b>
+              <span class="ia compute">Compute $0.70</span>
+              <span class="ia ai">AI $0.02</span>
+              <span class="ia storage">Storage $0.03</span>
+            </span>
+          </li>
+          <li
+            tabindex="0"
+            class=""
+            style="height: 79.6%"
+            aria-label="Sep 29: $0.86"
+          >
+            <i
+              class="seg compute"
+              style="flex: 0.69"
+            ></i>
+            <i
+              class="seg ai"
+              style="flex: 0.14"
+            ></i>
+            <i
+              class="seg storage"
+              style="flex: 0.03"
+            ></i>
+            <span
+              class="tip"
+              aria-hidden="true"
+            >
+              <b>Sep 29</b>
+              <span class="ia compute">Compute $0.69</span>
+              <span class="ia ai">AI $0.14</span>
+              <span class="ia storage">Storage $0.03</span>
+            </span>
+          </li>
+          <li
+            tabindex="0"
+            class=""
+            style="height: 100%"
+            aria-label="Sep 30: $1.08"
+          >
+            <i
+              class="seg compute"
+              style="flex: 0.81"
+            ></i>
+            <i
+              class="seg ai"
+              style="flex: 0.24"
+            ></i>
+            <i
+              class="seg storage"
+              style="flex: 0.03"
+            ></i>
+            <span
+              class="tip"
+              aria-hidden="true"
+            >
+              <b>Sep 30</b>
+              <span class="ia compute">Compute $0.81</span>
+              <span class="ia ai">AI $0.24</span>
+              <span class="ia storage">Storage $0.03</span>
+            </span>
+          </li>
+          <li
+            tabindex="0"
+            class=""
+            style="height: 54.6%"
+            aria-label="Oct 1: $0.59"
+          >
+            <i
+              class="seg compute"
+              style="flex: 0.41"
+            ></i>
+            <i
+              class="seg ai"
+              style="flex: 0.15"
+            ></i>
+            <i
+              class="seg storage"
+              style="flex: 0.03"
+            ></i>
+            <span
+              class="tip"
+              aria-hidden="true"
+            >
+              <b>Oct 1</b>
+              <span class="ia compute">Compute $0.41</span>
+              <span class="ia ai">AI $0.15</span>
+              <span class="ia storage">Storage $0.03</span>
+            </span>
+          </li>
+          <li
+            tabindex="0"
+            class=""
+            style="height: 97.2%"
+            aria-label="Oct 2: $1.05"
+          >
+            <i
+              class="seg compute"
+              style="flex: 0.81"
+            ></i>
+            <i
+              class="seg ai"
+              style="flex: 0.21"
+            ></i>
+            <i
+              class="seg storage"
+              style="flex: 0.03"
+            ></i>
+            <span
+              class="tip"
+              aria-hidden="true"
+            >
+              <b>Oct 2</b>
+              <span class="ia compute">Compute $0.81</span>
+              <span class="ia ai">AI $0.21</span>
+              <span class="ia storage">Storage $0.03</span>
+            </span>
+          </li>
+          <li
+            tabindex="0"
+            class=""
+            style="height: 48.1%"
+            aria-label="Oct 3: $0.52"
+          >
+            <i
+              class="seg compute"
+              style="flex: 0.44"
+            ></i>
+            <i
+              class="seg ai"
+              style="flex: 0.05"
+            ></i>
+            <i
+              class="seg storage"
+              style="flex: 0.03"
+            ></i>
+            <span
+              class="tip"
+              aria-hidden="true"
+            >
+              <b>Oct 3</b>
+              <span class="ia compute">Compute $0.44</span>
+              <span class="ia ai">AI $0.05</span>
+              <span class="ia storage">Storage $0.03</span>
+            </span>
+          </li>
+          <li
+            tabindex="0"
+            class=""
+            style="height: 63%"
+            aria-label="Oct 4: $0.68"
+          >
+            <i
+              class="seg compute"
+              style="flex: 0.58"
+            ></i>
+            <i
+              class="seg ai"
+              style="flex: 0.07"
+            ></i>
+            <i
+              class="seg storage"
+              style="flex: 0.03"
+            ></i>
+            <span
+              class="tip"
+              aria-hidden="true"
+            >
+              <b>Oct 4</b>
+              <span class="ia compute">Compute $0.58</span>
+              <span class="ia ai">AI $0.07</span>
+              <span class="ia storage">Storage $0.03</span>
+            </span>
+          </li>
+          <li
+            tabindex="0"
+            class=""
+            style="height: 62%"
+            aria-label="Oct 5: $0.67"
+          >
+            <i
+              class="seg compute"
+              style="flex: 0.54"
+            ></i>
+            <i
+              class="seg ai"
+              style="flex: 0.1"
+            ></i>
+            <i
+              class="seg storage"
+              style="flex: 0.03"
+            ></i>
+            <span
+              class="tip"
+              aria-hidden="true"
+            >
+              <b>Oct 5</b>
+              <span class="ia compute">Compute $0.54</span>
+              <span class="ia ai">AI $0.10</span>
+              <span class="ia storage">Storage $0.03</span>
+            </span>
+          </li>
+          <li
+            tabindex="0"
+            class=""
+            style="height: 83.3%"
+            aria-label="Oct 6: $0.90"
+          >
+            <i
+              class="seg compute"
+              style="flex: 0.77"
+            ></i>
+            <i
+              class="seg ai"
+              style="flex: 0.1"
+            ></i>
+            <i
+              class="seg storage"
+              style="flex: 0.03"
+            ></i>
+            <span
+              class="tip"
+              aria-hidden="true"
+            >
+              <b>Oct 6</b>
+              <span class="ia compute">Compute $0.77</span>
+              <span class="ia ai">AI $0.10</span>
+              <span class="ia storage">Storage $0.03</span>
+            </span>
+          </li>
+          <li
+            tabindex="0"
+            class=""
+            style="height: 50.9%"
+            aria-label="Oct 7: $0.55"
+          >
+            <i
+              class="seg compute"
+              style="flex: 0.43"
+            ></i>
+            <i
+              class="seg ai"
+              style="flex: 0.09"
+            ></i>
+            <i
+              class="seg storage"
+              style="flex: 0.03"
+            ></i>
+            <span
+              class="tip"
+              aria-hidden="true"
+            >
+              <b>Oct 7</b>
+              <span class="ia compute">Compute $0.43</span>
+              <span class="ia ai">AI $0.09</span>
+              <span class="ia storage">Storage $0.03</span>
+            </span>
+          </li>
+          <li
+            tabindex="0"
+            class=""
+            style="height: 63%"
+            aria-label="Oct 8: $0.68"
+          >
+            <i
+              class="seg compute"
+              style="flex: 0.56"
+            ></i>
+            <i
+              class="seg ai"
+              style="flex: 0.09"
+            ></i>
+            <i
+              class="seg storage"
+              style="flex: 0.03"
+            ></i>
+            <span
+              class="tip"
+              aria-hidden="true"
+            >
+              <b>Oct 8</b>
+              <span class="ia compute">Compute $0.56</span>
+              <span class="ia ai">AI $0.09</span>
+              <span class="ia storage">Storage $0.03</span>
+            </span>
+          </li>
+          <li
+            tabindex="0"
+            class=""
+            style="height: 94.4%"
+            aria-label="Oct 9: $1.02"
+          >
+            <i
+              class="seg compute"
+              style="flex: 0.82"
+            ></i>
+            <i
+              class="seg ai"
+              style="flex: 0.17"
+            ></i>
+            <i
+              class="seg storage"
+              style="flex: 0.03"
+            ></i>
+            <span
+              class="tip"
+              aria-hidden="true"
+            >
+              <b>Oct 9</b>
+              <span class="ia compute">Compute $0.82</span>
+              <span class="ia ai">AI $0.17</span>
+              <span class="ia storage">Storage $0.03</span>
+            </span>
+          </li>
+          <li
+            tabindex="0"
+            class=""
+            style="height: 53.7%"
+            aria-label="Oct 10: $0.58"
+          >
+            <i
+              class="seg compute"
+              style="flex: 0.48"
+            ></i>
+            <i
+              class="seg ai"
+              style="flex: 0.07"
+            ></i>
+            <i
+              class="seg storage"
+              style="flex: 0.03"
+            ></i>
+            <span
+              class="tip"
+              aria-hidden="true"
+            >
+              <b>Oct 10</b>
+              <span class="ia compute">Compute $0.48</span>
+              <span class="ia ai">AI $0.07</span>
+              <span class="ia storage">Storage $0.03</span>
+            </span>
+          </li>
+          <li
+            tabindex="0"
+            class=""
+            style="height: 18.5%"
+            aria-label="Oct 11: $0.20"
+          >
+            <i
+              class="seg compute"
+              style="flex: 0.15"
+            ></i>
+            <i
+              class="seg ai"
+              style="flex: 0.02"
+            ></i>
+            <i
+              class="seg storage"
+              style="flex: 0.03"
+            ></i>
+            <span
+              class="tip"
+              aria-hidden="true"
+            >
+              <b>Oct 11</b>
+              <span class="ia compute">Compute $0.15</span>
+              <span class="ia ai">AI $0.02</span>
+              <span class="ia storage">Storage $0.03</span>
+            </span>
+          </li>
+          <li
+            tabindex="0"
+            class=""
+            style="height: 75%"
+            aria-label="Oct 12: $0.81"
+          >
+            <i
+              class="seg compute"
+              style="flex: 0.63"
+            ></i>
+            <i
+              class="seg ai"
+              style="flex: 0.15"
+            ></i>
+            <i
+              class="seg storage"
+              style="flex: 0.03"
+            ></i>
+            <span
+              class="tip"
+              aria-hidden="true"
+            >
+              <b>Oct 12</b>
+              <span class="ia compute">Compute $0.63</span>
+              <span class="ia ai">AI $0.15</span>
+              <span class="ia storage">Storage $0.03</span>
+            </span>
+          </li>
+          <li
+            tabindex="0"
+            class=""
+            style="height: 60.2%"
+            aria-label="Oct 13: $0.65"
+          >
+            <i
+              class="seg compute"
+              style="flex: 0.56"
+            ></i>
+            <i
+              class="seg ai"
+              style="flex: 0.06"
+            ></i>
+            <i
+              class="seg storage"
+              style="flex: 0.03"
+            ></i>
+            <span
+              class="tip"
+              aria-hidden="true"
+            >
+              <b>Oct 13</b>
+              <span class="ia compute">Compute $0.56</span>
+              <span class="ia ai">AI $0.06</span>
+              <span class="ia storage">Storage $0.03</span>
+            </span>
+          </li>
+          <li
+            tabindex="0"
+            class=""
+            style="height: 78.7%"
+            aria-label="Oct 14: $0.85"
+          >
+            <i
+              class="seg compute"
+              style="flex: 0.8"
+            ></i>
+            <i
+              class="seg ai"
+              style="flex: 0.02"
+            ></i>
+            <i
+              class="seg storage"
+              style="flex: 0.03"
+            ></i>
+            <span
+              class="tip"
+              aria-hidden="true"
+            >
+              <b>Oct 14</b>
+              <span class="ia compute">Compute $0.80</span>
+              <span class="ia ai">AI $0.02</span>
+              <span class="ia storage">Storage $0.03</span>
+            </span>
+          </li>
+          <li
+            tabindex="0"
+            class=""
+            style="height: 61.1%"
+            aria-label="Oct 15: $0.66"
+          >
+            <i
+              class="seg compute"
+              style="flex: 0.53"
+            ></i>
+            <i
+              class="seg ai"
+              style="flex: 0.1"
+            ></i>
+            <i
+              class="seg storage"
+              style="flex: 0.03"
+            ></i>
+            <span
+              class="tip"
+              aria-hidden="true"
+            >
+              <b>Oct 15</b>
+              <span class="ia compute">Compute $0.53</span>
+              <span class="ia ai">AI $0.10</span>
+              <span class="ia storage">Storage $0.03</span>
+            </span>
+          </li>
+          <li
+            tabindex="0"
+            class=""
+            style="height: 91.7%"
+            aria-label="Oct 16: $0.99"
+          >
+            <i
+              class="seg compute"
+              style="flex: 0.68"
+            ></i>
+            <i
+              class="seg ai"
+              style="flex: 0.28"
+            ></i>
+            <i
+              class="seg storage"
+              style="flex: 0.03"
+            ></i>
+            <span
+              class="tip"
+              aria-hidden="true"
+            >
+              <b>Oct 16</b>
+              <span class="ia compute">Compute $0.68</span>
+              <span class="ia ai">AI $0.28</span>
+              <span class="ia storage">Storage $0.03</span>
+            </span>
+          </li>
+          <li
+            tabindex="0"
+            class=""
+            style="height: 38.9%"
+            aria-label="Oct 17: $0.42"
+          >
+            <i
+              class="seg compute"
+              style="flex: 0.38"
+            ></i>
+            <i
+              class="seg ai"
+              style="flex: 0.01"
+            ></i>
+            <i
+              class="seg storage"
+              style="flex: 0.03"
+            ></i>
+            <span
+              class="tip"
+              aria-hidden="true"
+            >
+              <b>Oct 17</b>
+              <span class="ia compute">Compute $0.38</span>
+              <span class="ia ai">AI $0.01</span>
+              <span class="ia storage">Storage $0.03</span>
+            </span>
+          </li>
+          <li
+            tabindex="0"
+            class=""
+            style="height: 34.3%"
+            aria-label="Oct 18: $0.37"
+          >
+            <i
+              class="seg compute"
+              style="flex: 0.32"
+            ></i>
+            <i
+              class="seg ai"
+              style="flex: 0.02"
+            ></i>
+            <i
+              class="seg storage"
+              style="flex: 0.03"
+            ></i>
+            <span
+              class="tip"
+              aria-hidden="true"
+            >
+              <b>Oct 18</b>
+              <span class="ia compute">Compute $0.32</span>
+              <span class="ia ai">AI $0.02</span>
+              <span class="ia storage">Storage $0.03</span>
+            </span>
+          </li>
+          <li
+            tabindex="0"
+            class="today"
+            style="height: 63.9%"
+            aria-label="Oct 19 so far: $0.69"
+          >
+            <i
+              class="seg compute"
+              style="flex: 0.53"
+            ></i>
+            <i
+              class="seg ai"
+              style="flex: 0.13"
+            ></i>
+            <i
+              class="seg storage"
+              style="flex: 0.03"
+            ></i>
+            <span
+              class="tip"
+              aria-hidden="true"
+            >
+              <b>Today so far</b>
+              <span class="ia compute">Compute $0.53</span>
+              <span class="ia ai">AI $0.13</span>
+              <span class="ia storage">Storage $0.03</span>
+            </span>
+          </li>
+        </ol>
+        <i
+          class="avg"
+          id="u-avgl"
+          aria-hidden="true"
+          style="--a: 0.628"
+        >
+          avg $0.68
+          <span></span>
+        </i>
+      </div>
+      <div
+        class="xax"
+        aria-hidden="true"
+      >
+        <span class="wide">Sep 20</span>
+        <span class="wide">Sep 27</span>
+        <span>Oct 4</span>
+        <span>Oct 11</span>
+        <span>Today</span>
+      </div>
+    </section>
+    <section
+      class="usec"
+      aria-labelledby="ui-h"
+    >
+      <div class="uh"><h2 id="ui-h">By instance</h2></div>
+      <ol
+        class="planks"
+        id="u-inst"
+      >
+        <li>
+          <span class="rb">
+            <svg
+              width="32"
+              height="26"
+              viewBox="0 0 44 36"
+              aria-hidden="true"
+            >
+              <rect
+                x="11"
+                y="6"
+                width="8"
+                height="8"
+                rx="2"
+                fill="#6A95DB"
+              ></rect>
+              <rect
+                x="11"
+                y="6"
+                width="8"
+                height="4"
+                rx="2"
+                fill="#8DB2EC"
+              ></rect>
+              <rect
+                x="25"
+                y="6"
+                width="8"
+                height="8"
+                rx="2"
+                fill="#6A95DB"
+              ></rect>
+              <rect
+                x="25"
+                y="6"
+                width="8"
+                height="4"
+                rx="2"
+                fill="#8DB2EC"
+              ></rect>
+              <rect
+                x="4"
+                y="14"
+                width="36"
+                height="18"
+                rx="5"
+                fill="#6A95DB"
+              ></rect>
+              <rect
+                x="4"
+                y="12"
+                width="36"
+                height="18"
+                rx="5"
+                fill="#8DB2EC"
+              ></rect>
+            </svg>
+          </span>
+          <div style="min-width: 0">
+            <span
+              class="pn"
+              title="research-notes"
+            >
+              research-notes
+            </span>
+            <div
+              class="plate"
+              style="width: 100%"
+              aria-hidden="true"
+            >
+              <i
+                class="compute"
+                style="flex: 7.4"
+              ></i>
+              <i
+                class="ai"
+                style="flex: 3.1"
+              ></i>
+              <i
+                class="storage"
+                style="flex: 0.4"
+              ></i>
+            </div>
+          </div>
+          <span class="pv">
+            $10.90
+            <small>66%</small>
+          </span>
+        </li>
+        <li>
+          <span class="rb">
+            <svg
+              width="32"
+              height="26"
+              viewBox="0 0 44 36"
+              aria-hidden="true"
+            >
+              <rect
+                x="11"
+                y="6"
+                width="8"
+                height="8"
+                rx="2"
+                fill="#6A95DB"
+              ></rect>
+              <rect
+                x="11"
+                y="6"
+                width="8"
+                height="4"
+                rx="2"
+                fill="#8DB2EC"
+              ></rect>
+              <rect
+                x="25"
+                y="6"
+                width="8"
+                height="8"
+                rx="2"
+                fill="#6A95DB"
+              ></rect>
+              <rect
+                x="25"
+                y="6"
+                width="8"
+                height="4"
+                rx="2"
+                fill="#8DB2EC"
+              ></rect>
+              <rect
+                x="4"
+                y="14"
+                width="36"
+                height="18"
+                rx="5"
+                fill="#6A95DB"
+              ></rect>
+              <rect
+                x="4"
+                y="12"
+                width="36"
+                height="18"
+                rx="5"
+                fill="#8DB2EC"
+              ></rect>
+            </svg>
+          </span>
+          <div style="min-width: 0">
+            <span
+              class="pn"
+              title="fastai-lesson-7"
+            >
+              fastai-lesson-7
+            </span>
+            <div
+              class="plate"
+              style="width: 37.6%"
+              aria-hidden="true"
+            >
+              <i
+                class="compute"
+                style="flex: 3.2"
+              ></i>
+              <i
+                class="ai"
+                style="flex: 0.6"
+              ></i>
+              <i
+                class="storage"
+                style="flex: 0.3"
+              ></i>
+            </div>
+          </div>
+          <span class="pv">
+            $4.10
+            <small>25%</small>
+          </span>
+        </li>
+        <li>
+          <span class="rb">
+            <svg
+              width="32"
+              height="26"
+              viewBox="0 0 44 36"
+              aria-hidden="true"
+            >
+              <rect
+                x="11"
+                y="6"
+                width="8"
+                height="8"
+                rx="2"
+                fill="#6A95DB"
+              ></rect>
+              <rect
+                x="11"
+                y="6"
+                width="8"
+                height="4"
+                rx="2"
+                fill="#8DB2EC"
+              ></rect>
+              <rect
+                x="25"
+                y="6"
+                width="8"
+                height="8"
+                rx="2"
+                fill="#6A95DB"
+              ></rect>
+              <rect
+                x="25"
+                y="6"
+                width="8"
+                height="4"
+                rx="2"
+                fill="#8DB2EC"
+              ></rect>
+              <rect
+                x="4"
+                y="14"
+                width="36"
+                height="18"
+                rx="5"
+                fill="#6A95DB"
+              ></rect>
+              <rect
+                x="4"
+                y="12"
+                width="36"
+                height="18"
+                rx="5"
+                fill="#8DB2EC"
+              ></rect>
+            </svg>
+          </span>
+          <div style="min-width: 0">
+            <span
+              class="pn"
+              title="sandbox"
+            >
+              sandbox
+            </span>
+            <div
+              class="plate"
+              style="width: 14.7%"
+              aria-hidden="true"
+            >
+              <i
+                class="compute"
+                style="flex: 1.1"
+              ></i>
+              <i
+                class="ai"
+                style="flex: 0.3"
+              ></i>
+              <i
+                class="storage"
+                style="flex: 0.2"
+              ></i>
+            </div>
+          </div>
+          <span class="pv">
+            $1.60
+            <small>10%</small>
+          </span>
+        </li>
+      </ol>
+    </section>
+  </div>
+</main>
 
-    <div
-      class="sr"
-      id="live"
-      aria-live="polite"
-    ></div>
-    <div
-      class="toast"
-      id="toast"
-      role="status"
-      aria-live="polite"
-    ></div>
+<div
+  class="sr"
+  id="live"
+  aria-live="polite"
+></div>
+<div
+  class="toast"
+  id="toast"
+  role="status"
+  aria-live="polite"
+></div>
 {% endblock %}
