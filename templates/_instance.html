@@ -156,5 +156,45 @@
     </span>
     </section>
     </div>
+      <div class="pbody">
+      <section class="psec" aria-labelledby="access-{{ instance.id }}">
+        {% set colors = {"You": "#8DB2EC", "Maya Chen": "#A3D7BA", "Ola Berg": "#EDAEC0", "Jeremy Howard": "#F4C08E"} %}
+        {% if instance.owner %}
+        <div class="sh"><h3 id="access-{{ instance.id }}"><span class="hi" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="5.5" r="2.3"></circle><path d="M1.8 13c.5-2.3 2.2-3.6 4.2-3.6s3.7 1.3 4.2 3.6M10.5 3.4a2.2 2.2 0 0 1 0 4.2M12 9.6c1.2.5 2 1.7 2.2 3.4"></path></svg></span>Owner</h3></div>
+        <ul class="people">
+          <li class="person">
+            <span class="pav" style="background:{{ colors[instance.owner] }}">{{ instance.owner.split() | map("first") | join }}</span>
+            <span class="who"><span class="nm">{{ instance.owner }}<span class="role">· Owner</span></span><small>Pays for usage and manages access</small></span>
+          </li>
+        </ul>
+        {% else %}
+        <div class="sh"><h3 id="access-{{ instance.id }}"><span class="hi" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="5.5" r="2.3"></circle><path d="M1.8 13c.5-2.3 2.2-3.6 4.2-3.6s3.7 1.3 4.2 3.6M10.5 3.4a2.2 2.2 0 0 1 0 4.2M12 9.6c1.2.5 2 1.7 2.2 3.4"></path></svg></span>Access</h3></div>
+        <p class="lead">People you add can open, start and stop it.</p>
+        <ul class="people">
+          <li class="person">
+            <span class="pav" style="background:{{ colors["You"] }}">CT</span>
+            <span class="who"><span class="nm">You<span class="role">· Owner</span></span><small>chris@example.com</small></span>
+          </li>
+          {% for person in instance.people %}
+          <li class="person">
+            <span class="pav" style="background:{{ colors[person.name] }}">{{ person.name.split() | map("first") | join }}</span>
+            <span class="who"><span class="nm">{{ person.name }}</span><small>{{ person.email }}</small></span>
+            <button class="btn sm ghost tert warn rmv" aria-label="Remove {{ person.name }}"><span class="f">Remove</span></button>
+          </li>
+          {% endfor %}
+        </ul>
+        <form class="invite">
+          <label class="sr" for="invite-{{ instance.id }}">Add people by email</label>
+          <input id="invite-{{ instance.id }}" type="email" placeholder="Add people by email" autocomplete="off">
+          <button class="btn sm blue"><span class="f">Add</span></button>
+        </form>
+        <div class="guest{% if instance.guest_link %} pub{% endif %}">
+          <span class="pav"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="8" r="6.2"></circle><path d="M1.8 8h12.4M8 1.8c1.8 1.9 2.6 4 2.6 6.2S9.8 12.3 8 14.2C6.2 12.3 5.4 10.2 5.4 8S6.2 3.7 8 1.8z"></path></svg></span>
+          <label class="who" for="guest-{{ instance.id }}">Guest link<small id="guest-note-{{ instance.id }}">{% if instance.guest_link %}Anyone with the link can open it{% else %}Only the people above{% endif %}</small></label>
+          <span class="sw"><input type="checkbox" role="switch" class="switch" id="guest-{{ instance.id }}" aria-describedby="guest-note-{{ instance.id }}"{% if instance.guest_link %} checked{% endif %}><i><b></b></i></span>
+        </div>
+        {% endif %}
+      </section>
+    </div>
   </aside>
 </div>
