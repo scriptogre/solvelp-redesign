@@ -1712,11 +1712,11 @@ h1 {
   pointer-events: none;
   transition: opacity var(--release) ease;
 }
-.rkf {
+.num {
   font: 600 19px/1 var(--display);
   color: var(--ink-2);
 }
-.rkf small {
+.num small {
   margin-left: 2px;
   font: 500 12px var(--ui);
   color: var(--ink-3);
@@ -1750,10 +1750,10 @@ h1 {
 .rk:has(input:checked)::after {
   opacity: 0;
 }
-.rk:has(input:checked) .rkf {
+.rk:has(input:checked) .num {
   color: #fff;
 }
-.rk:has(input:checked) .rkf small {
+.rk:has(input:checked) .num small {
   color: rgba(255, 255, 255, 0.8);
 }
 .rk.was .rkf {
