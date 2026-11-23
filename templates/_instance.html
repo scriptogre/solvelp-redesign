@@ -131,15 +131,26 @@
     </svg>
     </i>
     </label>
-    <label class="pcap" for="power-{{ instance.id }}" aria-hidden="true">{% if instance.state == "running" %}Turn off{% else %}Turn on{% endif %}</label>
+    <label class="pcap" for="power-{{ instance.id }}" aria-hidden="true"><span class="on">Turn off</span><span class="off">Turn on</span></label>
     </span>
     <span class="cable">
-    <span class="lamp wlab {{ instance.state }}" role="status">{{ instance.state | capitalize }}</span>
+    <span class="lamp wlab running on" role="status">Running</span><span class="lamp wlab stopped off" role="status">Stopped</span>
     <i aria-hidden="true">
     </i>
     </span>
     <span class="pctl go">
-    {% if instance.state == "running" %}<button id="open-{{ instance.id }}" class="okey life" aria-label="Open {{ instance.name }}">{% else %}<button id="open-{{ instance.id }}" class="okey life plan" disabled title="Turn it on first" aria-label="Open (turn it on first)">{% endif %}
+    <button id="open-{{ instance.id }}" class="okey life on" aria-label="Open {{ instance.name }}">
+    <i>
+    <span class="fill">
+    </span>
+    <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M9.5 2.5h2.5a1.5 1.5 0 0 1 1.5 1.5v8a1.5 1.5 0 0 1-1.5 1.5H9.5">
+    </path>
+    <path d="M2.5 8h7.5M7 5l3 3-3 3">
+    </path>
+    </svg>
+    </i>
+    </button><button class="okey life plan off" disabled title="Turn it on first" aria-label="Open (turn it on first)">
     <i>
     <span class="fill">
     </span>

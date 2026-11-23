@@ -2288,10 +2288,10 @@ h1 {
   transform: translateX(-110%);
   pointer-events: none;
 }
-.phead[data-state="running"]::before {
+.row:has(> .pwr :checked) .phead::before {
   animation-play-state: running;
 }
-.phead[data-state="running"]::after {
+.row:has(> .pwr :checked) .phead::after {
   animation: sweep 9s ease-in-out 1s infinite;
 }
 @keyframes drift {
@@ -2336,16 +2336,16 @@ h1 {
   background: rgba(29, 43, 68, 0.2);
   filter: blur(3px);
 }
-.phead[data-state="running"] .obj svg {
+.row:has(> .pwr :checked) .phead .obj svg {
   animation: hover 3.2s ease-in-out infinite alternate;
 }
-.phead[data-state="running"] .obj::after {
+.row:has(> .pwr :checked) .phead .obj::after {
   animation: shade 3.2s ease-in-out infinite alternate;
 }
 .phead:is([data-state="starting"], [data-state="restarting"]) .obj svg {
   animation: hop 0.5s ease-in-out infinite alternate;
 }
-.phead:is([data-state="stopped"], [data-state="creating"]) .obj svg {
+.row:not(:has(> .pwr :checked)) .phead .obj svg {
   filter: saturate(0.25);
   opacity: 0.8;
 }
@@ -2485,17 +2485,17 @@ h1 {
   opacity: 0;
   transition: opacity 0.25s ease;
 }
-.pwr:is([aria-pressed="true"], :has(:checked))::after {
+.pwr:is([aria-pressed="true"], :has(:checked), .row:has(> .pwr :checked) dialog *)::after {
   opacity: 0;
 }
-.pwr:is([aria-pressed="true"], :has(:checked)) i {
+.pwr:is([aria-pressed="true"], :has(:checked), .row:has(> .pwr :checked) dialog *) i {
   transform: translateY(5px);
   color: var(--ink-2);
 }
-.pwr:is([aria-pressed="true"], :has(:checked)) .led::after {
+.pwr:is([aria-pressed="true"], :has(:checked), .row:has(> .pwr :checked) dialog *) .led::after {
   opacity: 1;
 }
-.pwr:is([aria-pressed="true"], :has(:checked)):not([aria-busy]) .led::after {
+.pwr:is([aria-pressed="true"], :has(:checked), .row:has(> .pwr :checked) dialog *):not([aria-busy]) .led::after {
   animation: breathe 3.2s ease-in-out infinite alternate;
 }
 .pwr[aria-busy="true"] {
@@ -2562,10 +2562,10 @@ h1 {
   .pwr:not(:is([aria-pressed="true"], :has(:checked)), [aria-busy="true"]):hover i {
     transform: translateY(2px);
   }
-  .pwr:is([aria-pressed="true"], :has(:checked)):not([aria-busy="true"]):hover i {
+  .pwr:is([aria-pressed="true"], :has(:checked), .row:has(> .pwr :checked) dialog *):not([aria-busy="true"]):hover i {
     transform: translateY(2px);
   }
-  .pwr:is([aria-pressed="true"], :has(:checked)):not([aria-busy="true"]):hover .led::after {
+  .pwr:is([aria-pressed="true"], :has(:checked), .row:has(> .pwr :checked) dialog *):not([aria-busy="true"]):hover .led::after {
     opacity: 0.35;
   }
   .pctl:has(.pwr:not([aria-busy="true"]):hover) .pcap,
@@ -2688,11 +2688,11 @@ h1 {
 .rig:is([data-state="starting"], [data-state="restarting"]) .cable::before {
   background: #5b95f0;
 }
-.rig[data-state="running"] .cable i::after {
+.row:has(> .pwr :checked) .rig .cable i::after {
   transform: scaleX(1);
 }
-.rig[data-state="running"] .cable::before,
-.rig[data-state="running"] .cable::after {
+.row:has(> .pwr :checked) .rig .cable::before,
+.row:has(> .pwr :checked) .rig .cable::after {
   background: #3dc985;
 }
 @keyframes current {
@@ -2821,7 +2821,7 @@ h1 {
   outline: 2px solid var(--blue);
   outline-offset: 3px;
 }
-.rig[data-state="running"] .ocap {
+.row:has(> .pwr :checked) .rig .ocap {
   color: var(--blue);
   font-weight: 600;
 }
@@ -3018,7 +3018,7 @@ h1 {
   width: 15px;
   height: 15px;
 }
-.rig[data-state="running"] .ocap {
+.row:has(> .pwr :checked) .rig .ocap {
   color: var(--blue);
 }
 .okey svg {
@@ -4818,10 +4818,10 @@ h1 {
   .u .pwr:not(:is([aria-pressed="true"], :has(:checked)), [aria-busy="true"], :disabled, :has(:disabled)):hover i {
     color: var(--blue);
   }
-  .u .pwr:is([aria-pressed="true"], :has(:checked)):not([aria-busy="true"]):hover i {
+  .u .pwr:is([aria-pressed="true"], :has(:checked), .row:has(> .pwr :checked) dialog *):not([aria-busy="true"]):hover i {
     color: var(--red);
   }
-  .u .pwr:is([aria-pressed="true"], :has(:checked)):not([aria-busy="true"]):hover .led::after {
+  .u .pwr:is([aria-pressed="true"], :has(:checked), .row:has(> .pwr :checked) dialog *):not([aria-busy="true"]):hover .led::after {
     opacity: 1;
     animation: none;
     background: var(--red);
@@ -5174,7 +5174,7 @@ h1 {
 .row .rb svg {
   animation: none !important;
 }
-.pwr:is([aria-pressed="true"], :has(:checked)):not([aria-busy]) .led::after {
+.pwr:is([aria-pressed="true"], :has(:checked), .row:has(> .pwr :checked) dialog *):not([aria-busy]) .led::after {
   animation: none;
 }
 .rkey .okey.plan,
@@ -5406,4 +5406,10 @@ dialog.panel {
       opacity: 0;
     }
   }
+}
+
+/* The panel follows its row's power checkbox. */
+.row:has(> .pwr :checked) dialog.panel .off,
+.row:not(:has(> .pwr :checked)) dialog.panel .on {
+  display: none;
 }
