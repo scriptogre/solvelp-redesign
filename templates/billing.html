@@ -111,7 +111,7 @@
           <input
             class="range"
             type="range"
-            id="amt"
+            id="amt" oninput="const amount = +this.value; this.style.setProperty('--p', (amount - 10) / 90); document.getElementById('d-amt').textContent = '$' + amount; document.getElementById('d-after').textContent = '$' + (24.6 + amount).toFixed(2); document.getElementById('add-label').textContent = 'Add $' + amount;"
             min="10"
             max="100"
             step="5"
@@ -133,9 +133,8 @@
           <div class="dact">
             <button
               class="btn primary"
-              data-add=""
             >
-              <span class="f"><span>Add $20</span></span>
+              <span class="f"><span id="add-label">Add $20</span></span>
             </button>
             <small>Charged to •••• 4242</small>
           </div>
