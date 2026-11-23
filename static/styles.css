@@ -3627,7 +3627,7 @@ h1 {
 .auto .sents {
   transition: opacity 0.2s ease;
 }
-.auto.off .sents {
+.auto:has(#au:not(:checked)) .sents {
   opacity: 0.4;
 }
 .auto .err {
@@ -5412,4 +5412,30 @@ dialog.panel {
 .row:has(> .pwr :checked) dialog.panel .off,
 .row:not(:has(> .pwr :checked)) dialog.panel .on {
   display: none;
+}
+
+/* Auto top-up: native number fields. The switch dims them, and each error
+   shows only after the person leaves a field with a value out of range. */
+#auto {
+  & .slot input {
+    width: auto;
+    field-sizing: content;
+    min-width: 1ch;
+    appearance: textfield;
+
+    &::-webkit-inner-spin-button,
+    &::-webkit-outer-spin-button {
+      appearance: none;
+    }
+  }
+
+  & .err {
+    display: none;
+  }
+
+  &:has(#au-t:user-invalid) #au-t-error,
+  &:has(#au-a:user-invalid) #au-a-error,
+  &:has(#au-c:user-invalid) #au-c-error {
+    display: block;
+  }
 }

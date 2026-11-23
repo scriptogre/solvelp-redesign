@@ -171,11 +171,9 @@
                 <label class="slot">
                   $
                   <input
-                    id="au-t"
-                    inputmode="decimal"
+                    id="au-t" type="number" min="1" max="100" step="1" value="5" aria-describedby="au-t-error"
                     autocomplete="off"
                     aria-label="Top up below this amount"
-                    style="width: 1.5ch"
                   />
                 </label>
                 ,
@@ -185,11 +183,9 @@
                 <label class="slot">
                   $
                   <input
-                    id="au-a"
-                    inputmode="decimal"
+                    id="au-a" type="number" min="5" max="500" step="1" value="20" aria-describedby="au-a-error"
                     autocomplete="off"
                     aria-label="Amount to add each time"
-                    style="width: 2.5ch"
                   />
                 </label>
                 .
@@ -200,23 +196,18 @@
               <label class="slot">
                 <span class="cur">$</span>
                 <input
-                  id="au-c"
-                  inputmode="decimal"
+                  id="au-c" type="number" min="5" max="1000" step="1" aria-describedby="au-c-error"
                   autocomplete="off"
                   placeholder="no limit"
                   aria-label="Monthly top-up limit, optional"
-                  style="width: 8.5ch"
                 />
               </label>
               a month.
             </p>
           </div>
-          <p
-            class="err"
-            id="au-e"
-            role="alert"
-            hidden=""
-          ></p>
+          <p class="err" id="au-t-error">Pick a trigger from $1 to $100.</p>
+<p class="err" id="au-a-error">Add between $5 and $500 each time.</p>
+<p class="err" id="au-c-error">Set a monthly limit from $5 to $1000, or leave it as any.</p>
         </section>
       </div>
       <div class="bcol">
