@@ -83,5 +83,11 @@
       "ports": [],
       "guest_link": false
     }
+  ],
+  "credit_history": [
+    {"date": "Oct 14", "description": "Auto top-up", "amount": "+$20.00"},
+    {"date": "Sep 30", "description": "Added credits", "amount": "+$25.00"},
+    {"date": "Sep 21", "description": "Auto top-up", "amount": "+$20.00"},
+    {"date": "Sep 3", "description": "Welcome credit", "amount": "+$3.00"}
   ]
 }

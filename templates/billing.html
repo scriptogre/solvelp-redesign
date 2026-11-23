@@ -223,29 +223,16 @@
           <div class="receipt">
             <header>
               <span>Credits added</span>
-              <span>4</span>
+              <span>{{ credit_history | length }}</span>
             </header>
             <ol>
-              <li>
-                <span>Oct 14</span>
-                <span>Auto top-up</span>
-                <strong>+$20.00</strong>
-              </li>
-              <li>
-                <span>Sep 30</span>
-                <span>Added credits</span>
-                <strong>+$25.00</strong>
-              </li>
-              <li>
-                <span>Sep 21</span>
-                <span>Auto top-up</span>
-                <strong>+$20.00</strong>
-              </li>
-              <li>
-                <span>Sep 3</span>
-                <span>Welcome credit</span>
-                <strong>+$3.00</strong>
-              </li>
+              {% for credit in credit_history %}
+                <li>
+                  <span>{{ credit.date }}</span>
+                  <span>{{ credit.description }}</span>
+                  <strong>{{ credit.amount }}</strong>
+                </li>
+              {% endfor %}
             </ol>
           </div>
         </section>
