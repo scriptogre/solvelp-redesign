@@ -172,7 +172,7 @@
     </span>
     </section>
     </div>
-      <div class="pbody">
+      <div class="panel-content">
       <section class="psec" aria-labelledby="access-{{ instance.id }}">
         {% set colors = {"You": "#8DB2EC", "Maya Chen": "#A3D7BA", "Ola Berg": "#EDAEC0", "Jeremy Howard": "#F4C08E"} %}
         {% if instance.owner %}
@@ -227,13 +227,11 @@
         {% endif %}
       </section>
           {% if instance.owner %}
-      <section class="zone" aria-label="Instance actions">
-      <button class="btn ghost full dlbtn" title="answerai-onboarding.tar.gz" aria-label="Download answerai-onboarding.tar.gz">
+      <section class="instance-actions" aria-label="Instance actions">
+      <button class="btn ghost full download-instance" title="answerai-onboarding.tar.gz" aria-label="Download answerai-onboarding.tar.gz">
       <span class="f">
       <iconify-icon icon="lucide:download"></iconify-icon>
-      <span class="download-text">Download instance</span>
-      <span class="bar">
-      </span>
+      <span>Download instance</span>
       </span>
       </button>
       </section>
@@ -304,42 +302,24 @@
       </span>Memory</h3>
       <p class="lead">Changes apply when the instance restarts.</p>
       <fieldset class="ram" aria-labelledby="memory-{{ instance.id }}">
+      {% for memory in [2, 4, 8, 16] %}
       <label class="rk">
-      <input type="radio" name="memory-{{ instance.id }}" value="2" {% if instance.memory == 2 %}checked{% endif %}>
+      <input type="radio" name="memory-{{ instance.id }}" value="{{ memory }}" {% if instance.memory == memory %}checked{% endif %}>
       <span class="rkf">
-      <span class="num">2<small>GB</small></span>
+      <span class="num">{{ memory }}<small>GB</small></span>
       </span>
       </label>
-      <label class="rk">
-      <input type="radio" name="memory-{{ instance.id }}" value="4" {% if instance.memory == 4 %}checked{% endif %}>
-      <span class="rkf">
-      <span class="num">4<small>GB</small></span>
-      </span>
-      </label>
-      <label class="rk">
-      <input type="radio" name="memory-{{ instance.id }}" value="8" {% if instance.memory == 8 %}checked{% endif %}>
-      <span class="rkf">
-      <span class="num">8<small>GB</small></span>
-      </span>
-      </label>
-      <label class="rk">
-      <input type="radio" name="memory-{{ instance.id }}" value="16" {% if instance.memory == 16 %}checked{% endif %}>
-      <span class="rkf">
-      <span class="num">16<small>GB</small></span>
-      </span>
-      </label>
+      {% endfor %}
       </fieldset>
       </section>
-      <section class="zone" aria-label="Instance actions">
-      <button class="btn ghost full dlbtn" title="{{ instance.name }}.tar.gz" aria-label="Download {{ instance.name }}.tar.gz">
+      <section class="instance-actions" aria-label="Instance actions">
+      <button class="btn ghost full download-instance" title="{{ instance.name }}.tar.gz" aria-label="Download {{ instance.name }}.tar.gz">
       <span class="f">
       <iconify-icon icon="lucide:download"></iconify-icon>
-      <span class="download-text">Download instance</span>
-      <span class="bar">
-      </span>
+      <span>Download instance</span>
       </span>
       </button>
-      <button class="btn ghost red full" aria-expanded="false">
+      <button class="btn ghost red full">
       <span class="f">
       <iconify-icon icon="lucide:trash-2"></iconify-icon>Delete instance…</span>
       </button>

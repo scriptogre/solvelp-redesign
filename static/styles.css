@@ -1006,7 +1006,7 @@ h1 {
   color: var(--ink-3);
 }
 /* spacing scale: 4 inside a text unit, 12/16 inside a group, 24 between sub-groups, 40 between sections */
-.pbody {
+.panel-content {
   flex: 1;
   overflow: auto;
   padding: 28px 28px 32px;
@@ -1360,26 +1360,11 @@ h1 {
   text-overflow: ellipsis;
   white-space: nowrap;
 }
-.dlbtn {
+.download-instance {
   min-width: 112px;
 }
-.dlbtn .f {
+.download-instance .f {
   overflow: hidden;
-}
-.dlbtn .bar {
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  height: 3px;
-  background: var(--blue);
-  transform: scaleX(0);
-  transform-origin: left;
-  opacity: 0;
-}
-.dlbtn.busy .bar {
-  opacity: 1;
-  animation: fill 1.6s ease-out forwards;
 }
 @keyframes fill {
   to {
@@ -1536,7 +1521,7 @@ h1 {
 }
 
 /* instance actions: export, then delete, below one true boundary */
-.zone {
+.instance-actions {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   gap: 12px;
@@ -1544,16 +1529,14 @@ h1 {
   padding-top: 24px;
   border-top: 1px solid var(--line);
 }
-.zone > .dlbtn .f,
-.zone > div > [data-del] .f {
+.instance-actions > .download-instance .f{
   display: grid;
   grid-template-columns: 16px 148px;
   justify-content: center;
   text-align: left;
   gap: 10px;
 }
-.zone > .dlbtn .f :is(svg, iconify-icon),
-.zone > div > [data-del] .f :is(svg, iconify-icon) {
+.instance-actions > .download-instance .f :is(svg, iconify-icon){
   width: 16px;
   height: 16px;
 }
@@ -2043,10 +2026,10 @@ h1 {
     transform: translateY(100%);
     overflow: hidden;
   }
-  .pbody {
+  .panel-content {
     padding-top: 24px !important;
   }
-  .pbody {
+  .panel-content {
     padding: 4px 20px 28px;
     gap: 32px;
   }
@@ -4872,7 +4855,7 @@ h1 {
 
 /* Panel sections: bare icon headings; each section is a soft tinted block, no border or shadow.
    Spacing: 4 inside a text unit, 12 inside a group, 24 between groups, 16 between sections. */
-.pbody {
+.panel-content {
   gap: 16px;
 }
 .psec {
@@ -4909,7 +4892,7 @@ h1 {
 .psec .ram {
   background: #eaeef3;
 }
-.pbody > .psec:first-of-type {
+.panel-content > .psec:first-of-type {
   margin-top: 8px;
 }
 @media (max-width: 640px) {
@@ -5565,7 +5548,7 @@ iconify-icon {
     font-size: 13px;
   }
 
-  .zone .red & {
+  .instance-actions .red & {
     font-size: 16px;
   }
 }
