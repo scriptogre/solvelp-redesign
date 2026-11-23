@@ -176,7 +176,7 @@
       <section class="psec" aria-labelledby="access-{{ instance.id }}">
         {% set colors = {"You": "#8DB2EC", "Maya Chen": "#A3D7BA", "Ola Berg": "#EDAEC0", "Jeremy Howard": "#F4C08E"} %}
         {% if instance.owner %}
-        <div class="sh"><h3 id="access-{{ instance.id }}"><span class="hi" aria-hidden="true"><iconify-icon icon="lucide:users"></iconify-icon></span>Owner</h3></div>
+        <h3 id="access-{{ instance.id }}"><span class="hi" aria-hidden="true"><iconify-icon icon="lucide:users"></iconify-icon></span>Owner</h3>
         <ul class="people">
           <li class="person">
             <span class="pav" style="background:{{ colors[instance.owner] }}">{{ instance.owner.split() | map("first") | join }}</span>
@@ -184,7 +184,7 @@
           </li>
         </ul>
         {% else %}
-        <div class="sh"><h3 id="access-{{ instance.id }}"><span class="hi" aria-hidden="true"><iconify-icon icon="lucide:users"></iconify-icon></span>Access</h3></div>
+        <h3 id="access-{{ instance.id }}"><span class="hi" aria-hidden="true"><iconify-icon icon="lucide:users"></iconify-icon></span>Access</h3>
         <p class="lead">People you add can open, start and stop it.</p>
         <ul class="people">
           <li class="person">
@@ -239,12 +239,10 @@
       </section>
       {% else %}
       <section class="psec" aria-labelledby="apps-{{ instance.id }}">
-      <div class="sh">
       <h3 id="apps-{{ instance.id }}">
       <span class="hi" aria-hidden="true">
       <iconify-icon icon="lucide:link"></iconify-icon>
       </span>Published apps</h3>
-      </div>
       <p class="lead">Give apps on ports 6000–9999 a web address.</p>
       <div class="mhd" aria-hidden="true">
       <span>Port</span>
@@ -300,40 +298,34 @@
       </button>
       </section>
       <section class="psec" aria-labelledby="memory-{{ instance.id }}">
-      <div class="sh">
       <h3 id="memory-{{ instance.id }}">
       <span class="hi" aria-hidden="true">
       <iconify-icon icon="lucide:cpu"></iconify-icon>
       </span>Memory</h3>
-      </div>
       <p class="lead">Changes apply when the instance restarts.</p>
       <fieldset class="ram" aria-labelledby="memory-{{ instance.id }}">
       <label class="rk">
       <input type="radio" name="memory-{{ instance.id }}" value="2" {% if instance.memory == 2 %}checked{% endif %}>
       <span class="rkf">
-      <span class="num">2<small>GB</small>
-      </span>
+      2<small>GB</small>
       </span>
       </label>
       <label class="rk">
       <input type="radio" name="memory-{{ instance.id }}" value="4" {% if instance.memory == 4 %}checked{% endif %}>
       <span class="rkf">
-      <span class="num">4<small>GB</small>
-      </span>
+      4<small>GB</small>
       </span>
       </label>
       <label class="rk">
       <input type="radio" name="memory-{{ instance.id }}" value="8" {% if instance.memory == 8 %}checked{% endif %}>
       <span class="rkf">
-      <span class="num">8<small>GB</small>
-      </span>
+      8<small>GB</small>
       </span>
       </label>
       <label class="rk">
       <input type="radio" name="memory-{{ instance.id }}" value="16" {% if instance.memory == 16 %}checked{% endif %}>
       <span class="rkf">
-      <span class="num">16<small>GB</small>
-      </span>
+      16<small>GB</small>
       </span>
       </label>
       </fieldset>
@@ -347,12 +339,10 @@
       </span>
       </span>
       </button>
-      <div>
       <button class="btn ghost red full" aria-expanded="false">
       <span class="f">
       <iconify-icon icon="lucide:trash-2"></iconify-icon>Delete instance…</span>
       </button>
-      </div>
       </section>
       {% endif %}
     </div>
