@@ -3276,7 +3276,7 @@ h1 {
   background: #fbfcfe;
   border-bottom: 1px solid var(--line);
 }
-.wcap {
+#balance-heading {
   display: block;
   margin-bottom: 8px;
   font: 500 12px var(--mono);
@@ -3417,17 +3417,17 @@ h1 {
 .billing-column + .billing-column {
   border-left: 1px solid var(--line);
 }
-.bsec h2 {
+.billing-column section h2 {
   margin: 0 0 16px;
   font: 600 15px/20px var(--ui);
 }
-.bhead {
+#auto > header {
   display: flex;
   align-items: center;
   gap: 12px;
   margin-bottom: 8px;
 }
-.bhead h2 {
+#auto > header h2 {
   margin: 0;
 }
 /* Dial: a ruler with a keycap thumb. */
@@ -3436,7 +3436,7 @@ h1 {
   align-items: baseline;
   gap: 12px;
 }
-.damt {
+.credit-preview > output {
   font: 600 32px/1 var(--display);
 }
 .projected-total {
@@ -3992,7 +3992,7 @@ h1 {
   grid-column: 2;
   min-width: 0;
 }
-.steps .t {
+.steps .step-content > :first-child {
   display: block;
   padding-top: 2px;
   font-size: 14px;
@@ -4000,7 +4000,7 @@ h1 {
   color: var(--ink-3);
   transition: color 0.2s ease;
 }
-.steps li:is(.now, .done) .t {
+.steps li:is(.now, .done) .step-content > :first-child {
   color: var(--ink);
 }
 .terminal-command {

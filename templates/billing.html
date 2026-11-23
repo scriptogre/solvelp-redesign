@@ -24,7 +24,6 @@
       aria-labelledby="balance-heading"
     >
       <span
-        class="wcap"
         id="balance-heading"
       >
         Balance
@@ -75,13 +74,10 @@
       <div class="billing-column">
 
         <!-- Add credits -->
-        <section
-          class="bsec"
-        >
+        <section>
           <h2>Add credits</h2>
           <div class="credit-preview">
             <output
-              class="damt"
               id="selected-amount"
               for="credit-amount"
             >
@@ -150,10 +146,10 @@
 
         <!-- Auto top-up -->
         <section
-          class="bsec auto"
+          class="auto"
           id="auto"
         >
-          <div class="bhead">
+          <header>
             <h2>Auto top-up</h2>
             <span
               class="saved"
@@ -170,7 +166,7 @@
               />
               <i><b></b></i>
             </span>
-          </div>
+          </header>
           <div class="top-up-rules">
             <p class="top-up-rule">
               When my balance drops below
@@ -252,9 +248,7 @@
       <div class="billing-column">
 
         <!-- Payment card -->
-        <section
-          class="bsec"
-        >
+        <section>
           <h2>Payment card</h2>
           <div class="payment-method">
             <div
@@ -279,9 +273,7 @@
         </section>
 
         <!-- Credit history -->
-        <section
-          class="bsec"
-        >
+        <section>
           <h2>Credit history</h2>
           <div class="receipt">
             <header>
@@ -381,7 +373,7 @@
             <ol class="steps">
               <li class="now">
                 <div class="step-content">
-                  <span class="t">Run this in a terminal</span>
+                  <span>Run this in a terminal</span>
                   <div class="terminal-command">
                     <code>codex login &amp;&amp; cat ~/.codex/auth.json</code>
                     <button
@@ -398,12 +390,11 @@
                 </div>
               </li>
               <li>
-                <div class="step-content"><span class="t">Sign in when your browser opens</span></div>
+                <div class="step-content"><span>Sign in when your browser opens</span></div>
               </li>
               <li>
                 <div class="step-content">
                   <label
-                    class="t"
                     for="codex-credentials"
                   >
                     Paste what it prints
