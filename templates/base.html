@@ -36,6 +36,7 @@
           Solveit
         </a>
         <div class="sp"></div>
+        {% block account %}
         <div class="account">
           <button
             class="account-button"
@@ -134,10 +135,11 @@
             </a>
           </div>
         </div>
+        {% endblock %}
       </div>
     </header>
 
     {% block content %}{% endblock %}
-    <script src="static/app.js"></script>
+    {% block scripts %}<script src="static/app.js"></script>{% endblock %}
   </body>
 </html>

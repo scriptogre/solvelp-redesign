@@ -1,52 +1,8 @@
-<!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <meta
-      name="viewport"
-      content="width=device-width, initial-scale=1"
-    />
-    <title>Sign in · Solveit</title>
-    <meta
-      name="description"
-      content="Sign in to Solveit with Google."
-    />
-    <link
-      rel="icon"
-      type="image/svg+xml"
-      href="static/logo.svg"
-    />
-    <link
-      rel="preconnect"
-      href="https://fonts.googleapis.com"
-    />
-    <link
-      rel="preconnect"
-      href="https://fonts.gstatic.com"
-      crossorigin
-    />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Figtree:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap"
-      rel="stylesheet"
-    />
-    <link
-      rel="stylesheet"
-      href="static/styles.css"
-    />
-  </head>
-  <body ontouchstart="">
-    <header class="top">
-      <div class="top-in">
-        <a
-          class="logo"
-          href="signin.html"
-        >
-          <img class="mark" src="static/logo.svg" width="22" height="22" alt="">
-          Solveit
-        </a>
-        <div class="sp"></div>
-      </div>
-    </header>
+{% extends "base.html" %}
+{% block title %}Sign in{% endblock %}
+{% block account %}{% endblock %}
+{% block scripts %}{% endblock %}
+{% block content %}
     <main class="auth">
       <section
         class="authcard dropzone"
@@ -112,5 +68,4 @@
         </div>
       </section>
     </main>
-  </body>
-</html>
+{% endblock %}
