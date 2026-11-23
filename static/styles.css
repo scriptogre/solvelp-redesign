@@ -5491,3 +5491,21 @@ dialog.new-instance {
     gap: 8px;
   }
 }
+
+/* Rename: the pencil swaps the title for an input. */
+.ptitle {
+  & .rename {
+    display: none;
+  }
+
+  &:has(.rename-toggle:checked) {
+    & h2,
+    & label[for^="rename-"] {
+      display: none;
+    }
+
+    & .rename {
+      display: block;
+    }
+  }
+}

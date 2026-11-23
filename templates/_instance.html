@@ -97,9 +97,9 @@
     </span>
     <div class="ptitle">
     <h2 id="panel-name-{{ instance.id }}" title="{{ instance.name }}">{{ instance.name }}</h2>
-    {% if not instance.owner %}<button class="tert icon sm" data-rename="" aria-label="Rename">
+    {% if not instance.owner %}<input class="rename-toggle" type="checkbox" id="rename-{{ instance.id }}" hidden><label class="tert icon sm" for="rename-{{ instance.id }}" aria-label="Rename">
     <iconify-icon icon="lucide:pencil" width="16" height="16" aria-hidden="true"></iconify-icon>
-    </button>{% endif %}
+    </label><form class="rename" method="dialog"><label class="sr" for="rename-name-{{ instance.id }}">Instance name</label><input id="rename-name-{{ instance.id }}" value="{{ instance.name }}" maxlength="60" required></form>{% endif %}
     </div>
     <button class="tert icon" data-close="" commandfor="panel-{{ instance.id }}" command="close" aria-label="Close">
     <iconify-icon icon="lucide:x" width="16" height="16" aria-hidden="true"></iconify-icon>
