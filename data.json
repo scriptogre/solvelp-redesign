@@ -2,7 +2,7 @@
   "instances": [
     {
       "id": 1,
-      "name": "thesis-analysis",
+      "name": "research-notes",
       "state": "running",
       "used": "12 min ago",
       "owner": null,
@@ -10,7 +10,7 @@
     },
     {
       "id": 2,
-      "name": "personal",
+      "name": "sandbox",
       "state": "stopped",
       "used": "yesterday",
       "owner": null,
@@ -18,7 +18,7 @@
     },
     {
       "id": 3,
-      "name": "ml-course-fastai-lesson-7-experiments-long-name",
+      "name": "fastai-lesson-7",
       "state": "stopped",
       "used": "3 days ago",
       "owner": null,
@@ -26,7 +26,7 @@
     },
     {
       "id": 4,
-      "name": "answerai-onboarding",
+      "name": "team-onboarding",
       "state": "running",
       "used": "1 h ago",
       "owner": "Jeremy Howard",
@@ -34,7 +34,7 @@
     },
     {
       "id": 5,
-      "name": "stats-homework",
+      "name": "stats-assignment",
       "state": "stopped",
       "used": "Oct 2",
       "owner": "Maya Chen",
