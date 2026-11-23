@@ -125,7 +125,7 @@ html {
 .logo:focus-visible {
   outline: none;
 }
-.logo:focus-visible .wm {
+.logo:focus-visible {
   outline: 2px solid var(--blue);
   outline-offset: 4px;
   border-radius: 4px;
