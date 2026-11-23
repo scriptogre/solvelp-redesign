@@ -16,31 +16,22 @@
   <div class="sheet">
     <!-- Wallet balance -->
     <section class="wallet" aria-labelledby="balance-heading">
-      <span id="balance-heading">Balance</span>
-      <output class="wallet-balance" aria-live="polite">$24.60</output>
-      <span class="msub">≈ 36 days at $0.68/day</span>
-      <div class="tank" aria-hidden="true" style="--t: 0.03333333333333333">
-        <div class="tank-interior">
-          <div class="tank-levels">
-            <i class="projected-level"></i>
-            <i class="current-level"></i>
-          </div>
+      <h2 id="balance-heading">Balance</h2>
+      <output>$24.60</output>
+      <p>≈ 36 days at $0.68/day</p>
+
+      <figure class="balance-gauge" aria-label="Wallet balance gauge">
+        <div class="balance-track" aria-hidden="true">
+          <span class="current-level"></span>
         </div>
-        <div class="threshold-track">
-          <span class="threshold-marker">
-            <span>
-              Auto top-up
-              <b>$5</b>
-            </span>
-          </span>
-        </div>
-      </div>
-      <div class="tank-scale" aria-hidden="true" style="--n: 15">
-        <span>$0</span>
-        <span>$50</span>
-        <span>$100</span>
-        <span>$150</span>
-      </div>
+        <figcaption>Auto top-up <b>$5</b></figcaption>
+      </figure>
+      <ul aria-label="Balance scale">
+        <li>$0</li>
+        <li>$50</li>
+        <li>$100</li>
+        <li>$150</li>
+      </ul>
     </section>
 
     <div class="billing-columns">
@@ -67,7 +58,7 @@
             aria-label="Credit amount"
             oninput="
               const amount = this.valueAsNumber;
-              const wallet = document.querySelector('.wallet-balance');
+              const wallet = document.querySelector('.wallet output');
               const balance = Number(wallet.textContent.trim().slice(1));
               this.closest('main').style.setProperty('--credit-amount', amount);
               this.style.setProperty('--p', (amount - 10) / 90);
@@ -94,13 +85,13 @@
               type="button"
               onclick="
                 const slider = document.getElementById('credit-amount');
-                const wallet = document.querySelector('.wallet-balance');
+                const wallet = document.querySelector('.wallet output');
                 const balance = Number(wallet.textContent.trim().slice(1)) + slider.valueAsNumber;
                 const formattedBalance = '$' + balance.toFixed(2);
                 wallet.textContent = formattedBalance;
                 document.getElementById('current-credit-balance').textContent = formattedBalance;
                 this.closest('main').style.setProperty('--balance', balance);
-                document.querySelector('.wallet .msub').textContent =
+                document.querySelector('.wallet p').textContent =
                   '≈ ' + Math.floor(balance / 0.68) + ' days at $0.68/day';
                 slider.dispatchEvent(new Event('input'));
               "

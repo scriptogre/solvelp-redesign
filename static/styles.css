@@ -3296,7 +3296,8 @@ h1 {
   background: #fbfcfe;
   border-bottom: 1px solid var(--line);
 }
-#balance-heading {
+.wallet h2 {
+  margin: 0;
   display: block;
   margin-bottom: 8px;
   font: 500 12px var(--mono);
@@ -3304,39 +3305,35 @@ h1 {
   text-transform: uppercase;
   color: var(--ink-2);
 }
-.wallet-balance {
+.wallet output {
   display: block;
   font: 600 44px/1 var(--display);
   color: var(--ink);
 }
-.tank {
+.balance-gauge {
   position: relative;
   height: 36px;
-  margin-top: 40px;
-}
-.tank-interior {
-  position: absolute;
-  inset: 0;
+  margin: 40px 0 0;
   padding: 4px;
   border-radius: 14px;
   background: #edf1f7;
-  box-shadow:
-    inset 0 2px 4px rgba(29, 43, 68, 0.16),
-    inset 0 0 0 1px rgba(29, 43, 68, 0.06);
+  box-shadow: inset 0 2px 4px rgba(29, 43, 68, 0.16);
 }
-.tank-levels {
+.balance-track {
   position: relative;
   height: 100%;
   border-radius: 10px;
   overflow: hidden;
 }
-.tank-levels i {
+.balance-track::before,
+.current-level {
   position: absolute;
   inset: 0;
-  border-radius: 10px;
+  border-radius: inherit;
   transition: transform 0.7s cubic-bezier(0.3, 0.8, 0.2, 1);
 }
-.projected-level {
+.balance-track::before {
+  content: "";
   background: repeating-linear-gradient(-45deg, #c9daf7 0 5px, #dfe9fb 5px 10px);
   transform: translateX(calc((min(1, (var(--balance) + var(--credit-amount)) / 150) - 1) * 100%));
 }
@@ -3366,62 +3363,39 @@ h1 {
     transform: translateX(340%);
   }
 }
-.threshold-track {
+.balance-gauge figcaption {
   position: absolute;
   top: -24px;
   bottom: -6px;
-  left: 4px;
-  right: 4px;
-  pointer-events: none;
-}
-.threshold-marker {
-  position: absolute;
-  inset: 0;
-  transform: translateX(calc(var(--t) * 100%));
-  transition:
-    transform 0.45s var(--spring),
-    opacity 0.2s ease;
-}
-.threshold-marker::before {
-  content: "";
-  position: absolute;
-  left: 0;
-  top: 0;
-  bottom: 0;
+  left: calc(4px + (100% - 8px) / 30);
+  padding-left: 7px;
   border-left: 1.5px dashed var(--ink-2);
-}
-.threshold-marker span {
-  position: absolute;
-  top: 0;
-  left: 7px;
-  white-space: nowrap;
   font: 500 11.5px/14px var(--mono);
   color: var(--ink-2);
 }
-.tank.auto-off .threshold-marker {
-  opacity: 0;
-}
-.tank-scale {
+.wallet ul {
+  list-style: none;
+  padding-left: 0;
   display: flex;
   justify-content: space-between;
   margin: 8px 4px 0;
   padding-top: 9px;
   font: 500 11.5px var(--mono);
   color: var(--ink-3);
-  background: repeating-linear-gradient(90deg, #cdd6e3 0 1px, transparent 1px calc(100% / var(--n)))
+  background: repeating-linear-gradient(90deg, #cdd6e3 0 1px, transparent 1px calc(100% / 15))
     top left/100% 5px no-repeat;
   box-shadow: inset -1px 0 0 transparent;
 }
-.tank-scale span {
+.wallet ul li {
   display: flex;
   justify-content: center;
   width: 0;
   white-space: nowrap;
 }
-.tank-scale span:first-child {
+.wallet ul li:first-child {
   justify-content: flex-start;
 }
-.tank-scale span:last-child {
+.wallet ul li:last-child {
   justify-content: flex-end;
 }
 .billing-columns {
@@ -3767,9 +3741,9 @@ h1 {
   animation: rise 0.5s var(--spring);
 }
 @media (prefers-reduced-motion: reduce) {
-  .tank-levels i,
+  .balance-track::before,
+  .current-level,
   .current-level::after,
-  .threshold-marker,
   .card-illustration,
   .receipt ol li {
     transition: none !important;
@@ -3780,7 +3754,7 @@ h1 {
   .wallet {
     padding: 24px 20px 20px;
   }
-  .wallet-balance {
+  .wallet output {
     font-size: 38px;
   }
   .billing-columns {
@@ -4118,6 +4092,14 @@ h1 {
 .mbig {
   display: block;
   font: 600 44px/1 var(--display);
+}
+.wallet p {
+  margin: 0;
+
+  display: block;
+  margin-top: 10px;
+  font: 500 13px var(--mono);
+  color: var(--ink-3);
 }
 .msub {
   display: block;
