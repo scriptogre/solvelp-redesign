@@ -3285,7 +3285,7 @@ h1 {
 
 /* Billing: a wallet. The tank is the balance, the dial previews what Add puts in,
    and the auto top-up sentence draws its trigger as the dashed mark on the tank. */
-.sheet {
+#billing > article {
   background: #fff;
   border: 1px solid var(--line);
   border-radius: 20px;
@@ -3402,16 +3402,16 @@ h1 {
   display: grid;
   grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
 }
-.billing-column {
+#billing .billing-columns > div {
   display: grid;
   align-content: start;
   gap: 44px;
   padding: 32px;
 }
-.billing-column + .billing-column {
+#billing .billing-columns > div + div {
   border-left: 1px solid var(--line);
 }
-.billing-column section h2 {
+#billing .billing-columns > div > section h2 {
   margin: 0 0 16px;
   font: 600 15px/20px var(--ui);
 }
@@ -3760,11 +3760,11 @@ h1 {
   .billing-columns {
     grid-template-columns: 1fr;
   }
-  .billing-column {
+  #billing .billing-columns > div {
     padding: 28px 20px;
     gap: 40px;
   }
-  .billing-column + .billing-column {
+  #billing .billing-columns > div + div {
     border-left: 0;
     border-top: 1px solid var(--line);
   }
@@ -4905,7 +4905,7 @@ h1 {
 }
 
 /* Billing: no outer card. Each part is its own white block on the grid, spaced apart. */
-#billing .sheet {
+#billing > article {
   background: none;
   border: 0;
   border-radius: 0;
@@ -4922,7 +4922,7 @@ h1 {
 #billing .billing-columns {
   gap: 16px;
 }
-#billing .billing-column {
+#billing .billing-columns > div {
   border: 0;
   border-radius: 20px;
   background: #fff;
