@@ -5,26 +5,34 @@
 {% block content %}
 <main id="billing">
   <a class="back-link" href="dashboard.html">
-    <iconify-icon icon="lucide:arrow-left" aria-hidden="true"></iconify-icon>
+    <iconify-icon icon="lucide:arrow-left"></iconify-icon>
     Instances
   </a>
   <header>
     <h1>Billing</h1>
   </header>
-  <article>
+
+  <!-- Every output follows the balance and the slider -->
+  <form
+    oninput="
+      style.setProperty('--balance', balance.value);
+      style.setProperty('--credit-amount', amount.value);
+      selected.value = add.value = amount.value;
+      current.value = balance.value;
+      days.value = Math.floor(balance.value / 0.68);
+      projected.value = (+balance.value + +amount.value).toFixed(2);
+    "
+  >
 
     <!-- Wallet -->
-    <section class="wallet">
+    <section id="wallet">
       <h2>Balance</h2>
-      <output>$24.60</output>
-      <p>≈ 36 days at $0.68/day</p>
-      <figure class="balance-gauge" aria-label="Wallet balance gauge">
-        <div class="balance-track" aria-hidden="true">
-          <span class="current-level"></span>
-        </div>
+      <output name="balance">24.60</output>
+      <p>≈ <output name="days">36</output> days at $0.68/day</p>
+      <figure>
         <figcaption>Auto top-up <b>$5</b></figcaption>
       </figure>
-      <ul aria-label="Balance scale">
+      <ul>
         <li>$0</li>
         <li>$50</li>
         <li>$100</li>
@@ -35,179 +43,75 @@
       <div>
 
         <!-- Add credits -->
-        <section>
+        <section id="add-credits">
           <h2>Add credits</h2>
-          <div class="credit-preview">
-            <output id="selected-amount" for="credit-amount">$20</output>
-            <span class="projected-total">
-              +
-              <span id="current-credit-balance">$24.60</span>
-              =
-              <b id="projected-balance">$44.60</b>
-            </span>
-          </div>
-
-          <!-- Credit amount slider -->
-          <input
-            class="range"
-            type="range"
-            id="credit-amount"
-            aria-label="Credit amount"
-            oninput="
-              const amount = this.valueAsNumber;
-              const wallet = document.querySelector('.wallet output');
-              const balance = Number(wallet.textContent.trim().slice(1));
-              this.closest('main').style.setProperty('--credit-amount', amount);
-              this.style.setProperty('--p', (amount - 10) / 90);
-              document.getElementById('selected-amount').textContent = '$' + amount;
-              document.getElementById('projected-balance').textContent =
-                '$' + (balance + amount).toFixed(2);
-              document.getElementById('add-label').textContent = 'Add $' + amount;
-            "
-            min="10"
-            max="100"
-            step="5"
-            value="20"
-            style="--p: 0.1111111111111111"
-          />
-          <div class="slider-ticks" aria-hidden="true"></div>
-          <div class="slider-limits" aria-hidden="true">
-            <span>$10</span>
-            <span>$100</span>
-          </div>
-          <div class="purchase-actions">
+          <p>
+            <output name="selected">20</output>
+            + <output name="current">24.60</output> = <output name="projected">44.60</output>
+          </p>
+          <input type="range" name="amount" min="10" max="100" step="5" value="20" />
+          <datalist>
+            <option label="$10"></option>
+            <option label="$100"></option>
+          </datalist>
+          <footer>
             <button
               class="btn primary"
               type="button"
-              onclick="
-                const slider = document.getElementById('credit-amount');
-                const wallet = document.querySelector('.wallet output');
-                const balance = Number(wallet.textContent.trim().slice(1)) + slider.valueAsNumber;
-                const formattedBalance = '$' + balance.toFixed(2);
-                wallet.textContent = formattedBalance;
-                document.getElementById('current-credit-balance').textContent = formattedBalance;
-                this.closest('main').style.setProperty('--balance', balance);
-                document.querySelector('.wallet p').textContent =
-                  '≈ ' + Math.floor(balance / 0.68) + ' days at $0.68/day';
-                slider.dispatchEvent(new Event('input'));
-              "
+              onclick="balance.value = projected.value; form.oninput()"
             >
-              <span class="f" id="add-label">Add $20</span>
+              <span class="f"><output name="add">20</output></span>
             </button>
             <small>Charged to •••• 4242</small>
-          </div>
+          </footer>
         </section>
 
         <!-- Auto top-up -->
-        <section class="auto" id="auto">
+        <section id="auto-top-up">
           <header>
             <h2>Auto top-up</h2>
-            <span class="saved" aria-live="polite"></span>
             <span class="sw">
-              <input
-                type="checkbox"
-                role="switch"
-                class="switch"
-                id="enable-auto-top-up"
-                aria-label="Auto top-up"
-                checked=""
-              />
+              <input class="switch" type="checkbox" checked />
               <i><b></b></i>
             </span>
           </header>
-          <div class="top-up-rules">
-            <p class="top-up-rule">
-              When my balance drops below
-              <span class="keep-together">
-                <label class="slot">
-                  $
-                  <input
-                    id="top-up-threshold"
-                    type="number"
-                    min="1"
-                    max="100"
-                    step="1"
-                    value="5"
-                    aria-describedby="threshold-error"
-                    autocomplete="off"
-                    aria-label="Top up below this amount"
-                  />
-                </label>
-                ,
-              </span>
-              <span class="keep-together">
-                add
-                <label class="slot">
-                  $
-                  <input
-                    id="top-up-amount"
-                    type="number"
-                    min="5"
-                    max="500"
-                    step="1"
-                    value="20"
-                    aria-describedby="top-up-amount-error"
-                    autocomplete="off"
-                    aria-label="Amount to add each time"
-                  />
-                </label>
-                .
-              </span>
-            </p>
-            <p class="top-up-rule sub">
-              Add at most
-              <label class="slot">
-                <span class="currency-symbol">$</span>
-                <input
-                  id="monthly-limit"
-                  type="number"
-                  min="5"
-                  max="1000"
-                  step="1"
-                  aria-describedby="monthly-limit-error"
-                  autocomplete="off"
-                  placeholder="no limit"
-                  aria-label="Monthly top-up limit, optional"
-                />
-              </label>
-              a month.
-            </p>
-          </div>
+          <p>
+            When my balance drops below
+            <label><input id="top-up-threshold" type="number" min="1" max="100" value="5" /></label>,
+            add
+            <label><input id="top-up-amount" type="number" min="5" max="500" value="20" /></label>.
+          </p>
+          <p>
+            Add at most
+            <label><input id="monthly-limit" type="number" min="5" max="1000" placeholder="no limit" /></label>
+            a month.
+          </p>
 
           <!-- Validation messages -->
-          <p class="field-error" id="threshold-error">
-            Pick a trigger from $1 to $100.
-          </p>
-          <p class="field-error" id="top-up-amount-error">
-            Add between $5 and $500 each time.
-          </p>
-          <p class="field-error" id="monthly-limit-error">
-            Set a monthly limit from $5 to $1000, or leave it as any.
-          </p>
+          <small id="threshold-error">Pick a trigger from $1 to $100.</small>
+          <small id="top-up-amount-error">Add between $5 and $500 each time.</small>
+          <small id="monthly-limit-error">Set a monthly limit from $5 to $1000, or leave it empty.</small>
         </section>
       </div>
       <div>
 
         <!-- Payment card -->
-        <section>
+        <section id="payment-card">
           <h2>Payment card</h2>
-          <div class="payment-method">
-            <div class="card-illustration" aria-hidden="true">
-              <span class="chip"></span>
-              <span class="card-number">•••• 4242</span>
-              <span class="card-details">
-                <span>08/28</span>
-                <span>VISA</span>
-              </span>
+          <figure>
+            <div>
+              <span>•••• 4242</span>
+              <span>08/28</span>
+              <span>VISA</span>
             </div>
-            <div class="payment-details">
+            <figcaption>
               <b>Visa ending 4242</b>
               <small>Expires 08/28</small>
-              <button class="btn sm ghost tert">
+              <button class="btn sm ghost tert" type="button">
                 <span class="f">Replace card</span>
               </button>
-            </div>
-          </div>
+            </figcaption>
+          </figure>
         </section>
 
         <!-- Credit history -->
@@ -233,117 +137,76 @@
     </div>
 
     <!-- Link subscriptions -->
-    <section class="subscriptions">
+    <section id="subscriptions">
       <h2>Link subscriptions</h2>
       <ul>
 
         <!-- Claude Code -->
         <li class="connected">
-          <span class="provider-logo" aria-hidden="true">
-            <iconify-icon icon="ri:claude-fill" height="22" aria-hidden="true"></iconify-icon>
-          </span>
-          <div class="provider-details">
-            <b>Claude Code</b>
-            <span class="connection-status">Max plan</span>
-          </div>
-          <div class="subscription-actions">
-            <button
-              class="tert icon"
-              title="Replace sign-in"
-              aria-label="Replace Claude Code sign-in"
-            >
-              <iconify-icon icon="lucide:rotate-cw" height="16" aria-hidden="true"></iconify-icon>
-            </button>
-            <button
-              class="tert warn icon"
-              title="Disconnect"
-              aria-label="Disconnect Claude Code"
-            >
-              <iconify-icon icon="lucide:trash-2" height="16" aria-hidden="true"></iconify-icon>
-            </button>
-          </div>
+          <iconify-icon icon="ri:claude-fill"></iconify-icon>
+          <b>Claude Code</b>
+          <small>Max plan</small>
+          <button class="tert icon" type="button" title="Replace sign-in">
+            <iconify-icon icon="lucide:rotate-cw"></iconify-icon>
+          </button>
+          <button class="tert warn icon" type="button" title="Disconnect">
+            <iconify-icon icon="lucide:trash-2"></iconify-icon>
+          </button>
         </li>
 
         <!-- Codex -->
-        <li class="disconnected">
-          <input
-            class="connect-toggle"
-            type="checkbox"
-            id="connect-codex"
-            hidden
-          />
-          <span class="provider-logo" aria-hidden="true">
-            <iconify-icon icon="ri:openai-fill" height="22" aria-hidden="true"></iconify-icon>
-          </span>
-          <div class="provider-details">
-            <b>Codex</b>
-            <span class="connection-status">Not connected</span>
-          </div>
-          <div class="subscription-actions">
-            <label class="btn sm" for="connect-codex">
-              <span class="f">
-                <iconify-icon icon="lucide:plus" height="13" aria-hidden="true"></iconify-icon>
-                Connect
-              </span>
-            </label>
-          </div>
-          <div class="connection-guide">
-            <ol class="steps">
-              <li class="now">
-                <div class="step-content">
-                  <span>Run this in a terminal</span>
-                  <div class="terminal-command">
-                    <code>codex login &amp;&amp; cat ~/.codex/auth.json</code>
-                    <button
-                      class="tert icon"
-                      type="button"
-                      aria-label="Copy command"
-                      onclick="
-                        navigator.clipboard.writeText(this.previousElementSibling.textContent)
-                      "
-                    >
-                      <iconify-icon icon="lucide:copy"></iconify-icon>
-                    </button>
-                  </div>
-                </div>
+        <li>
+          <iconify-icon icon="ri:openai-fill"></iconify-icon>
+          <b>Codex</b>
+          <small>Not connected</small>
+          <label class="btn sm" for="connect-codex">
+            <span class="f">
+              <iconify-icon icon="lucide:plus"></iconify-icon>
+              Connect
+            </span>
+          </label>
+          <input id="connect-codex" type="checkbox" hidden />
+
+          <!-- Connection guide: the checkbox above opens it -->
+          <div>
+            <ol>
+              <li class="current">
+                Run this in a terminal
+                <p>
+                  <code>codex login &amp;&amp; cat ~/.codex/auth.json</code>
+                  <button
+                    class="tert icon"
+                    type="button"
+                    onclick="navigator.clipboard.writeText(this.previousElementSibling.textContent)"
+                  >
+                    <iconify-icon icon="lucide:copy"></iconify-icon>
+                  </button>
+                </p>
               </li>
+              <li>Sign in when your browser opens</li>
               <li>
-                <div class="step-content"><span>Sign in when your browser opens</span></div>
-              </li>
-              <li>
-                <div class="step-content">
-                  <label for="codex-credentials">Paste what it prints</label>
-                  <textarea
-                    id="codex-credentials"
-                    rows="2"
-                    spellcheck="false"
-                    autocapitalize="off"
-                    autocomplete="off"
-                    placeholder='{ "tokens": … }'
-                  ></textarea>
-                </div>
+                <label>
+                  Paste what it prints
+                  <textarea name="credentials" rows="2" placeholder='{ "tokens": … }'></textarea>
+                </label>
               </li>
             </ol>
-            <div class="guide-actions">
+            <footer>
               <label class="btn sm ghost tert" for="connect-codex">
                 <span class="f">Cancel</span>
               </label>
               <button
                 class="btn sm primary"
                 type="button"
-                onclick="
-                  navigator.clipboard
-                    .readText()
-                    .then((text) => (document.getElementById('codex-credentials').value = text))
-                "
+                onclick="navigator.clipboard.readText().then((text) => (credentials.value = text))"
               >
                 <span class="f">Paste</span>
               </button>
-            </div>
+            </footer>
           </div>
         </li>
       </ul>
     </section>
-  </article>
+  </form>
 </main>
 {% endblock %}
