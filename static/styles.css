@@ -3285,18 +3285,18 @@ h1 {
 
 /* Billing: a wallet. The tank is the balance, the dial previews what Add puts in,
    and the auto top-up sentence draws its trigger as the dashed mark on the tank. */
-.sheet {
+#billing > form {
   background: #fff;
   border: 1px solid var(--line);
   border-radius: 20px;
   overflow: hidden;
 }
-.wallet {
+#wallet {
   padding: 28px 32px 24px;
   background: #fbfcfe;
   border-bottom: 1px solid var(--line);
 }
-.wallet h2 {
+#wallet h2 {
   margin: 0;
   display: block;
   margin-bottom: 8px;
@@ -3305,75 +3305,54 @@ h1 {
   text-transform: uppercase;
   color: var(--ink-2);
 }
-.wallet output {
+#wallet > output {
   display: block;
   font: 600 44px/1 var(--display);
   color: var(--ink);
 }
-.balance-gauge {
+/* Gauge: the solid fill is the balance now, the striped fill is the balance after adding credits. */
+#wallet figure {
   position: relative;
   height: 36px;
   margin: 40px 0 0;
-  padding: 4px;
   border-radius: 14px;
   background: #edf1f7;
   box-shadow: inset 0 2px 4px rgba(29, 43, 68, 0.16);
-}
-.balance-track {
-  position: relative;
-  height: 100%;
-  border-radius: 10px;
-  overflow: hidden;
-}
-.balance-track::before,
-.current-level {
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  transition: transform 0.7s cubic-bezier(0.3, 0.8, 0.2, 1);
-}
-.balance-track::before {
-  content: "";
-  background: repeating-linear-gradient(-45deg, #c9daf7 0 5px, #dfe9fb 5px 10px);
-  transform: translateX(calc((min(1, (var(--balance) + var(--credit-amount)) / 150) - 1) * 100%));
-}
-.current-level {
-  overflow: hidden;
-  background: linear-gradient(#5b95f0, var(--blue));
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35);
-  transform: translateX(calc((min(1, var(--balance) / 150) - 1) * 100%));
-}
-.current-level::after {
-  content: "";
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  left: 0;
-  width: 30%;
-  background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.28) 50%, transparent);
-  transform: translateX(-110%);
-  animation: sheen 7s ease-in-out 1.5s infinite;
-}
-@keyframes sheen {
-  0% {
-    transform: translateX(-110%);
+
+  &::before,
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 4px auto 4px 4px;
+    border-radius: 10px;
+    transition: width 0.7s cubic-bezier(0.3, 0.8, 0.2, 1);
   }
-  30%,
-  100% {
-    transform: translateX(340%);
+
+  &::before {
+    width: calc(min(1, (var(--balance) + var(--credit-amount)) / 150) * (100% - 8px));
+    background: repeating-linear-gradient(-45deg, #c9daf7 0 5px, #dfe9fb 5px 10px);
+  }
+
+  &::after {
+    width: calc(min(1, var(--balance) / 150) * (100% - 8px));
+    background: linear-gradient(#5b95f0, var(--blue));
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35);
+  }
+
+  /* The dashed mark where auto top-up starts. */
+  figcaption {
+    position: absolute;
+    z-index: 1;
+    top: -24px;
+    bottom: -6px;
+    left: calc(4px + (100% - 8px) / 30);
+    padding-left: 7px;
+    border-left: 1.5px dashed var(--ink-2);
+    font: 500 11.5px/14px var(--mono);
+    color: var(--ink-2);
   }
 }
-.balance-gauge figcaption {
-  position: absolute;
-  top: -24px;
-  bottom: -6px;
-  left: calc(4px + (100% - 8px) / 30);
-  padding-left: 7px;
-  border-left: 1.5px dashed var(--ink-2);
-  font: 500 11.5px/14px var(--mono);
-  color: var(--ink-2);
-}
-.wallet ul {
+#wallet ul {
   list-style: none;
   padding-left: 0;
   display: flex;
@@ -3386,62 +3365,75 @@ h1 {
     top left/100% 5px no-repeat;
   box-shadow: inset -1px 0 0 transparent;
 }
-.wallet ul li {
+#wallet ul li {
   display: flex;
   justify-content: center;
   width: 0;
   white-space: nowrap;
 }
-.wallet ul li:first-child {
+#wallet ul li:first-child {
   justify-content: flex-start;
 }
-.wallet ul li:last-child {
+#wallet ul li:last-child {
   justify-content: flex-end;
 }
 .billing-columns {
   display: grid;
   grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
 }
-.billing-column {
+#billing .billing-columns > div {
   display: grid;
   align-content: start;
   gap: 44px;
   padding: 32px;
 }
-.billing-column + .billing-column {
+#billing .billing-columns > div + div {
   border-left: 1px solid var(--line);
 }
-.billing-column section h2 {
+#billing .billing-columns > div > section h2 {
   margin: 0 0 16px;
   font: 600 15px/20px var(--ui);
 }
-#auto > header {
+#auto-top-up > header {
   display: flex;
   align-items: center;
   gap: 12px;
   margin-bottom: 8px;
 }
-#auto > header h2 {
+#auto-top-up > header h2 {
   margin: 0;
 }
-/* Dial: a ruler with a keycap thumb. */
-.credit-preview {
-  display: flex;
-  align-items: baseline;
-  gap: 12px;
+/* Amounts: each output holds a plain number, and CSS adds the dollar sign. */
+#billing output::before {
+  content: "$";
 }
-.credit-preview > output {
-  font: 600 32px/1 var(--display);
+#wallet p output::before {
+  content: none;
 }
-.projected-total {
+#add-credits button output::before {
+  content: "Add $";
+}
+
+/* Add credits: the amount, then the balance it leads to. */
+#add-credits > p {
+  margin: 0;
   font: 500 13px var(--mono);
   color: var(--ink-3);
+
+  output:first-child {
+    margin-right: 4px;
+    font: 600 32px/1 var(--display);
+    color: var(--ink);
+  }
+
+  output:last-child {
+    font-weight: 600;
+    color: var(--blue);
+  }
 }
-.projected-total b {
-  font-weight: 600;
-  color: var(--blue);
-}
-.range {
+
+/* Slider: a ruler with a keycap thumb. */
+#add-credits input {
   -webkit-appearance: none;
   appearance: none;
   display: block;
@@ -3451,31 +3443,30 @@ h1 {
   background: transparent;
   cursor: pointer;
   touch-action: pan-y;
-  --p: 0.11;
 }
-.range:focus {
+#add-credits input:focus {
   outline: 0;
 }
-.range::-webkit-slider-runnable-track {
+#add-credits input::-webkit-slider-runnable-track {
   height: 10px;
   border-radius: 5px;
   background:
-    linear-gradient(#5b95f0, var(--blue)) 0 0 / calc(14px + (100% - 28px) * var(--p)) 100% no-repeat,
+    linear-gradient(#5b95f0, var(--blue)) 0 0 / calc(14px + (100% - 28px) * (var(--credit-amount) - 10) / 90) 100% no-repeat,
     #e6ecf4;
   box-shadow: inset 0 1px 2px rgba(29, 43, 68, 0.16);
 }
-.range::-moz-range-track {
+#add-credits input::-moz-range-track {
   height: 10px;
   border-radius: 5px;
   background: #e6ecf4;
   box-shadow: inset 0 1px 2px rgba(29, 43, 68, 0.16);
 }
-.range::-moz-range-progress {
+#add-credits input::-moz-range-progress {
   height: 10px;
   border-radius: 5px;
   background: linear-gradient(#5b95f0, var(--blue));
 }
-.range::-webkit-slider-thumb {
+#add-credits input::-webkit-slider-thumb {
   -webkit-appearance: none;
   width: 28px;
   height: 34px;
@@ -3499,7 +3490,7 @@ h1 {
     0 8px 10px -5px rgba(29, 43, 68, 0.32);
   transition: transform var(--release) var(--spring);
 }
-.range::-moz-range-thumb {
+#add-credits input::-moz-range-thumb {
   width: 28px;
   height: 34px;
   border: 0;
@@ -3510,7 +3501,7 @@ h1 {
     0 3px 0 #c3cddb,
     0 8px 10px -5px rgba(29, 43, 68, 0.32);
 }
-.range:active::-webkit-slider-thumb {
+#add-credits input:active::-webkit-slider-thumb {
   transform: translateY(2px);
   box-shadow:
     inset 0 0 0 1px var(--blue-line),
@@ -3518,170 +3509,195 @@ h1 {
     0 3px 5px -3px rgba(29, 43, 68, 0.3);
   transition-duration: var(--press);
 }
-.range:focus-visible::-webkit-slider-thumb {
+#add-credits input:focus-visible::-webkit-slider-thumb {
   outline: 2px solid var(--blue);
   outline-offset: 3px;
 }
-.slider-ticks {
-  height: 7px;
-  margin: 2px 14px 0;
-  border-right: 1px solid #cdd6e3;
-  background: repeating-linear-gradient(90deg, #cdd6e3 0 1px, transparent 1px calc(100% / 18));
-}
-.slider-limits {
+
+/* Ruler under the slider: tick marks, then the lowest and highest amount. */
+#add-credits datalist {
   display: flex;
   justify-content: space-between;
-  margin: 6px 0 0;
+  padding-top: 15px;
   font: 500 11.5px var(--mono);
   color: var(--ink-3);
+  background: repeating-linear-gradient(90deg, #cdd6e3 0 1px, transparent 1px calc((100% - 1px) / 18))
+    14px 2px / calc(100% - 27px) 7px no-repeat;
+
+  option {
+    padding: 0;
+  }
 }
-.purchase-actions {
+#add-credits > footer {
   display: flex;
   align-items: center;
   gap: 14px;
   margin-top: 20px;
+
+  small {
+    font: 500 12.5px var(--mono);
+    color: var(--ink-3);
+  }
 }
-.purchase-actions small {
-  font: 500 12.5px var(--mono);
-  color: var(--ink-3);
+
+/* Auto top-up: the rule is a sentence with number fields in it.
+   The switch dims the sentence. An error shows after a field holds a value out of range. */
+#auto-top-up {
+  > header .sw {
+    margin-left: auto;
+  }
+
+  > p {
+    margin: 0;
+    font-size: 16px;
+    line-height: 46px;
+    color: var(--ink);
+    transition: opacity 0.2s ease;
+  }
+
+  > p + p {
+    color: var(--ink-2);
+  }
+
+  &:has(.switch:not(:checked)) > p {
+    opacity: 0.4;
+  }
+
+  label {
+    display: inline-flex;
+    align-items: baseline;
+    height: 34px;
+    padding: 0 8px;
+    margin: 0 2px;
+    border-radius: 8px;
+    background: #f4f7fc;
+    border-bottom: 1.5px dashed #9dbbea;
+    font: 600 16px/34px var(--mono);
+    color: var(--blue);
+    cursor: text;
+    transition:
+      background-color 0.15s ease,
+      border-color 0.15s ease;
+
+    &::before {
+      content: "$";
+    }
+
+    &:has(:placeholder-shown)::before {
+      content: none;
+    }
+
+    &:focus-within {
+      background: var(--blue-soft);
+      border-bottom-style: solid;
+      border-bottom-color: var(--blue);
+    }
+  }
+
+  input[type="number"] {
+    field-sizing: content;
+    min-width: 1ch;
+    padding: 0;
+    border: 0;
+    outline: 0;
+    background: transparent;
+    font: inherit;
+    color: inherit;
+    appearance: textfield;
+
+    &::-webkit-inner-spin-button,
+    &::-webkit-outer-spin-button {
+      appearance: none;
+    }
+
+    &::placeholder {
+      font: 500 15px var(--ui);
+      color: #97aed6;
+    }
+  }
+
+  > small {
+    display: none;
+    margin-top: 4px;
+    font-size: 13px;
+    color: var(--red);
+  }
+
+  &:has(#top-up-threshold:user-invalid) #threshold-error,
+  &:has(#top-up-amount:user-invalid) #top-up-amount-error,
+  &:has(#monthly-limit:user-invalid) #monthly-limit-error {
+    display: block;
+  }
 }
-/* Auto top-up: the rule written as a sentence with fill-in slots. */
-.saved {
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  margin-left: auto;
-  font: 500 12.5px var(--ui);
-  color: var(--green);
-  opacity: 0;
-  transform: translateY(3px);
-  transition:
-    opacity 0.2s ease,
-    transform 0.2s ease;
-}
-.saved.show {
-  opacity: 1;
-  transform: none;
-}
-.top-up-rule {
-  margin: 0;
-  font-size: 16px;
-  line-height: 46px;
-  color: var(--ink);
-}
-.top-up-rule.sub {
-  color: var(--ink-2);
-}
-.slot {
-  display: inline-flex;
-  align-items: baseline;
-  height: 34px;
-  padding: 0 8px;
-  margin: 0 2px;
-  border-radius: 8px;
-  background: #f4f7fc;
-  border-bottom: 1.5px dashed #9dbbea;
-  font: 600 16px/34px var(--mono);
-  color: var(--blue);
-  cursor: text;
-  transition:
-    background-color 0.15s ease,
-    border-color 0.15s ease;
-}
-.slot input {
-  width: 2.5ch;
-  padding: 0;
-  border: 0;
-  outline: 0;
-  background: transparent;
-  font: inherit;
-  color: inherit;
-}
-.slot input::placeholder {
-  font-weight: 500;
-  color: #97aed6;
-}
-.slot:focus-within {
-  background: var(--blue-soft);
-  border-bottom-style: solid;
-  border-bottom-color: var(--blue);
-}
-.slot.bad {
-  background: var(--red-soft);
-  border-bottom-color: var(--red);
-  color: var(--red);
-}
-.auto .top-up-rules {
-  transition: opacity 0.2s ease;
-}
-.auto:has(#enable-auto-top-up:not(:checked)) .top-up-rules {
-  opacity: 0.4;
-}
-.auto .field-error {
-  margin-top: 4px;
-}
-/* Card: a little physical card on the plan. */
-.payment-method {
+
+/* Payment card: a small card beside its details. */
+#payment-card figure {
   display: flex;
   align-items: center;
   gap: 24px;
-}
-.card-illustration {
-  flex: none;
-  display: grid;
-  grid-template-rows: auto 1fr auto;
-  width: 164px;
-  height: 104px;
-  padding: 13px 14px;
-  border-radius: 12px;
-  color: #fff;
-  background:
-    linear-gradient(rgba(255, 255, 255, 0.09) 1px, transparent 1px) -1px -1px/12px 12px,
-    linear-gradient(90deg, rgba(255, 255, 255, 0.09) 1px, transparent 1px) -1px -1px/12px 12px,
-    linear-gradient(140deg, #4a86e8, #2357b3);
-  box-shadow:
-    0 3px 0 #1c4a99,
-    0 12px 18px -10px rgba(35, 87, 179, 0.55);
-  transform: rotate(-3deg);
-  transition: transform var(--release) var(--spring);
-}
-.chip {
-  width: 24px;
-  height: 18px;
-  border-radius: 5px;
-  background: rgba(255, 255, 255, 0.72);
-  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.4);
-}
-.card-number {
-  align-self: end;
-  font: 500 13.5px var(--mono);
-  letter-spacing: 0.08em;
-}
-.card-details {
-  display: flex;
-  justify-content: space-between;
-  margin-top: 4px;
-  font: 600 10.5px var(--mono);
-  letter-spacing: 0.06em;
-  opacity: 0.85;
-}
-@media (hover: hover) and (pointer: fine) {
-  .payment-method:hover .card-illustration {
-    transform: rotate(0) translateY(-2px);
+  margin: 0;
+
+  > div {
+    flex: none;
+    display: grid;
+    grid-template: auto 1fr auto / 1fr auto;
+    width: 164px;
+    height: 104px;
+    padding: 13px 14px;
+    border-radius: 12px;
+    color: #fff;
+    background:
+      linear-gradient(rgba(255, 255, 255, 0.09) 1px, transparent 1px) -1px -1px/12px 12px,
+      linear-gradient(90deg, rgba(255, 255, 255, 0.09) 1px, transparent 1px) -1px -1px/12px 12px,
+      linear-gradient(140deg, #4a86e8, #2357b3);
+    box-shadow:
+      0 3px 0 #1c4a99,
+      0 12px 18px -10px rgba(35, 87, 179, 0.55);
+
+    /* The chip. */
+    &::before {
+      content: "";
+      grid-column: 1 / -1;
+      width: 24px;
+      height: 18px;
+      border-radius: 5px;
+      background: rgba(255, 255, 255, 0.72);
+      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.4);
+    }
+
+    span {
+      margin-top: 4px;
+      font: 600 10.5px var(--mono);
+      letter-spacing: 0.06em;
+      opacity: 0.85;
+    }
+
+    /* The card number. */
+    span:first-child {
+      grid-column: 1 / -1;
+      align-self: end;
+      margin: 0;
+      font: 500 13.5px var(--mono);
+      letter-spacing: 0.08em;
+      opacity: 1;
+    }
   }
-}
-.payment-details b {
-  display: block;
-  font-weight: 600;
-}
-.payment-details small {
-  display: block;
-  margin-top: 2px;
-  font-size: 13px;
-  color: var(--ink-3);
-}
-.payment-details .btn {
-  margin: 6px 0 0 calc(-1 * var(--px));
+
+  b {
+    display: block;
+    font-weight: 600;
+  }
+
+  small {
+    display: block;
+    margin-top: 2px;
+    font-size: 13px;
+    color: var(--ink-3);
+  }
+
+  .btn {
+    margin: 6px 0 0 calc(-1 * var(--px));
+  }
 }
 /* History: a torn receipt. */
 .receipt {
@@ -3741,61 +3757,51 @@ h1 {
   animation: rise 0.5s var(--spring);
 }
 @media (prefers-reduced-motion: reduce) {
-  .balance-track::before,
-  .current-level,
-  .current-level::after,
-  .card-illustration,
+  #wallet figure::before,
+  #wallet figure::after,
   .receipt ol li {
     transition: none !important;
     animation: none !important;
   }
 }
 @media (max-width: 640px) {
-  .wallet {
+  #wallet {
     padding: 24px 20px 20px;
   }
-  .wallet output {
+  #wallet > output {
     font-size: 38px;
   }
   .billing-columns {
     grid-template-columns: 1fr;
   }
-  .billing-column {
+  #billing .billing-columns > div {
     padding: 28px 20px;
     gap: 40px;
   }
-  .billing-column + .billing-column {
+  #billing .billing-columns > div + div {
     border-left: 0;
     border-top: 1px solid var(--line);
   }
-  .payment-method {
+  #payment-card figure {
     gap: 20px;
+
+    > div {
+      width: 140px;
+      height: 90px;
+    }
   }
-  .card-illustration {
-    width: 140px;
-    height: 90px;
-  }
-}
-.keep-together {
-  white-space: nowrap;
-}
-.slot:has(input:placeholder-shown) .currency-symbol {
-  display: none;
-}
-.slot input::placeholder {
-  font: 500 15px var(--ui);
 }
 
 /* Link subscriptions: one socket per vendor. Unplugged = dashed tile, faded mark. */
-.subscriptions {
+#subscriptions {
   padding: 32px;
   border-top: 1px solid var(--line);
 }
-.subscriptions h2 {
+#subscriptions h2 {
   margin: 0 0 16px;
   font: 600 15px/20px var(--ui);
 }
-.subscriptions > ul {
+#subscriptions > ul {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 12px;
@@ -3804,277 +3810,216 @@ h1 {
   list-style: none;
   align-items: start;
 }
-.subscriptions > ul > li {
+#subscriptions > ul > li {
   display: grid;
-  grid-template-columns: 40px minmax(0, 1fr) auto;
-  column-gap: 14px;
+  grid-template-columns: 40px minmax(0, 1fr) auto auto;
   align-items: center;
+  align-content: center;
   min-height: 68px;
   padding: 12px 12px 12px 14px;
-  border: 1px solid var(--line);
+  border: 1px dashed #c6d3e8;
   border-radius: 14px;
-  background: #fff;
-}
-.subscriptions > ul > li.disconnected {
-  border-style: dashed;
-  border-color: #c6d3e8;
   background: #fbfcfe;
-}
-.provider-logo {
-  display: grid;
-  place-items: center;
-  width: 40px;
-  height: 40px;
-  border-radius: 11px;
-  background: #fff;
-  box-shadow:
-    inset 0 0 0 1px var(--line-2),
-    0 3px 0 var(--line-2);
-}
-.provider-logo iconify-icon[icon="ri:claude-fill"] { color: #d97757; }
-.provider-logo iconify-icon[icon="ri:openai-fill"] { color: #0d0d0d; }
-.provider-logo iconify-icon {
-  width: 22px;
-  height: 22px;
-}
-.subscriptions > ul > li.disconnected .provider-logo {
-  border: 1.5px dashed #c6d3e8;
-  background: none;
-  box-shadow: none;
-}
-.subscriptions > ul > li.disconnected .provider-logo iconify-icon {
-  filter: grayscale(1);
-  opacity: 0.4;
-}
-.provider-details {
-  display: grid;
-  gap: 2px;
-  min-width: 0;
-}
-.provider-details b {
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-  font-weight: 600;
-  line-height: 20px;
-}
-.connection-status {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  overflow: hidden;
-  white-space: nowrap;
-  font-size: 13px;
-  line-height: 18px;
-  color: var(--ink-3);
-}
-.subscriptions > ul > li.connected .connection-status::before {
-  content: "";
-  flex: none;
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: var(--green);
-}
-.subscriptions > ul > li.bad .connection-status {
-  color: var(--red);
-}
-.subscriptions > ul > li.bad .connection-status::before {
-  background: var(--red);
-}
-.subscription-actions {
-  display: flex;
-  align-items: center;
-  gap: 2px;
-}
-.connection-guide {
-  grid-column: 1/-1;
-  margin-top: 12px;
-  padding-top: 12px;
-  border-top: 1px dashed var(--line-2);
-}
-.connection-guide textarea {
-  display: block;
-  width: 100%;
-  min-height: 72px;
-  padding: 10px 12px;
-  border: 1px solid var(--line-2);
-  border-radius: 10px;
-  background: #fff;
-  font: 500 13px/1.45 var(--mono);
-  resize: vertical;
-}
-.connection-guide textarea:focus {
-  outline: 2px solid var(--blue);
-  outline-offset: -1px;
-}
-.connection-guide textarea[aria-invalid] {
-  border-color: var(--red);
-}
-.guide-actions {
-  display: flex;
-  align-items: center;
-  justify-content: flex-end;
-  gap: 8px;
-  margin-top: 12px;
-}
-.connection-guide > .guide-actions:first-child {
-  margin-top: 0;
-}
-.guide-actions p {
-  margin: 0 auto 0 0;
-  font-size: 14px;
-  color: var(--ink-2);
-}
-.steps {
-  counter-reset: guide-step;
-  display: grid;
-  gap: 16px;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-.steps li {
-  counter-increment: guide-step;
-  position: relative;
-  display: grid;
-  grid-template-columns: 24px minmax(0, 1fr);
-  column-gap: 12px;
-}
-.steps li:not(:last-child)::before {
-  content: "";
-  position: absolute;
-  left: 11.25px;
-  top: 30px;
-  bottom: -14px;
-  border-left: 1.5px dashed #c6d3e8;
-}
-.steps li.done:not(:last-child)::before {
-  border-left-style: solid;
-  border-color: #9fd6b5;
-}
-.steps li::after {
-  content: counter(guide-step);
-  grid-column: 1;
-  grid-row: 1;
-  display: grid;
-  place-items: center;
-  width: 24px;
-  height: 24px;
-  border-radius: 50%;
-  background: #fff;
-  box-shadow: inset 0 0 0 1.5px #c6d3e8;
-  font: 600 12px/1 var(--mono);
-  color: var(--ink-3);
-  transition:
-    background-color 0.2s ease,
-    color 0.2s ease,
-    box-shadow 0.2s ease;
-}
 
-.steps li.now::after {
-  background: var(--blue);
-  color: #fff;
-  box-shadow: 0 2px 0 #1e4fa8;
-}
-.steps li.done::after {
-  background: #e3f4ea;
-  color: var(--green);
-  box-shadow: inset 0 0 0 1.5px #9fd6b5;
-}
-.step-content {
-  grid-column: 2;
-  min-width: 0;
-}
-.steps .step-content > :first-child {
-  display: block;
-  padding-top: 2px;
-  font-size: 14px;
-  line-height: 20px;
-  color: var(--ink-3);
-  transition: color 0.2s ease;
-}
-.steps li:is(.now, .done) .step-content > :first-child {
-  color: var(--ink);
-}
-.terminal-command {
-  display: flex;
-  align-items: center;
-  gap: 4px;
-  margin-top: 8px;
-  padding: 2px 2px 2px 12px;
-  border-radius: 10px;
-  background: #f3f6fa;
-  box-shadow: inset 0 1px 2px rgba(29, 43, 68, 0.09);
-}
-.terminal-command code {
-  flex: 1;
-  min-width: 0;
-  padding: 6px 0;
-  overflow-wrap: anywhere;
-  font: 500 13px/20px var(--mono);
-  color: var(--ink);
-}
-.terminal-command .ok {
-  color: var(--green);
-}
-.connection-guide textarea {
-  display: block;
-  width: 100%;
-  min-height: 52px;
-  margin-top: 8px;
-  padding: 10px 12px;
-  border: 1px solid var(--line-2);
-  border-radius: 10px;
-  background: #fff;
-  font: 500 13px/1.45 var(--mono);
-  resize: vertical;
-}
-.connection-guide textarea:focus {
-  outline: 2px solid var(--blue);
-  outline-offset: -1px;
-}
-.connection-guide textarea[aria-invalid] {
-  border-color: var(--red);
-}
-.connection-guide .guide-actions {
-  margin-top: 16px;
-}
-.subscriptions > ul > li.just .provider-logo {
-  animation: plugin 0.5s var(--spring);
-}
-.subscriptions > ul > li.just .connection-status::before {
-  animation: blink-on 0.6s ease;
-}
-@keyframes plugin {
-  0% {
-    transform: translateY(-8px) scale(0.9);
+  /* Provider logo: a small tile. */
+  > iconify-icon {
+    grid-area: 1 / 1 / 3;
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    border: 1.5px dashed #c6d3e8;
+    border-radius: 11px;
+    font-size: 22px;
+    color: rgba(13, 13, 13, 0.4);
   }
-  100% {
-    transform: none;
+
+  /* Provider name, then its plan or status. */
+  > b,
+  > small {
+    grid-column: 2;
+    margin: 0 14px;
+    overflow: hidden;
+    white-space: nowrap;
   }
-}
-@keyframes blink-on {
-  0% {
-    opacity: 0;
-    transform: scale(2);
+
+  > b {
+    text-overflow: ellipsis;
+    font-weight: 600;
+    line-height: 20px;
   }
-  100% {
-    opacity: 1;
-    transform: none;
+
+  > small {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 2px;
+    font-size: 13px;
+    line-height: 18px;
+    color: var(--ink-3);
   }
-}
-@media (prefers-reduced-motion: reduce) {
-  .subscriptions > ul > li.just .provider-logo,
-  .subscriptions > ul > li.just .connection-status::before {
-    animation: none;
+
+  /* Actions sit on the right, across both text rows. */
+  > button {
+    grid-area: 1 / 3 / 3;
+  }
+
+  > button + button {
+    grid-column: 4;
+    margin-left: 2px;
+  }
+
+  > label {
+    grid-area: 1 / 3 / 3 / 5;
+  }
+
+  &.connected {
+    border: 1px solid var(--line);
+    background: #fff;
+
+    > iconify-icon {
+      border: 0;
+      background: #fff;
+      box-shadow:
+        inset 0 0 0 1px var(--line-2),
+        0 3px 0 var(--line-2);
+      color: #0d0d0d;
+
+      &[icon="ri:claude-fill"] {
+        color: #d97757;
+      }
+    }
+
+    /* Green dot. */
+    > small::before {
+      content: "";
+      flex: none;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--green);
+    }
+  }
+
+  /* Connection guide: a hidden checkbox opens it and hides the Connect button. */
+  > div {
+    grid-column: 1 / -1;
+    margin-top: 12px;
+    padding-top: 12px;
+    border-top: 1px dashed var(--line-2);
+  }
+
+  &:not(:has(> input:checked)) > div,
+  &:has(> input:checked) > label {
+    display: none;
+  }
+
+  /* Numbered steps, joined by a dashed line. */
+  ol {
+    counter-reset: step;
+    display: grid;
+    gap: 16px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  ol > li {
+    counter-increment: step;
+    position: relative;
+    min-height: 24px;
+    padding: 2px 0 0 36px;
+    font-size: 14px;
+    line-height: 20px;
+    color: var(--ink-3);
+
+    &::before {
+      content: counter(step);
+      position: absolute;
+      top: 0;
+      left: 0;
+      display: grid;
+      place-items: center;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: #fff;
+      box-shadow: inset 0 0 0 1.5px #c6d3e8;
+      font: 600 12px/1 var(--mono);
+      color: var(--ink-3);
+    }
+
+    &:not(:last-child)::after {
+      content: "";
+      position: absolute;
+      top: 30px;
+      bottom: -14px;
+      left: 11.25px;
+      border-left: 1.5px dashed #c6d3e8;
+    }
+
+    &.current {
+      color: var(--ink);
+
+      &::before {
+        background: var(--blue);
+        box-shadow: 0 2px 0 #1e4fa8;
+        color: #fff;
+      }
+    }
+  }
+
+  /* Terminal command with its copy button. */
+  ol p {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    margin: 8px 0 0;
+    padding: 2px 2px 2px 12px;
+    border-radius: 10px;
+    background: #f3f6fa;
+    box-shadow: inset 0 1px 2px rgba(29, 43, 68, 0.09);
+  }
+
+  code {
+    flex: 1;
+    min-width: 0;
+    padding: 6px 0;
+    overflow-wrap: anywhere;
+    font: 500 13px/20px var(--mono);
+    color: var(--ink);
+  }
+
+  textarea {
+    display: block;
+    width: 100%;
+    min-height: 52px;
+    margin-top: 8px;
+    padding: 10px 12px;
+    border: 1px solid var(--line-2);
+    border-radius: 10px;
+    background: #fff;
+    font: 500 13px/1.45 var(--mono);
+    resize: vertical;
+
+    &:focus {
+      outline: 2px solid var(--blue);
+      outline-offset: -1px;
+    }
+  }
+
+  footer {
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+    margin-top: 16px;
   }
 }
 @media (max-width: 640px) {
-  .subscriptions {
+  #subscriptions {
     padding: 28px 20px;
   }
-  .subscriptions > ul {
+  #subscriptions > ul {
     grid-template-columns: 1fr;
   }
 }
@@ -4093,7 +4038,7 @@ h1 {
   display: block;
   font: 600 44px/1 var(--display);
 }
-.wallet p {
+#wallet p {
   margin: 0;
 
   display: block;
@@ -4905,7 +4850,7 @@ h1 {
 }
 
 /* Billing: no outer card. Each part is its own white block on the grid, spaced apart. */
-#billing .sheet {
+#billing > form {
   background: none;
   border: 0;
   border-radius: 0;
@@ -4913,7 +4858,7 @@ h1 {
   display: grid;
   gap: 16px;
 }
-#billing .wallet {
+#billing #wallet {
   border: 0;
   border-radius: 20px;
   background: #fff;
@@ -4922,13 +4867,13 @@ h1 {
 #billing .billing-columns {
   gap: 16px;
 }
-#billing .billing-column {
+#billing .billing-columns > div {
   border: 0;
   border-radius: 20px;
   background: #fff;
   box-shadow: 0 0 0 1px rgba(29, 43, 68, 0.04);
 }
-#billing .subscriptions {
+#billing #subscriptions {
   border: 0;
   border-radius: 20px;
   background: #fff;
@@ -5179,16 +5124,6 @@ h1 {
 .rig.built .okey i {
   animation: none;
 }
-.current-level::after {
-  display: none;
-}
-.subscriptions > ul > li.just .provider-logo {
-  animation: none;
-}
-.card-illustration,
-.payment-method:hover .card-illustration {
-  transform: none;
-}
 
 /* The row power key is a checkbox. It covers the key, so the whole key toggles it. */
 label.pwr {
@@ -5407,43 +5342,6 @@ dialog.panel {
 .row:has(> .pwr :checked) dialog.panel .off,
 .row:not(:has(> .pwr :checked)) dialog.panel .on {
   display: none;
-}
-
-/* Auto top-up: native number fields. The switch dims them, and each error
-   shows only after the person leaves a field with a value out of range. */
-#auto {
-  & .slot input {
-    width: auto;
-    field-sizing: content;
-    min-width: 1ch;
-    appearance: textfield;
-
-    &::-webkit-inner-spin-button,
-    &::-webkit-outer-spin-button {
-      appearance: none;
-    }
-  }
-
-  & .field-error {
-    display: none;
-  }
-
-  &:has(#top-up-threshold:user-invalid) #threshold-error,
-  &:has(#top-up-amount:user-invalid) #top-up-amount-error,
-  &:has(#monthly-limit:user-invalid) #monthly-limit-error {
-    display: block;
-  }
-}
-
-/* AI plans: a hidden checkbox opens each connect guide. */
-.subscriptions > ul > li {
-  &:not(:has(.connect-toggle:checked)) .connection-guide {
-    display: none;
-  }
-
-  &:has(.connect-toggle:checked) .subscription-actions {
-    display: none;
-  }
 }
 
 /* New instance: a small modal form. */
