@@ -2,101 +2,51 @@
 <html lang="en">
   <head>
     <meta charset="utf-8" />
-    <meta
-      name="viewport"
-      content="width=device-width, initial-scale=1"
-    />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{% block title %}{% endblock %} · Solveit</title>
+    <link rel="icon" href="static/logo.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link
-      rel="icon"
-      type="image/svg+xml"
-      href="static/logo.svg"
-    />
-    <link
-      rel="preconnect"
-      href="https://fonts.googleapis.com"
-    />
-    <link
+      rel="stylesheet"
       href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Figtree:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap"
-      rel="stylesheet"
     />
-    <link
-      rel="stylesheet"
-      href="static/styles.css"
-    />
+    <link rel="stylesheet" href="static/styles.css" />
     <script src="https://cdn.jsdelivr.net/npm/iconify-icon@3/dist/iconify-icon.min.js"></script>
   </head>
   <body ontouchstart>
-    <header class="top">
-      <div class="top-in">
-        <a
-          class="logo"
-          href="dashboard.html"
-        >
-          <img
-            class="mark"
-            src="static/logo.svg"
-            width="22"
-            height="22"
-            alt=""
-          />
-          Solveit
+    <header>
+      <a href="dashboard.html">
+        <img src="static/logo.svg" width="22" height="22" alt="" />
+        Solveit
+      </a>
+
+      {% block account %}
+      <button popovertarget="account" aria-label="Account">
+        <b>$24.60</b>
+        <span aria-hidden="true">CT</span>
+      </button>
+
+      <nav id="account" popover>
+        <header>
+          <span aria-hidden="true">CT</span>
+          <strong>chris@example.com</strong>
+          <small>Balance <b>$24.60</b></small>
+        </header>
+        <a href="billing.html">
+          <iconify-icon icon="lucide:credit-card"></iconify-icon>
+          Billing
         </a>
-        <div class="sp"></div>
-        {% block account %}
-        <div class="account">
-          <button
-            class="account-button"
-            id="account-button"
-            popovertarget="account-menu"
-            aria-label="Account menu, balance $24.60"
-          >
-            <b>$24.60</b>
-            <span
-              class="coin"
-              aria-hidden="true"
-            >
-              <i>CT</i>
-            </span>
-          </button>
-          <div
-            class="account-menu"
-            id="account-menu"
-            popover
-          >
-            <div
-              class="account-summary head-plate"
-              aria-hidden="true"
-            >
-              <span class="avatar lift">CT</span>
-              <span class="mid">
-                <span>chris@example.com</span>
-                <small>
-                  Balance
-                  <b>$24.60</b>
-                </small>
-              </span>
-            </div>
-            <a href="billing.html">
-              <iconify-icon icon="lucide:credit-card"></iconify-icon>
-              Billing
-            </a>
-            <a href="usage.html">
-              <iconify-icon icon="lucide:chart-column"></iconify-icon>
-              Usage
-            </a>
-            <div class="msep"></div>
-            <a
-              href="signin.html"
-              class="out"
-            >
-              <iconify-icon icon="lucide:log-out"></iconify-icon>
-              Sign out
-            </a>
-          </div>
-        </div>
-        {% endblock %}
-      </div>
+        <a href="usage.html">
+          <iconify-icon icon="lucide:chart-column"></iconify-icon>
+          Usage
+        </a>
+        <hr />
+        <a href="signin.html">
+          <iconify-icon icon="lucide:log-out"></iconify-icon>
+          Sign out
+        </a>
+      </nav>
+      {% endblock %}
     </header>
 
     {% block content %}{% endblock %}
