@@ -15,13 +15,14 @@
     oninput="
       style.setProperty('--balance', balance.value);
       style.setProperty('--credit-amount', amount.value);
-      selected.value = add.value = amount.value;
-      current.value = balance.value;
-      days.value = Math.floor(balance.value / 0.68);
-      projected.value = (+balance.value + +amount.value).toFixed(2);
+      selected.value = add.value = addPreview.value = amount.value;
       if (topUpThreshold.checkValidity()) {
         style.setProperty('--threshold', topUpThreshold.value);
         threshold.value = topUpThreshold.value;
+      }
+      if (topUpAmount.checkValidity()) {
+        style.setProperty('--top-up-amount', topUpAmount.value);
+        topUpPreview.value = topUpAmount.value;
       }
     "
   >
@@ -29,10 +30,10 @@
     <section id="wallet">
       <h2>Balance</h2>
       <strong>$<output name="balance">24.60</output></strong>
-      <p>≈ <output name="days">36</output> days at $0.68/day</p>
       <figure aria-label="Wallet balance gauge">
         <div aria-hidden="true"></div>
-        <figcaption>Auto top-up <b>$<output name="threshold" for="top-up-threshold">5</output></b></figcaption>
+        <span aria-hidden="true">+$<output name="addPreview">20</output></span>
+        <figcaption>Auto top-up <b>$<output name="threshold" for="top-up-threshold">5</output></b><span> · +$<output name="topUpPreview" for="top-up-amount">20</output></span></figcaption>
       </figure>
       <ul aria-hidden="true">
         <li>$0</li>
@@ -46,10 +47,7 @@
       <!-- Add credits -->
       <section id="add-credits">
         <h2>Add credits</h2>
-        <p>
-          <strong>$<output name="selected">20</output></strong>
-          <span>+ $<output name="current">24.60</output> = <b>$<output name="projected">44.60</output></b></span>
-        </p>
+        <strong>$<output name="selected">20</output></strong>
         <input
           type="range"
           name="amount"
@@ -67,7 +65,7 @@
           <button
             type="button"
             onclick="
-              balance.value = projected.value;
+              balance.value = (+balance.value + +amount.value).toFixed(2);
               form.oninput();
               for (const element of document.querySelectorAll('body > header b')) {
                 element.textContent = '$' + balance.value;
@@ -90,7 +88,7 @@
           When my balance drops below
           <label>$<input id="top-up-threshold" name="topUpThreshold" type="number" min="1" max="100" value="5" aria-label="Top up below this amount" aria-describedby="threshold-error" /></label>,
           add
-          <label>$<input id="top-up-amount" type="number" min="5" max="500" value="20" aria-label="Amount to add each time" aria-describedby="top-up-error" /></label>.
+          <label>$<input id="top-up-amount" name="topUpAmount" type="number" min="5" max="500" value="20" aria-label="Amount to add each time" aria-describedby="top-up-error" /></label>.
         </p>
         <p>
           Add at most
