@@ -13,13 +13,16 @@
   <!-- Outputs follow the wallet balance and credit slider -->
   <form
     oninput="
-      if (event.target !== amount) return;
       style.setProperty('--balance', balance.value);
       style.setProperty('--credit-amount', amount.value);
       selected.value = add.value = amount.value;
       current.value = balance.value;
       days.value = Math.floor(balance.value / 0.68);
       projected.value = (+balance.value + +amount.value).toFixed(2);
+      if (threshold.checkValidity()) {
+        style.setProperty('--threshold', threshold.value);
+        trigger.value = threshold.value;
+      }
     "
   >
     <!-- Wallet -->
@@ -29,7 +32,7 @@
       <p>≈ <output name="days">36</output> days at $0.68/day</p>
       <figure aria-label="Wallet balance gauge">
         <div aria-hidden="true"></div>
-        <figcaption>Auto top-up <b>$5</b></figcaption>
+        <figcaption>Auto top-up <b>$<output name="trigger">5</output></b></figcaption>
       </figure>
       <ul aria-hidden="true">
         <li>$0</li>
@@ -65,7 +68,8 @@
             type="button"
             onclick="
               balance.value = projected.value;
-              amount.dispatchEvent(new Event('input', { bubbles: true }));
+              form.oninput();
+              document.querySelectorAll('body > header b').forEach((b) => (b.textContent = '$' + balance.value));
             "
           >
             Add $<output name="add">20</output>
@@ -140,71 +144,85 @@
   <section id="subscriptions">
     <h2>Link subscriptions</h2>
     <ul>
-      <!-- Claude Code -->
-      <li class="connected">
-        <iconify-icon icon="ri:claude-fill" aria-hidden="true"></iconify-icon>
-        <div>
-          <b>Claude Code</b>
-          <small>Max plan</small>
-        </div>
-        <footer>
-          <button type="button" title="Replace sign-in" aria-label="Replace Claude Code sign-in">
-            <iconify-icon icon="lucide:rotate-cw"></iconify-icon>
-          </button>
-          <button class="warn" type="button" title="Disconnect" aria-label="Disconnect Claude Code">
-            <iconify-icon icon="lucide:trash-2"></iconify-icon>
-          </button>
-        </footer>
-      </li>
-
-      <!-- Codex -->
+      {% for sub in subscriptions %}
       <li>
-        <input id="connect-codex" type="checkbox" hidden />
-        <iconify-icon icon="ri:openai-fill" aria-hidden="true"></iconify-icon>
+        <input class="linked" id="linked-{{ sub.id }}" type="checkbox" {% if sub.connected %}checked{% endif %} hidden />
+        <input name="panel-{{ sub.id }}" id="closed-{{ sub.id }}" type="radio" value="closed" checked hidden />
+        <input name="panel-{{ sub.id }}" id="guide-{{ sub.id }}" type="radio" value="guide" hidden />
+        <input name="panel-{{ sub.id }}" id="disconnect-{{ sub.id }}" type="radio" value="disconnect" hidden />
+        <iconify-icon icon="{{ sub.icon }}" aria-hidden="true"></iconify-icon>
         <div>
-          <b>Codex</b>
-          <small>Not connected</small>
+          <b>{{ sub.name }}</b>
+          <small class="status-on">{{ sub.plan }}</small>
+          <small class="status-off">Not connected</small>
         </div>
-        <label for="connect-codex">
+        <footer class="actions-on">
+          <label for="guide-{{ sub.id }}" title="Replace sign-in" aria-label="Replace {{ sub.name }} sign-in">
+            <iconify-icon icon="lucide:rotate-cw"></iconify-icon>
+          </label>
+          <label class="warn" for="disconnect-{{ sub.id }}" title="Disconnect" aria-label="Disconnect {{ sub.name }}">
+            <iconify-icon icon="lucide:trash-2"></iconify-icon>
+          </label>
+        </footer>
+        <label class="action-connect" for="guide-{{ sub.id }}">
           <iconify-icon icon="lucide:plus"></iconify-icon>
           Connect
         </label>
 
+        <aside class="confirm">
+          <p>Disconnect {{ sub.name }}?</p>
+          <label for="closed-{{ sub.id }}">Cancel</label>
+          <label
+            class="danger"
+            for="linked-{{ sub.id }}"
+            onclick="setTimeout(() => (document.getElementById('closed-{{ sub.id }}').checked = true), 0)"
+          >
+            Disconnect
+          </label>
+        </aside>
+
         <!-- Connection guide -->
-        <aside>
+        <aside class="guide">
           <ol>
-            <li class="current">
+            <li>
               Run this in a terminal
               <p>
-                <code>codex login &amp;&amp; cat ~/.codex/auth.json</code>
+                <code>{{ sub.command }}</code>
                 <button
                   type="button"
                   aria-label="Copy command"
-                  onclick="navigator.clipboard.writeText(this.previousElementSibling.textContent)"
+                  onclick="navigator.clipboard.writeText(this.previousElementSibling.textContent); this.dataset.copied = ''"
                 >
                   <iconify-icon icon="lucide:copy"></iconify-icon>
+                  <iconify-icon icon="lucide:check"></iconify-icon>
                 </button>
               </p>
             </li>
             <li>Sign in when your browser opens</li>
             <li>
               <label>
-                Paste what it prints
-                <textarea rows="2" spellcheck="false" placeholder='{ "tokens": … }'></textarea>
+                {{ sub.paste_label }}
+                <textarea
+                  rows="2"
+                  spellcheck="false"
+                  placeholder='{{ sub.placeholder }}'
+                  oninput="const v = value.trim(); if ({% if sub.id == 'claude' %}v.startsWith('sk-ant-oat'){% else %}v.startsWith('{') && v.includes('tokens'){% endif %}) { document.getElementById('linked-{{ sub.id }}').checked = true; document.getElementById('closed-{{ sub.id }}').checked = true; value = ''; delete this.closest('aside').querySelector('[data-copied]')?.dataset.copied; }"
+                ></textarea>
               </label>
             </li>
           </ol>
           <footer>
-            <label for="connect-codex">Cancel</label>
+            <label for="closed-{{ sub.id }}">Cancel</label>
             <button
               type="button"
-              onclick="navigator.clipboard.readText().then((t) => (this.closest('aside').querySelector('textarea').value = t))"
+              onclick="const t = this.closest('aside').querySelector('textarea'); navigator.clipboard.readText().then((s) => { t.value = s; t.dispatchEvent(new Event('input')); }).catch(() => t.focus());"
             >
               Paste
             </button>
           </footer>
         </aside>
       </li>
+      {% endfor %}
     </ul>
   </section>
 </main>
