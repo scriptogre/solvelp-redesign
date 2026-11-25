@@ -89,27 +89,5 @@
     {"date": "Sep 30", "description": "Added credits", "amount": "+$25.00"},
     {"date": "Sep 21", "description": "Auto top-up", "amount": "+$20.00"},
     {"date": "Sep 3", "description": "Welcome credit", "amount": "+$3.00"}
-  ],
-  "subscriptions": [
-    {
-      "id": "claude",
-      "name": "Claude Code",
-      "icon": "ri:claude-fill",
-      "connected": true,
-      "plan": "Max plan",
-      "command": "claude setup-token",
-      "paste_label": "Paste the token it prints",
-      "placeholder": "sk-ant-oat01-…"
-    },
-    {
-      "id": "codex",
-      "name": "Codex",
-      "icon": "ri:openai-fill",
-      "connected": false,
-      "plan": "ChatGPT Plus",
-      "command": "codex login && cat ~/.codex/auth.json",
-      "paste_label": "Paste what it prints",
-      "placeholder": "{ \"tokens\": … }"
-    }
   ]
 }

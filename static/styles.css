@@ -3809,8 +3809,8 @@ h1 {
       font-size: 13px;
     }
 
-    &:has(#threshold:user-invalid) #threshold-error,
-    &:has(#top-up:user-invalid) #top-up-error,
+    &:has(#top-up-threshold:user-invalid) #threshold-error,
+    &:has(#top-up-amount:user-invalid) #top-up-error,
     &:has(#monthly-limit:user-invalid) #limit-error {
       display: block;
     }
@@ -4070,8 +4070,8 @@ h1 {
           }
         }
 
-        &:has(> input.linked:checked) {
-          > div > small.status-on::before {
+        &:has(> input[type="checkbox"]:checked) {
+          > div > small.on::before {
             content: "";
             flex: none;
             width: 7px;
@@ -4080,13 +4080,13 @@ h1 {
             background: var(--green);
           }
 
-          > div > small.status-off,
-          > label.action-connect {
+          > div > small.off,
+          > label {
             display: none;
           }
         }
 
-        &:not(:has(> input.linked:checked)) {
+        &:not(:has(> input[type="checkbox"]:checked)) {
           border-style: dashed;
           border-color: #c6d3e8;
           background: #fbfcfe;
@@ -4099,8 +4099,8 @@ h1 {
             opacity: 0.4;
           }
 
-          > div > small.status-on,
-          > footer.actions-on,
+          > div > small.on,
+          > footer,
           > aside.confirm {
             display: none;
           }
@@ -4110,22 +4110,23 @@ h1 {
           display: none;
         }
 
-        &:not(:has(> input.linked:checked):has(> input[value="disconnect"]:checked)) > aside.confirm {
+        &:not(:has(> input[type="checkbox"]:checked):has(> input[value="disconnect"]:checked))
+          > aside.confirm {
           display: none;
         }
 
         &:has(> input[value="guide"]:checked) {
-          > footer.actions-on,
-          > label.action-connect {
+          > footer,
+          > label {
             display: none;
           }
         }
 
-        &:has(> input.linked:checked):has(> input[value="disconnect"]:checked) > footer.actions-on {
+        &:has(> input[type="checkbox"]:checked):has(> input[value="disconnect"]:checked) > footer {
           display: none;
         }
 
-        > footer.actions-on {
+        > footer {
           display: flex;
           align-items: center;
           gap: 2px;
@@ -4190,7 +4191,7 @@ h1 {
           }
         }
 
-        > label.action-connect {
+        > label {
           display: inline-flex;
           align-items: center;
           justify-content: center;
@@ -4399,7 +4400,7 @@ h1 {
                   color: var(--ink);
                 }
 
-                > button {
+                > label {
                   display: grid;
                   place-items: center;
                   width: 36px;
@@ -4415,18 +4416,6 @@ h1 {
                     display: none;
                   }
 
-                  &[data-copied] {
-                    color: var(--green);
-
-                    > iconify-icon[icon="lucide:copy"] {
-                      display: none;
-                    }
-
-                    > iconify-icon[icon="lucide:check"] {
-                      display: inline-block;
-                    }
-                  }
-
                   @media (hover: hover) and (pointer: fine) {
                     &:hover {
                       border-color: #9dbbea;
@@ -4439,6 +4428,18 @@ h1 {
                     border-color: var(--blue-line);
                     background: var(--blue-soft);
                     color: var(--blue);
+                  }
+                }
+
+                &:has(> input:checked) > label {
+                  color: var(--green);
+
+                  > iconify-icon[icon="lucide:copy"] {
+                    display: none;
+                  }
+
+                  > iconify-icon[icon="lucide:check"] {
+                    display: inline-block;
                   }
                 }
               }
@@ -4468,7 +4469,7 @@ h1 {
             }
           }
 
-          &:has(button[data-copied]) > ol {
+          &:has(input:checked) > ol {
             > li:nth-child(1) {
               color: var(--ink-2);
 
