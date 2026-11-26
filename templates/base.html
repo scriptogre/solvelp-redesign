@@ -1,46 +1,58 @@
 <!doctype html>
 <html lang="en">
   <head>
+    <!-- Set page metadata -->
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{% block title %}{% endblock %} · Solveit</title>
     <link rel="icon" href="static/logo.svg" />
+    <!-- Load fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link
       rel="stylesheet"
       href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Figtree:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap"
     />
+    <!-- Load styles -->
     <link rel="stylesheet" href="static/styles.css" />
+    <!-- Load icons -->
     <script src="https://cdn.jsdelivr.net/npm/iconify-icon@3/dist/iconify-icon.min.js"></script>
   </head>
   <body ontouchstart>
+    <!-- Show site header -->
     <header>
+      <!-- Show logo link -->
       <a href="dashboard.html">
         <img src="static/logo.svg" width="22" height="22" alt="" />
         Solveit
       </a>
 
+      <!-- Show account (overridable block) -->
       {% block account %}
+      <!-- Show account button -->
       <button popovertarget="account" aria-label="Account">
         <b>$24.60</b>
         <span aria-hidden="true">CT</span>
       </button>
 
+      <!-- Show account menu -->
       <nav id="account" popover>
         <header>
           <span aria-hidden="true">CT</span>
           <strong>chris@example.com</strong>
           <small>Balance <b>$24.60</b></small>
         </header>
+        <!-- Show billing link -->
         <a href="billing.html">
           <iconify-icon icon="lucide:credit-card"></iconify-icon>
           Billing
         </a>
+        <!-- Show usage link -->
         <a href="usage.html">
           <iconify-icon icon="lucide:chart-column"></iconify-icon>
           Usage
         </a>
         <hr />
+        <!-- Show sign out link -->
         <a href="signin.html">
           <iconify-icon icon="lucide:log-out"></iconify-icon>
           Sign out
@@ -49,6 +61,7 @@
       {% endblock %}
     </header>
 
+    <!-- Show page content -->
     {% block content %}{% endblock %}
   </body>
 </html>
