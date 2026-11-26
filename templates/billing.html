@@ -15,14 +15,13 @@
     oninput="
       style.setProperty('--balance', balance.value);
       style.setProperty('--credit-amount', amount.value);
-      selected.value = add.value = addPreview.value = amount.value;
+      selected.value = add.value = amount.value;
       if (topUpThreshold.checkValidity()) {
         style.setProperty('--threshold', topUpThreshold.value);
         threshold.value = topUpThreshold.value;
       }
       if (topUpAmount.checkValidity()) {
         style.setProperty('--top-up-amount', topUpAmount.value);
-        topUpPreview.value = topUpAmount.value;
       }
     "
   >
@@ -30,10 +29,9 @@
     <section id="wallet">
       <h2>Balance</h2>
       <strong>$<output name="balance">24.60</output></strong>
-      <figure aria-label="Wallet balance gauge">
+      <figure aria-label="Wallet balance gauge, with the auto top-up trigger">
         <div aria-hidden="true"></div>
-        <span aria-hidden="true">+$<output name="addPreview">20</output></span>
-        <figcaption>Auto top-up <b>$<output name="threshold" for="top-up-threshold">5</output></b><span> · +$<output name="topUpPreview" for="top-up-amount">20</output></span></figcaption>
+        <figcaption>Auto top-up <span>$<output name="threshold" for="top-up-threshold">5</output></span></figcaption>
       </figure>
       <ul aria-hidden="true">
         <li>$0</li>
@@ -95,6 +93,7 @@
           <label><span>$</span><input id="monthly-limit" type="number" min="5" max="1000" placeholder="no limit" aria-label="Monthly top-up limit, optional" aria-describedby="limit-error" /></label>
           a month.
         </p>
+        <small id="top-up-now">Your balance is already below this, so it tops up right away.</small>
         <small id="threshold-error">Pick a trigger from $1 to $100.</small>
         <small id="top-up-error">Add between $5 and $500 each time.</small>
         <small id="limit-error">Set a monthly limit from $5 to $1000, or leave it empty.</small>
