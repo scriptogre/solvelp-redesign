@@ -13,9 +13,11 @@
   <!-- Outputs follow the wallet balance, slider, and top-up threshold -->
   <form
     oninput="
+      if (event?.target != customAmount) customAmount.value = amount.value;
+      else if (customAmount.checkValidity()) amount.value = customAmount.value;
       style.setProperty('--balance', balance.value);
       style.setProperty('--credit-amount', amount.value);
-      selected.value = add.value = amount.value;
+      add.value = amount.value;
       if (topUpThreshold.checkValidity()) {
         style.setProperty('--threshold', topUpThreshold.value);
         threshold.value = topUpThreshold.value;
@@ -41,90 +43,102 @@
       </ul>
     </section>
 
+    <!-- Left column: put money in -->
     <div>
-      <!-- Add credits -->
-      <section id="add-credits">
-        <h2>Add credits</h2>
-        <strong>$<output name="selected">20</output></strong>
-        <input
-          type="range"
-          name="amount"
-          min="10"
-          max="100"
-          step="5"
-          value="20"
-          aria-label="Credit amount"
-        />
-        <div aria-hidden="true">
-          <span>$10</span>
-          <span>$100</span>
-        </div>
-        <footer>
-          <button
-            type="button"
-            onclick="
-              balance.value = (+balance.value + +amount.value).toFixed(2);
-              form.oninput();
-              for (const element of document.querySelectorAll('body > header b')) {
-                element.textContent = '$' + balance.value;
-              }
-            "
-          >
-            Add $<output name="add">20</output>
-          </button>
-          <small>Charged to •••• 4242</small>
-        </footer>
-      </section>
+      <div>
+        <!-- Add credits -->
+        <section id="add-credits">
+          <h2>Add credits</h2>
+          <label>+$<input name="customAmount" type="number" min="1" max="100" step="1" value="20" required aria-label="Credit amount in US dollars" /><abbr title="US dollars">USD</abbr></label>
+          <input
+            type="range"
+            name="amount"
+            min="1"
+            max="100"
+            value="20"
+            aria-label="Credit amount slider"
+          />
+          <div aria-hidden="true">
+            <span>$1</span>
+            <span>$100</span>
+          </div>
+          <footer>
+            <button
+              type="submit"
+              formmethod="dialog"
+              onclick="
+                balance.value = (+balance.value + +amount.value).toFixed(2);
+                form.oninput();
+                for (const element of document.querySelectorAll('body > header b')) {
+                  element.textContent = '$' + balance.value;
+                }
+              "
+            >
+              Add $<output name="add">20</output>
+            </button>
+            <small>Charged to •••• 4242</small>
+          </footer>
+          <p>Each top-up is final (EU/EEA: you waive the 14-day right of withdrawal).</p>
+        </section>
+      </div>
 
-      <!-- Auto top-up -->
-      <section id="auto-top-up">
-        <header>
-          <h2>Auto top-up</h2>
-          <input type="checkbox" role="switch" aria-label="Auto top-up" checked />
-        </header>
-        <p>
-          When my balance drops below
-          <label>$<input id="top-up-threshold" name="topUpThreshold" type="number" min="1" max="100" value="5" aria-label="Top up below this amount" aria-describedby="threshold-error" /></label>,
-          add
-          <label>$<input id="top-up-amount" name="topUpAmount" type="number" min="5" max="500" value="20" aria-label="Amount to add each time" aria-describedby="top-up-error" /></label>.
-        </p>
-        <p>
-          Add at most
-          <label><span>$</span><input id="monthly-limit" type="number" min="5" max="1000" placeholder="no limit" aria-label="Monthly top-up limit, optional" aria-describedby="limit-error" /></label>
-          a month.
-        </p>
-        <small id="top-up-now">Your balance is already below this, so it tops up right away.</small>
-        <small id="threshold-error">Pick a trigger from $1 to $100.</small>
-        <small id="top-up-error">Add between $5 and $500 each time.</small>
-        <small id="limit-error">Set a monthly limit from $5 to $1000, or leave it empty.</small>
-      </section>
+      <div>
+        <!-- Auto top-up -->
+        <section id="auto-top-up">
+          <header>
+            <h2><label for="auto-top-up-switch">Auto top-up</label></h2>
+            <input id="auto-top-up-switch" type="checkbox" role="switch" onchange="topUpSettings.disabled = !checked" />
+            <small id="top-up-now">Your balance is already below this, so it tops up right away.</small>
+          </header>
+          <fieldset name="topUpSettings" disabled>
+            <p>
+              When my balance drops below
+              <label>$<input id="top-up-threshold" name="topUpThreshold" type="number" min="1" max="100" value="5" aria-label="Top up below this amount" aria-describedby="threshold-error" /></label>,
+              add
+              <label>$<input id="top-up-amount" name="topUpAmount" type="number" min="5" max="500" value="20" aria-label="Amount to add each time" aria-describedby="top-up-error" /></label>.
+            </p>
+            <p>
+              Add at most
+              <label><span>$</span><input id="monthly-limit" type="number" min="5" max="1000" placeholder="no limit" aria-label="Monthly top-up limit, optional" aria-describedby="limit-error" /></label>
+              a month.
+            </p>
+          </fieldset>
+          <p id="top-up-terms">
+            <span>Turning on lets us charge your card when your balance is low.</span>
+            <span>Each top-up is final (EU/EEA: you waive the 14-day right of withdrawal).</span>
+          </p>
+          <small id="threshold-error">Pick a trigger from $1 to $100.</small>
+          <small id="top-up-error">Add between $5 and $500 each time.</small>
+          <small id="limit-error">Set a monthly limit from $5 to $1000, or leave it empty.</small>
+        </section>
+      </div>
     </div>
 
+    <!-- Right column: the card and what it paid -->
     <div>
-      <!-- Payment card -->
-      <section id="payment-card">
-        <h2>Payment card</h2>
-        <figure>
-          <div aria-hidden="true">
-            <span>•••• 4242</span>
-            <small><span>08/28</span><span>VISA</span></small>
-          </div>
-          <figcaption>
-            <b>Visa ending 4242</b>
-            <small>Expires 08/28</small>
-            <button type="button">Replace card</button>
-          </figcaption>
-        </figure>
-      </section>
+      <div>
+        <!-- Payment card -->
+        <section id="payment-card">
+          <h2>Payment card</h2>
+          <figure>
+            <div aria-hidden="true">
+              <span>•••• 4242</span>
+              <small><span>08/28</span><span>VISA</span></small>
+            </div>
+            <figcaption>
+              <b>Visa ending 4242</b>
+              <small>Expires 08/28</small>
+              <button type="button" class="tertiary" aria-label="Replace card">Replace</button>
+            </figcaption>
+          </figure>
+          <p>Charged only when you add credits or auto top-up runs.</p>
+        </section>
+      </div>
 
-      <!-- Credit history -->
-      <section id="credit-history">
-        <h2>Credit history</h2>
-        <div>
-          <header>
-            <span>Credits added</span>
-            <span>{{ credit_history | length }}</span>
-          </header>
+      <div>
+        <!-- Credit history -->
+        <section id="credit-history">
+          <h2>Credit history</h2>
           <ol>
             {% for credit in credit_history %}
               <li>
@@ -134,14 +148,19 @@
               </li>
             {% endfor %}
           </ol>
-        </div>
-      </section>
+          <footer>
+            <span>Total</span>
+            <span>+${{ "%.2f" | format(credit_history | map(attribute="amount") | map("replace", "+$", "") | map("float") | sum) }}</span>
+          </footer>
+        </section>
+      </div>
     </div>
   </form>
 
-  <!-- Link subscriptions -->
+
+  <!-- Subscriptions -->
   <section id="subscriptions">
-    <h2>Link subscriptions</h2>
+    <h2>Subscriptions</h2>
     <ul>
 
       <!-- Claude Code -->
@@ -158,10 +177,10 @@
           <small class="off">Not connected</small>
         </div>
         <footer>
-          <label for="claude-guide" title="Replace sign-in" aria-label="Replace Claude Code sign-in">
+          <label class="tertiary" for="claude-guide" title="Replace sign-in" aria-label="Replace Claude Code sign-in">
             <iconify-icon icon="lucide:rotate-cw"></iconify-icon>
           </label>
-          <label class="warn" for="claude-disconnect" title="Disconnect" aria-label="Disconnect Claude Code">
+          <label class="tertiary danger" for="claude-disconnect" title="Disconnect" aria-label="Disconnect Claude Code">
             <iconify-icon icon="lucide:trash-2"></iconify-icon>
           </label>
         </footer>
@@ -171,9 +190,9 @@
         </label>
 
         <!-- Disconnect confirmation -->
-        <aside class="confirm">
+        <aside class="disconnect">
           <p>Disconnect Claude Code?</p>
-          <label for="claude-closed">Cancel</label>
+          <label class="tertiary" for="claude-closed">Cancel</label>
           <label class="danger" for="claude-linked">Disconnect</label>
         </aside>
 
@@ -186,6 +205,7 @@
                 <input id="claude-copied" type="radio" hidden />
                 <code>claude setup-token</code>
                 <label
+                  class="tertiary"
                   for="claude-copied"
                   aria-label="Copy command"
                   onclick="navigator.clipboard.writeText(this.previousElementSibling.textContent)"
@@ -204,13 +224,8 @@
             </li>
           </ol>
           <footer>
-            <label for="claude-closed">Cancel</label>
-            <button
-              type="button"
-              onclick="navigator.clipboard.readText().then((text) => (document.getElementById('claude-token').value = text))"
-            >
-              Paste
-            </button>
+            <label class="tertiary" for="claude-closed">Cancel</label>
+            <button type="submit">Connect</button>
           </footer>
         </aside>
       </li>
@@ -229,10 +244,10 @@
           <small class="off">Not connected</small>
         </div>
         <footer>
-          <label for="codex-guide" title="Replace sign-in" aria-label="Replace Codex sign-in">
+          <label class="tertiary" for="codex-guide" title="Replace sign-in" aria-label="Replace Codex sign-in">
             <iconify-icon icon="lucide:rotate-cw"></iconify-icon>
           </label>
-          <label class="warn" for="codex-disconnect" title="Disconnect" aria-label="Disconnect Codex">
+          <label class="tertiary danger" for="codex-disconnect" title="Disconnect" aria-label="Disconnect Codex">
             <iconify-icon icon="lucide:trash-2"></iconify-icon>
           </label>
         </footer>
@@ -242,9 +257,9 @@
         </label>
 
         <!-- Disconnect confirmation -->
-        <aside class="confirm">
+        <aside class="disconnect">
           <p>Disconnect Codex?</p>
-          <label for="codex-closed">Cancel</label>
+          <label class="tertiary" for="codex-closed">Cancel</label>
           <label class="danger" for="codex-linked">Disconnect</label>
         </aside>
 
@@ -257,6 +272,7 @@
                 <input id="codex-copied" type="radio" hidden />
                 <code>codex login &amp;&amp; cat ~/.codex/auth.json</code>
                 <label
+                  class="tertiary"
                   for="codex-copied"
                   aria-label="Copy command"
                   onclick="navigator.clipboard.writeText(this.previousElementSibling.textContent)"
@@ -275,13 +291,8 @@
             </li>
           </ol>
           <footer>
-            <label for="codex-closed">Cancel</label>
-            <button
-              type="button"
-              onclick="navigator.clipboard.readText().then((text) => (document.getElementById('codex-credentials').value = text))"
-            >
-              Paste
-            </button>
+            <label class="tertiary" for="codex-closed">Cancel</label>
+            <button type="submit">Connect</button>
           </footer>
         </aside>
       </li>
