@@ -1,10 +1,13 @@
 <!doctype html>
 <html lang="en">
   <head>
+    <!-- Metadata -->
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{% block title %}{% endblock %} · Solveit</title>
     <link rel="icon" href="static/logo.svg" />
+
+    <!-- Assets -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link
       rel="stylesheet"
@@ -14,15 +17,19 @@
     <script src="https://cdn.jsdelivr.net/npm/iconify-icon@3/dist/iconify-icon.min.js"></script>
   </head>
   <body ontouchstart>
+
+    <!-- Site Header -->
     <header>
+
+      <!-- Logo -->
       <a href="dashboard.html">
         <img src="static/logo.svg" width="22" height="22" alt="" />
         Solveit
       </a>
 
+      <!-- Account -->
       {% block account %}
       <button popovertarget="account" aria-label="Account">CT</button>
-
       <nav id="account" popover>
         <header>
           <span aria-hidden="true">CT</span>
@@ -46,6 +53,7 @@
       {% endblock %}
     </header>
 
+    <!-- Page Content -->
     {% block content %}{% endblock %}
   </body>
 </html>
