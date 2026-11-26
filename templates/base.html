@@ -1,69 +1,49 @@
 <!doctype html>
 <html lang="en">
   <head>
-
     <!-- Metadata -->
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{% block title %}{% endblock %} · Solveit</title>
     <link rel="icon" href="static/logo.svg" />
 
-    <!-- Fonts -->
+    <!-- Assets -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link
       rel="stylesheet"
       href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Figtree:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap"
     />
-
-    <!-- Styles -->
     <link rel="stylesheet" href="static/styles.css" />
-
-    <!-- Icons -->
     <script src="https://cdn.jsdelivr.net/npm/iconify-icon@3/dist/iconify-icon.min.js"></script>
   </head>
-
   <body ontouchstart>
 
     <!-- Site Header -->
     <header>
-
-      <!-- Logo -->
       <a href="dashboard.html">
         <img src="static/logo.svg" width="22" height="22" alt="" />
         Solveit
       </a>
-
-      <!-- Account -->
       {% block account %}
-
-      <!-- Account Button -->
       <button popovertarget="account" aria-label="Account">
         <b>$24.60</b>
         <span aria-hidden="true">CT</span>
       </button>
-
-      <!-- Account Menu -->
       <nav id="account" popover>
         <header>
           <span aria-hidden="true">CT</span>
           <strong>chris@example.com</strong>
           <small>Balance <b>$24.60</b></small>
         </header>
-
-        <!-- Billing Link -->
         <a href="billing.html">
           <iconify-icon icon="lucide:credit-card"></iconify-icon>
           Billing
         </a>
-
-        <!-- Usage Link -->
         <a href="usage.html">
           <iconify-icon icon="lucide:chart-column"></iconify-icon>
           Usage
         </a>
         <hr />
-
-        <!-- Sign Out Link -->
         <a href="signin.html">
           <iconify-icon icon="lucide:log-out"></iconify-icon>
           Sign out
