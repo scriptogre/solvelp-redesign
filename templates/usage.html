@@ -3,1327 +3,225 @@
 {% block title %}Usage{% endblock %}
 
 {% block content %}
+{% set kinds = {"instances": "Instances", "ai": "AI"} %}
+{% set names = usage.instances %}
+{% set month_initials = ["J", "F", "M", "A", "M", "J", "J", "A", "S", "O", "N", "D"] %}
+{% set month_names = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"] %}
+
+{#
+  Build every view the links can reach: the year, each month with data, and each day with data.
+  A view: id, title, scale, links (prev, next, day, month, year), axis, columns, bars, ticks.
+  A bar: label, href, current, and amounts per kind, one number per instance.
+#}
+{% set views = [] %}
+{# Build in a discarded block, so its whitespace never reaches the page #}
+{% set discarded %}
+{% set days_by_date = {} %}
+{% for day in usage.days %}{% set _ = days_by_date.update({day.date: day}) %}{% endfor %}
+{% set dates = usage.days | map(attribute="date") | list %}
+{% set month_ids = usage.months | map(attribute="id") | list %}
+
+
+{# Year #}
+{% set bars = [] %}
+{% for m in range(12) %}
+  {% set key = "2026-%02d" | format(m + 1) %}
+  {% set month_days = [] %}
+  {% for day in usage.days %}{% if day.date.startswith(key) %}{% set _ = month_days.append(day) %}{% endif %}{% endfor %}
+  {% if month_days %}
+    {% set amounts = {"instances": [], "ai": []} %}
+    {% for kind in kinds %}{% for i in range(names | length) %}
+      {% set _ = amounts[kind].append(month_days | map(attribute=kind) | map(attribute=i) | map("float") | sum) %}
+    {% endfor %}{% endfor %}
+    {% set _ = bars.append({"label": month_names[m], "href": "#" ~ key, "current": key == usage.today[:7], "amounts": amounts}) %}
+  {% else %}
+    {% set _ = bars.append(none) %}
+  {% endif %}
+{% endfor %}
+{% set _ = views.append({
+  "id": "2026", "title": "2026", "scale": "year", "noun": "year",
+  "prev": none, "next": none,
+  "day": "#" ~ usage.today, "month": "#" ~ usage.today[:7], "year": "#2026",
+  "axis": 25, "columns": 12, "bars": bars,
+  "ticks": month_initials | list, "tick_every": 1,
+}) %}
+
+{# Months. Their bars are kept, so each day view can show its month around it. #}
+{% set month_bars = {} %}
+{% for month in usage.months %}
+  {% set bars = [] %}
+  {% for n in range(1, month.days + 1) %}
+    {% set date = month.id ~ "-%02d" | format(n) %}
+    {% if date in days_by_date %}
+      {% set day = days_by_date[date] %}
+      {% set amounts = {"instances": day.instances | map("float") | list, "ai": day.ai | map("float") | list} %}
+      {% set _ = bars.append({"label": day.label, "href": "#" ~ date, "current": date == usage.today, "amounts": amounts}) %}
+    {% else %}
+      {% set _ = bars.append(none) %}
+    {% endif %}
+  {% endfor %}
+  {% set _ = month_bars.update({month.id: bars}) %}
+  {% set month_dates = [] %}
+  {% for date in dates %}{% if date.startswith(month.id) %}{% set _ = month_dates.append(date) %}{% endif %}{% endfor %}
+  {% set _ = views.append({
+    "id": month.id, "title": month.name ~ " 2026", "scale": "month", "noun": "month",
+    "prev": ("#" ~ month_ids[loop.index0 - 1]) if not loop.first else none,
+    "next": ("#" ~ month_ids[loop.index0 + 1]) if not loop.last else none,
+    "day": "#" ~ month_dates[-1], "month": "#" ~ month.id, "year": "#2026",
+    "axis": 1.25, "columns": month.days, "bars": bars,
+    "ticks": range(1, month.days + 1) | list, "tick_every": 5,
+    "default": month.id == usage.today[:7],
+  }) %}
+{% endfor %}
+
+{# Days: the month's chart with this day highlighted, then the breakdown #}
+{% for day in usage.days %}
+  {% set month = usage.months | selectattr("id", "equalto", day.date[:7]) | first %}
+  {% set bars = [] %}
+  {% for bar in month_bars[month.id] %}
+    {% set _ = bars.append(dict(bar, page=bar.href == "#" ~ day.date) if bar else none) %}
+  {% endfor %}
+  {% set _ = views.append({
+    "id": day.date, "title": (day.date[8:] | int) ~ " " ~ month.name ~ " 2026", "scale": "day", "noun": "day",
+    "prev": ("#" ~ dates[loop.index0 - 1]) if not loop.first else none,
+    "next": ("#" ~ dates[loop.index0 + 1]) if not loop.last else none,
+    "day": "#" ~ day.date, "month": "#" ~ day.date[:7], "year": "#2026",
+    "axis": 1.25, "columns": month.days, "bars": bars,
+    "ticks": range(1, month.days + 1) | list, "tick_every": 5,
+    "counted": [{"amounts": {"instances": day.instances | map("float") | list, "ai": day.ai | map("float") | list}}],
+  }) %}
+{% endfor %}
+{% endset %}
+
+{% macro money(amount) %}${{ "%.2f" | format(amount) }}{% endmacro %}
+
 <main id="usage">
-  <a
-    class="btn tert sm back"
-    href="dashboard.html"
-  >
-    <span class="f">
-      <svg
-        width="14"
-        height="14"
-        viewBox="0 0 16 16"
-        aria-hidden="true"
-        fill="none"
-        stroke="currentColor"
-        stroke-width="1.8"
-        stroke-linecap="round"
-        stroke-linejoin="round"
-      >
-        <path d="M13 8H3M7 4 3 8l4 4"></path>
-      </svg>
-      Instances
-    </span>
+  <a href="dashboard.html">
+    <iconify-icon icon="lucide:arrow-left"></iconify-icon>
+    Instances
   </a>
-  <header>
-    <h1
-      id="u-h"
-      tabindex="-1"
-    >
-      Usage
-    </h1>
-  </header>
-  <div class="sheet">
-    <section
-      class="meter"
-      aria-label="This month"
-    >
-      <div>
-        <span class="wcap">Spent in October</span>
-        <span
-          class="mbig"
-          id="u-tot"
-        >
-          $12.88
-        </span>
-        <span
-          class="msub"
-          id="u-avg"
-        >
-          $12.88 ÷ 19 days = $0.68/day
-        </span>
-      </div>
-      <div class="runway">
-        <p id="u-run">
-          Auto top-up adds
-          <b>$20</b>
-          around
-          <b>Nov 16</b>
-          .
+  <h1>Usage</h1>
+
+  <!--
+    Each view is a section with a hidden anchor. CSS shows the section whose anchor is the URL's
+    :target, so links navigate and Back works.
+    One select (name="show") filters every view; CSS reads its checked option with :has().
+  -->
+  <div>
+    <select name="show" aria-label="Show">
+      <option value="all" selected>All spend</option>
+      <optgroup label="Kind">
+        {% for kind, label in kinds.items() %}
+        <option value="{{ kind }}">{{ label }}</option>
+        {% endfor %}
+      </optgroup>
+      <optgroup label="Instance">
+        {% for name in names %}
+        <option value="instance-{{ loop.index }}">{{ name }}</option>
+        {% endfor %}
+      </optgroup>
+    </select>
+    {% for view in views %}
+    {# Totals count the whole view, except a day view, which counts only its day #}
+    {% set counted = view.counted or view.bars %}
+    {% set totals = {"all": 0, "instances": 0, "ai": 0} %}
+    {% set per_instance = [] %}
+    {% for i in range(names | length) %}
+      {% set ns = namespace(sum=0) %}
+      {% for bar in counted if bar %}{% for kind in kinds %}{% set ns.sum = ns.sum + bar.amounts[kind][i] %}{% endfor %}{% endfor %}
+      {% set _ = per_instance.append(ns.sum) %}
+    {% endfor %}
+    {% for kind in kinds %}
+      {% set ns = namespace(sum=0) %}
+      {% for bar in counted if bar %}{% set ns.sum = ns.sum + bar.amounts[kind] | sum %}{% endfor %}
+      {% set _ = totals.update({kind: ns.sum, "all": totals.all + ns.sum}) %}
+    {% endfor %}
+    <section aria-label="{{ view.title }}"{% if view.default %} data-default{% endif %}>
+      <span id="{{ view.id }}" hidden></span>
+      <header>
+        <nav aria-label="Period">
+          <a {% if view.prev %}href="{{ view.prev }}"{% else %}aria-disabled="true"{% endif %} aria-label="Previous {{ view.noun }}"><iconify-icon icon="lucide:chevron-left"></iconify-icon></a>
+          <h2><small>{{ view.scale | capitalize }}</small> {{ view.title }}</h2>
+          <a {% if view.next %}href="{{ view.next }}"{% else %}aria-disabled="true"{% endif %} aria-label="Next {{ view.noun }}"><iconify-icon icon="lucide:chevron-right"></iconify-icon></a>
+        </nav>
+        <nav aria-label="Scale">
+          {% for scale in ["day", "month", "year"] %}
+          <a href="{{ view[scale] }}"{% if scale == view.scale %} aria-current="page"{% endif %}>{{ scale | capitalize }}</a>
+          {% endfor %}
+        </nav>
+      </header>
+
+      <!-- The total follows the filter: one line per choice, CSS shows the chosen one -->
+      <p>
+        <span data-for="all"><data value="{{ '%.2f' | format(totals.all) }}">{{ money(totals.all) }}</data> spent</span>
+        {% for kind, label in kinds.items() %}
+        <span data-for="{{ kind }}"><data value="{{ '%.2f' | format(totals[kind]) }}">{{ money(totals[kind]) }}</data> on {{ label }}</span>
+        {% endfor %}
+        {% for name in names %}
+        <span data-for="instance-{{ loop.index }}"><data value="{{ '%.2f' | format(per_instance[loop.index0]) }}">{{ money(per_instance[loop.index0]) }}</data> on {{ name }}</span>
+        {% endfor %}
+      </p>
+
+      <figure style="--dollar: calc((200px - 8px) / {{ view.axis }}); --columns: {{ view.columns }}">
+        <p aria-hidden="true">
+          {% for step in range(6) %}
+          <span>{% if view.axis >= 5 %}${{ (step * view.axis / 5) | int }}{% else %}{{ money(step * view.axis / 5) }}{% endif %}</span>
+          {% endfor %}
         </p>
-        <ol
-          class="ways"
-          id="u-ways"
-          aria-hidden="true"
-        >
-          <li class="today"></li>
-          <li class=""></li>
-          <li class=""></li>
-          <li class=""></li>
-          <li class=""></li>
-          <li class=""></li>
-          <li class=""></li>
-          <li class=""></li>
-          <li class=""></li>
-          <li class=""></li>
-          <li class=""></li>
-          <li class=""></li>
-          <li class=""></li>
-          <li class=""></li>
-          <li class=""></li>
-          <li class=""></li>
-          <li class=""></li>
-          <li class=""></li>
-          <li class=""></li>
-          <li class=""></li>
-          <li class=""></li>
-          <li class=""></li>
-          <li class=""></li>
-          <li class=""></li>
-          <li class=""></li>
-          <li class=""></li>
-          <li class=""></li>
-          <li class=""></li>
-          <li class="top"></li>
-          <li class=""></li>
-          <li class=""></li>
-          <li class=""></li>
-          <li class=""></li>
-          <li class=""></li>
-          <li class=""></li>
-          <li class=""></li>
-          <li class="after"></li>
-          <li class="after"></li>
-          <li class="after"></li>
-          <li class="after"></li>
-          <li class="after"></li>
-          <li class="after"></li>
-          <li class="after"></li>
-          <li class="after"></li>
-          <li class="after"></li>
+        <ol>
+          {%- for bar in view.bars %}
+          {%- if bar %}
+          {%- set total = (bar.amounts.instances + bar.amounts.ai) | sum %}
+          <li><a href="{{ bar.href }}" aria-label="{{ bar.label }}{{ ' so far' if bar.current }}: {{ money(total) }}" data-label="{{ bar.label }}" data-total="{{ money(total) }}"
+            {%- if bar.page %} aria-current="page"{% elif bar.current %} aria-current="date"{% endif %}
+            data-instances="{{ money(bar.amounts.instances | sum) }}" data-ai="{{ money(bar.amounts.ai | sum) }}"
+            {%- for name in names %} data-instance-{{ loop.index }}="{{ money(bar.amounts.instances[loop.index0] + bar.amounts.ai[loop.index0]) }}"{% endfor %}>
+            {%- for kind in kinds %}{% for amount in bar.amounts[kind] %}{% if amount >= 0.005 %}<i class="{{ kind }}" data-instance="{{ loop.index }}" style="--amount: {{ '%.4f' | format(amount) }}"></i>{% endif %}{% endfor %}{% endfor -%}
+          </a></li>
+          {%- else %}
+          <li></li>
+          {%- endif %}
+          {%- endfor %}
         </ol>
-        <div
-          class="dim"
-          id="u-dim"
-          aria-hidden="true"
-          style="--l: 28"
-        >
-          28 days
-          <span></span>
-        </div>
-        <div
-          class="wlegs"
-          aria-hidden="true"
-        >
-          <span>Today</span>
-          <span id="u-end">Top-up ≈ Nov 16</span>
-        </div>
-      </div>
-    </section>
-    <section
-      class="usec"
-      aria-labelledby="ud-h"
-    >
-      <div class="uh">
-        <h2 id="ud-h">Daily spend</h2>
-        <fieldset class="rf">
-          <legend class="sr">Show</legend>
-          <label>
-            <input
-              type="radio"
-              name="rf"
-              id="rf-all"
-              checked=""
-            />
-            All
-          </label>
-          <label class="compute">
-            <input
-              type="radio"
-              name="rf"
-              id="rf-compute"
-            />
-            <span class="key"></span>
-            Compute
-            <b id="t-compute">$16.71</b>
-          </label>
-          <label class="ai">
-            <input
-              type="radio"
-              name="rf"
-              id="rf-ai"
-            />
-            <span class="key"></span>
-            AI
-            <b id="t-ai">$3.24</b>
-          </label>
-          <label class="storage">
-            <input
-              type="radio"
-              name="rf"
-              id="rf-storage"
-            />
-            <span class="key"></span>
-            Storage
-            <b id="t-storage">$0.90</b>
-          </label>
-        </fieldset>
-      </div>
-      <div class="chart">
-        <ol
-          class="days"
-          id="u-days"
-        >
-          <li
-            tabindex="0"
-            class=""
-            style="height: 20.4%"
-            aria-label="Sep 20: $0.22"
-          >
-            <i
-              class="seg compute"
-              style="flex: 0.12"
-            ></i>
-            <i
-              class="seg ai"
-              style="flex: 0.07"
-            ></i>
-            <i
-              class="seg storage"
-              style="flex: 0.03"
-            ></i>
-            <span
-              class="tip"
-              aria-hidden="true"
-            >
-              <b>Sep 20</b>
-              <span class="ia compute">Compute $0.12</span>
-              <span class="ia ai">AI $0.07</span>
-              <span class="ia storage">Storage $0.03</span>
+        <figcaption aria-hidden="true">
+          {% for tick in view.ticks %}
+          {% if loop.index0 % view.tick_every == 0 %}
+          <span style="grid-column: {{ loop.index }}">{{ tick }}</span>
+          {% endif %}
+          {% endfor %}
+        </figcaption>
+      </figure>
+
+      <ul aria-label="Legend">
+        {% for kind, label in kinds.items() %}
+        <li class="{{ kind }}">{{ label }} <b>{{ money(totals[kind]) }}</b></li>
+        {% endfor %}
+      </ul>
+
+      <!-- By instance, sorted by spend -->
+      <section aria-labelledby="instances-{{ view.id }}">
+        <h3 id="instances-{{ view.id }}">By instance</h3>
+        {% set most = per_instance | max %}
+        <ol>
+          {% for name in names %}
+          {% set spent = per_instance[loop.index0] %}
+          <li data-instance="{{ loop.index }}">
+            <span>{{ name }}</span>
+            <span aria-hidden="true" style="width: {{ (spent / most * 100) | round(1) if most else 0 }}%">
+              {% set index = loop.index0 %}
+              {% for kind in kinds %}
+              {% set ns = namespace(sum=0) %}
+              {% for bar in counted if bar %}{% set ns.sum = ns.sum + bar.amounts[kind][index] %}{% endfor %}
+              <i class="{{ kind }}" style="flex: {{ '%.4f' | format(ns.sum) }}"></i>
+              {% endfor %}
             </span>
+            <b>{{ money(spent) }}</b>
           </li>
-          <li
-            tabindex="0"
-            class=""
-            style="height: 53.7%"
-            aria-label="Sep 21: $0.58"
-          >
-            <i
-              class="seg compute"
-              style="flex: 0.49"
-            ></i>
-            <i
-              class="seg ai"
-              style="flex: 0.06"
-            ></i>
-            <i
-              class="seg storage"
-              style="flex: 0.03"
-            ></i>
-            <span
-              class="tip"
-              aria-hidden="true"
-            >
-              <b>Sep 21</b>
-              <span class="ia compute">Compute $0.49</span>
-              <span class="ia ai">AI $0.06</span>
-              <span class="ia storage">Storage $0.03</span>
-            </span>
-          </li>
-          <li
-            tabindex="0"
-            class=""
-            style="height: 83.3%"
-            aria-label="Sep 22: $0.90"
-          >
-            <i
-              class="seg compute"
-              style="flex: 0.71"
-            ></i>
-            <i
-              class="seg ai"
-              style="flex: 0.16"
-            ></i>
-            <i
-              class="seg storage"
-              style="flex: 0.03"
-            ></i>
-            <span
-              class="tip"
-              aria-hidden="true"
-            >
-              <b>Sep 22</b>
-              <span class="ia compute">Compute $0.71</span>
-              <span class="ia ai">AI $0.16</span>
-              <span class="ia storage">Storage $0.03</span>
-            </span>
-          </li>
-          <li
-            tabindex="0"
-            class=""
-            style="height: 71.3%"
-            aria-label="Sep 23: $0.77"
-          >
-            <i
-              class="seg compute"
-              style="flex: 0.51"
-            ></i>
-            <i
-              class="seg ai"
-              style="flex: 0.23"
-            ></i>
-            <i
-              class="seg storage"
-              style="flex: 0.03"
-            ></i>
-            <span
-              class="tip"
-              aria-hidden="true"
-            >
-              <b>Sep 23</b>
-              <span class="ia compute">Compute $0.51</span>
-              <span class="ia ai">AI $0.23</span>
-              <span class="ia storage">Storage $0.03</span>
-            </span>
-          </li>
-          <li
-            tabindex="0"
-            class=""
-            style="height: 85.2%"
-            aria-label="Sep 24: $0.92"
-          >
-            <i
-              class="seg compute"
-              style="flex: 0.73"
-            ></i>
-            <i
-              class="seg ai"
-              style="flex: 0.16"
-            ></i>
-            <i
-              class="seg storage"
-              style="flex: 0.03"
-            ></i>
-            <span
-              class="tip"
-              aria-hidden="true"
-            >
-              <b>Sep 24</b>
-              <span class="ia compute">Compute $0.73</span>
-              <span class="ia ai">AI $0.16</span>
-              <span class="ia storage">Storage $0.03</span>
-            </span>
-          </li>
-          <li
-            tabindex="0"
-            class=""
-            style="height: 84.3%"
-            aria-label="Sep 25: $0.91"
-          >
-            <i
-              class="seg compute"
-              style="flex: 0.69"
-            ></i>
-            <i
-              class="seg ai"
-              style="flex: 0.19"
-            ></i>
-            <i
-              class="seg storage"
-              style="flex: 0.03"
-            ></i>
-            <span
-              class="tip"
-              aria-hidden="true"
-            >
-              <b>Sep 25</b>
-              <span class="ia compute">Compute $0.69</span>
-              <span class="ia ai">AI $0.19</span>
-              <span class="ia storage">Storage $0.03</span>
-            </span>
-          </li>
-          <li
-            tabindex="0"
-            class=""
-            style="height: 53.7%"
-            aria-label="Sep 26: $0.58"
-          >
-            <i
-              class="seg compute"
-              style="flex: 0.53"
-            ></i>
-            <i
-              class="seg ai"
-              style="flex: 0.02"
-            ></i>
-            <i
-              class="seg storage"
-              style="flex: 0.03"
-            ></i>
-            <span
-              class="tip"
-              aria-hidden="true"
-            >
-              <b>Sep 26</b>
-              <span class="ia compute">Compute $0.53</span>
-              <span class="ia ai">AI $0.02</span>
-              <span class="ia storage">Storage $0.03</span>
-            </span>
-          </li>
-          <li
-            tabindex="0"
-            class=""
-            style="height: 37%"
-            aria-label="Sep 27: $0.40"
-          >
-            <i
-              class="seg compute"
-              style="flex: 0.31"
-            ></i>
-            <i
-              class="seg ai"
-              style="flex: 0.06"
-            ></i>
-            <i
-              class="seg storage"
-              style="flex: 0.03"
-            ></i>
-            <span
-              class="tip"
-              aria-hidden="true"
-            >
-              <b>Sep 27</b>
-              <span class="ia compute">Compute $0.31</span>
-              <span class="ia ai">AI $0.06</span>
-              <span class="ia storage">Storage $0.03</span>
-            </span>
-          </li>
-          <li
-            tabindex="0"
-            class=""
-            style="height: 69.4%"
-            aria-label="Sep 28: $0.75"
-          >
-            <i
-              class="seg compute"
-              style="flex: 0.7"
-            ></i>
-            <i
-              class="seg ai"
-              style="flex: 0.02"
-            ></i>
-            <i
-              class="seg storage"
-              style="flex: 0.03"
-            ></i>
-            <span
-              class="tip"
-              aria-hidden="true"
-            >
-              <b>Sep 28</b>
-              <span class="ia compute">Compute $0.70</span>
-              <span class="ia ai">AI $0.02</span>
-              <span class="ia storage">Storage $0.03</span>
-            </span>
-          </li>
-          <li
-            tabindex="0"
-            class=""
-            style="height: 79.6%"
-            aria-label="Sep 29: $0.86"
-          >
-            <i
-              class="seg compute"
-              style="flex: 0.69"
-            ></i>
-            <i
-              class="seg ai"
-              style="flex: 0.14"
-            ></i>
-            <i
-              class="seg storage"
-              style="flex: 0.03"
-            ></i>
-            <span
-              class="tip"
-              aria-hidden="true"
-            >
-              <b>Sep 29</b>
-              <span class="ia compute">Compute $0.69</span>
-              <span class="ia ai">AI $0.14</span>
-              <span class="ia storage">Storage $0.03</span>
-            </span>
-          </li>
-          <li
-            tabindex="0"
-            class=""
-            style="height: 100%"
-            aria-label="Sep 30: $1.08"
-          >
-            <i
-              class="seg compute"
-              style="flex: 0.81"
-            ></i>
-            <i
-              class="seg ai"
-              style="flex: 0.24"
-            ></i>
-            <i
-              class="seg storage"
-              style="flex: 0.03"
-            ></i>
-            <span
-              class="tip"
-              aria-hidden="true"
-            >
-              <b>Sep 30</b>
-              <span class="ia compute">Compute $0.81</span>
-              <span class="ia ai">AI $0.24</span>
-              <span class="ia storage">Storage $0.03</span>
-            </span>
-          </li>
-          <li
-            tabindex="0"
-            class=""
-            style="height: 54.6%"
-            aria-label="Oct 1: $0.59"
-          >
-            <i
-              class="seg compute"
-              style="flex: 0.41"
-            ></i>
-            <i
-              class="seg ai"
-              style="flex: 0.15"
-            ></i>
-            <i
-              class="seg storage"
-              style="flex: 0.03"
-            ></i>
-            <span
-              class="tip"
-              aria-hidden="true"
-            >
-              <b>Oct 1</b>
-              <span class="ia compute">Compute $0.41</span>
-              <span class="ia ai">AI $0.15</span>
-              <span class="ia storage">Storage $0.03</span>
-            </span>
-          </li>
-          <li
-            tabindex="0"
-            class=""
-            style="height: 97.2%"
-            aria-label="Oct 2: $1.05"
-          >
-            <i
-              class="seg compute"
-              style="flex: 0.81"
-            ></i>
-            <i
-              class="seg ai"
-              style="flex: 0.21"
-            ></i>
-            <i
-              class="seg storage"
-              style="flex: 0.03"
-            ></i>
-            <span
-              class="tip"
-              aria-hidden="true"
-            >
-              <b>Oct 2</b>
-              <span class="ia compute">Compute $0.81</span>
-              <span class="ia ai">AI $0.21</span>
-              <span class="ia storage">Storage $0.03</span>
-            </span>
-          </li>
-          <li
-            tabindex="0"
-            class=""
-            style="height: 48.1%"
-            aria-label="Oct 3: $0.52"
-          >
-            <i
-              class="seg compute"
-              style="flex: 0.44"
-            ></i>
-            <i
-              class="seg ai"
-              style="flex: 0.05"
-            ></i>
-            <i
-              class="seg storage"
-              style="flex: 0.03"
-            ></i>
-            <span
-              class="tip"
-              aria-hidden="true"
-            >
-              <b>Oct 3</b>
-              <span class="ia compute">Compute $0.44</span>
-              <span class="ia ai">AI $0.05</span>
-              <span class="ia storage">Storage $0.03</span>
-            </span>
-          </li>
-          <li
-            tabindex="0"
-            class=""
-            style="height: 63%"
-            aria-label="Oct 4: $0.68"
-          >
-            <i
-              class="seg compute"
-              style="flex: 0.58"
-            ></i>
-            <i
-              class="seg ai"
-              style="flex: 0.07"
-            ></i>
-            <i
-              class="seg storage"
-              style="flex: 0.03"
-            ></i>
-            <span
-              class="tip"
-              aria-hidden="true"
-            >
-              <b>Oct 4</b>
-              <span class="ia compute">Compute $0.58</span>
-              <span class="ia ai">AI $0.07</span>
-              <span class="ia storage">Storage $0.03</span>
-            </span>
-          </li>
-          <li
-            tabindex="0"
-            class=""
-            style="height: 62%"
-            aria-label="Oct 5: $0.67"
-          >
-            <i
-              class="seg compute"
-              style="flex: 0.54"
-            ></i>
-            <i
-              class="seg ai"
-              style="flex: 0.1"
-            ></i>
-            <i
-              class="seg storage"
-              style="flex: 0.03"
-            ></i>
-            <span
-              class="tip"
-              aria-hidden="true"
-            >
-              <b>Oct 5</b>
-              <span class="ia compute">Compute $0.54</span>
-              <span class="ia ai">AI $0.10</span>
-              <span class="ia storage">Storage $0.03</span>
-            </span>
-          </li>
-          <li
-            tabindex="0"
-            class=""
-            style="height: 83.3%"
-            aria-label="Oct 6: $0.90"
-          >
-            <i
-              class="seg compute"
-              style="flex: 0.77"
-            ></i>
-            <i
-              class="seg ai"
-              style="flex: 0.1"
-            ></i>
-            <i
-              class="seg storage"
-              style="flex: 0.03"
-            ></i>
-            <span
-              class="tip"
-              aria-hidden="true"
-            >
-              <b>Oct 6</b>
-              <span class="ia compute">Compute $0.77</span>
-              <span class="ia ai">AI $0.10</span>
-              <span class="ia storage">Storage $0.03</span>
-            </span>
-          </li>
-          <li
-            tabindex="0"
-            class=""
-            style="height: 50.9%"
-            aria-label="Oct 7: $0.55"
-          >
-            <i
-              class="seg compute"
-              style="flex: 0.43"
-            ></i>
-            <i
-              class="seg ai"
-              style="flex: 0.09"
-            ></i>
-            <i
-              class="seg storage"
-              style="flex: 0.03"
-            ></i>
-            <span
-              class="tip"
-              aria-hidden="true"
-            >
-              <b>Oct 7</b>
-              <span class="ia compute">Compute $0.43</span>
-              <span class="ia ai">AI $0.09</span>
-              <span class="ia storage">Storage $0.03</span>
-            </span>
-          </li>
-          <li
-            tabindex="0"
-            class=""
-            style="height: 63%"
-            aria-label="Oct 8: $0.68"
-          >
-            <i
-              class="seg compute"
-              style="flex: 0.56"
-            ></i>
-            <i
-              class="seg ai"
-              style="flex: 0.09"
-            ></i>
-            <i
-              class="seg storage"
-              style="flex: 0.03"
-            ></i>
-            <span
-              class="tip"
-              aria-hidden="true"
-            >
-              <b>Oct 8</b>
-              <span class="ia compute">Compute $0.56</span>
-              <span class="ia ai">AI $0.09</span>
-              <span class="ia storage">Storage $0.03</span>
-            </span>
-          </li>
-          <li
-            tabindex="0"
-            class=""
-            style="height: 94.4%"
-            aria-label="Oct 9: $1.02"
-          >
-            <i
-              class="seg compute"
-              style="flex: 0.82"
-            ></i>
-            <i
-              class="seg ai"
-              style="flex: 0.17"
-            ></i>
-            <i
-              class="seg storage"
-              style="flex: 0.03"
-            ></i>
-            <span
-              class="tip"
-              aria-hidden="true"
-            >
-              <b>Oct 9</b>
-              <span class="ia compute">Compute $0.82</span>
-              <span class="ia ai">AI $0.17</span>
-              <span class="ia storage">Storage $0.03</span>
-            </span>
-          </li>
-          <li
-            tabindex="0"
-            class=""
-            style="height: 53.7%"
-            aria-label="Oct 10: $0.58"
-          >
-            <i
-              class="seg compute"
-              style="flex: 0.48"
-            ></i>
-            <i
-              class="seg ai"
-              style="flex: 0.07"
-            ></i>
-            <i
-              class="seg storage"
-              style="flex: 0.03"
-            ></i>
-            <span
-              class="tip"
-              aria-hidden="true"
-            >
-              <b>Oct 10</b>
-              <span class="ia compute">Compute $0.48</span>
-              <span class="ia ai">AI $0.07</span>
-              <span class="ia storage">Storage $0.03</span>
-            </span>
-          </li>
-          <li
-            tabindex="0"
-            class=""
-            style="height: 18.5%"
-            aria-label="Oct 11: $0.20"
-          >
-            <i
-              class="seg compute"
-              style="flex: 0.15"
-            ></i>
-            <i
-              class="seg ai"
-              style="flex: 0.02"
-            ></i>
-            <i
-              class="seg storage"
-              style="flex: 0.03"
-            ></i>
-            <span
-              class="tip"
-              aria-hidden="true"
-            >
-              <b>Oct 11</b>
-              <span class="ia compute">Compute $0.15</span>
-              <span class="ia ai">AI $0.02</span>
-              <span class="ia storage">Storage $0.03</span>
-            </span>
-          </li>
-          <li
-            tabindex="0"
-            class=""
-            style="height: 75%"
-            aria-label="Oct 12: $0.81"
-          >
-            <i
-              class="seg compute"
-              style="flex: 0.63"
-            ></i>
-            <i
-              class="seg ai"
-              style="flex: 0.15"
-            ></i>
-            <i
-              class="seg storage"
-              style="flex: 0.03"
-            ></i>
-            <span
-              class="tip"
-              aria-hidden="true"
-            >
-              <b>Oct 12</b>
-              <span class="ia compute">Compute $0.63</span>
-              <span class="ia ai">AI $0.15</span>
-              <span class="ia storage">Storage $0.03</span>
-            </span>
-          </li>
-          <li
-            tabindex="0"
-            class=""
-            style="height: 60.2%"
-            aria-label="Oct 13: $0.65"
-          >
-            <i
-              class="seg compute"
-              style="flex: 0.56"
-            ></i>
-            <i
-              class="seg ai"
-              style="flex: 0.06"
-            ></i>
-            <i
-              class="seg storage"
-              style="flex: 0.03"
-            ></i>
-            <span
-              class="tip"
-              aria-hidden="true"
-            >
-              <b>Oct 13</b>
-              <span class="ia compute">Compute $0.56</span>
-              <span class="ia ai">AI $0.06</span>
-              <span class="ia storage">Storage $0.03</span>
-            </span>
-          </li>
-          <li
-            tabindex="0"
-            class=""
-            style="height: 78.7%"
-            aria-label="Oct 14: $0.85"
-          >
-            <i
-              class="seg compute"
-              style="flex: 0.8"
-            ></i>
-            <i
-              class="seg ai"
-              style="flex: 0.02"
-            ></i>
-            <i
-              class="seg storage"
-              style="flex: 0.03"
-            ></i>
-            <span
-              class="tip"
-              aria-hidden="true"
-            >
-              <b>Oct 14</b>
-              <span class="ia compute">Compute $0.80</span>
-              <span class="ia ai">AI $0.02</span>
-              <span class="ia storage">Storage $0.03</span>
-            </span>
-          </li>
-          <li
-            tabindex="0"
-            class=""
-            style="height: 61.1%"
-            aria-label="Oct 15: $0.66"
-          >
-            <i
-              class="seg compute"
-              style="flex: 0.53"
-            ></i>
-            <i
-              class="seg ai"
-              style="flex: 0.1"
-            ></i>
-            <i
-              class="seg storage"
-              style="flex: 0.03"
-            ></i>
-            <span
-              class="tip"
-              aria-hidden="true"
-            >
-              <b>Oct 15</b>
-              <span class="ia compute">Compute $0.53</span>
-              <span class="ia ai">AI $0.10</span>
-              <span class="ia storage">Storage $0.03</span>
-            </span>
-          </li>
-          <li
-            tabindex="0"
-            class=""
-            style="height: 91.7%"
-            aria-label="Oct 16: $0.99"
-          >
-            <i
-              class="seg compute"
-              style="flex: 0.68"
-            ></i>
-            <i
-              class="seg ai"
-              style="flex: 0.28"
-            ></i>
-            <i
-              class="seg storage"
-              style="flex: 0.03"
-            ></i>
-            <span
-              class="tip"
-              aria-hidden="true"
-            >
-              <b>Oct 16</b>
-              <span class="ia compute">Compute $0.68</span>
-              <span class="ia ai">AI $0.28</span>
-              <span class="ia storage">Storage $0.03</span>
-            </span>
-          </li>
-          <li
-            tabindex="0"
-            class=""
-            style="height: 38.9%"
-            aria-label="Oct 17: $0.42"
-          >
-            <i
-              class="seg compute"
-              style="flex: 0.38"
-            ></i>
-            <i
-              class="seg ai"
-              style="flex: 0.01"
-            ></i>
-            <i
-              class="seg storage"
-              style="flex: 0.03"
-            ></i>
-            <span
-              class="tip"
-              aria-hidden="true"
-            >
-              <b>Oct 17</b>
-              <span class="ia compute">Compute $0.38</span>
-              <span class="ia ai">AI $0.01</span>
-              <span class="ia storage">Storage $0.03</span>
-            </span>
-          </li>
-          <li
-            tabindex="0"
-            class=""
-            style="height: 34.3%"
-            aria-label="Oct 18: $0.37"
-          >
-            <i
-              class="seg compute"
-              style="flex: 0.32"
-            ></i>
-            <i
-              class="seg ai"
-              style="flex: 0.02"
-            ></i>
-            <i
-              class="seg storage"
-              style="flex: 0.03"
-            ></i>
-            <span
-              class="tip"
-              aria-hidden="true"
-            >
-              <b>Oct 18</b>
-              <span class="ia compute">Compute $0.32</span>
-              <span class="ia ai">AI $0.02</span>
-              <span class="ia storage">Storage $0.03</span>
-            </span>
-          </li>
-          <li
-            tabindex="0"
-            class="today"
-            style="height: 63.9%"
-            aria-label="Oct 19 so far: $0.69"
-          >
-            <i
-              class="seg compute"
-              style="flex: 0.53"
-            ></i>
-            <i
-              class="seg ai"
-              style="flex: 0.13"
-            ></i>
-            <i
-              class="seg storage"
-              style="flex: 0.03"
-            ></i>
-            <span
-              class="tip"
-              aria-hidden="true"
-            >
-              <b>Today so far</b>
-              <span class="ia compute">Compute $0.53</span>
-              <span class="ia ai">AI $0.13</span>
-              <span class="ia storage">Storage $0.03</span>
-            </span>
-          </li>
+          {% endfor %}
         </ol>
-        <i
-          class="avg"
-          id="u-avgl"
-          aria-hidden="true"
-          style="--a: 0.628"
-        >
-          avg $0.68
-          <span></span>
-        </i>
-      </div>
-      <div
-        class="xax"
-        aria-hidden="true"
-      >
-        <span class="wide">Sep 20</span>
-        <span class="wide">Sep 27</span>
-        <span>Oct 4</span>
-        <span>Oct 11</span>
-        <span>Today</span>
-      </div>
+      </section>
     </section>
-    <section
-      class="usec"
-      aria-labelledby="ui-h"
-    >
-      <div class="uh"><h2 id="ui-h">By instance</h2></div>
-      <ol
-        class="planks"
-        id="u-inst"
-      >
-        <li>
-          <span class="rb">
-            <svg
-              width="32"
-              height="26"
-              viewBox="0 0 44 36"
-              aria-hidden="true"
-            >
-              <rect
-                x="11"
-                y="6"
-                width="8"
-                height="8"
-                rx="2"
-                fill="#6A95DB"
-              ></rect>
-              <rect
-                x="11"
-                y="6"
-                width="8"
-                height="4"
-                rx="2"
-                fill="#8DB2EC"
-              ></rect>
-              <rect
-                x="25"
-                y="6"
-                width="8"
-                height="8"
-                rx="2"
-                fill="#6A95DB"
-              ></rect>
-              <rect
-                x="25"
-                y="6"
-                width="8"
-                height="4"
-                rx="2"
-                fill="#8DB2EC"
-              ></rect>
-              <rect
-                x="4"
-                y="14"
-                width="36"
-                height="18"
-                rx="5"
-                fill="#6A95DB"
-              ></rect>
-              <rect
-                x="4"
-                y="12"
-                width="36"
-                height="18"
-                rx="5"
-                fill="#8DB2EC"
-              ></rect>
-            </svg>
-          </span>
-          <div style="min-width: 0">
-            <span
-              class="pn"
-              title="research-notes"
-            >
-              research-notes
-            </span>
-            <div
-              class="plate"
-              style="width: 100%"
-              aria-hidden="true"
-            >
-              <i
-                class="compute"
-                style="flex: 7.4"
-              ></i>
-              <i
-                class="ai"
-                style="flex: 3.1"
-              ></i>
-              <i
-                class="storage"
-                style="flex: 0.4"
-              ></i>
-            </div>
-          </div>
-          <span class="pv">
-            $10.90
-            <small>66%</small>
-          </span>
-        </li>
-        <li>
-          <span class="rb">
-            <svg
-              width="32"
-              height="26"
-              viewBox="0 0 44 36"
-              aria-hidden="true"
-            >
-              <rect
-                x="11"
-                y="6"
-                width="8"
-                height="8"
-                rx="2"
-                fill="#6A95DB"
-              ></rect>
-              <rect
-                x="11"
-                y="6"
-                width="8"
-                height="4"
-                rx="2"
-                fill="#8DB2EC"
-              ></rect>
-              <rect
-                x="25"
-                y="6"
-                width="8"
-                height="8"
-                rx="2"
-                fill="#6A95DB"
-              ></rect>
-              <rect
-                x="25"
-                y="6"
-                width="8"
-                height="4"
-                rx="2"
-                fill="#8DB2EC"
-              ></rect>
-              <rect
-                x="4"
-                y="14"
-                width="36"
-                height="18"
-                rx="5"
-                fill="#6A95DB"
-              ></rect>
-              <rect
-                x="4"
-                y="12"
-                width="36"
-                height="18"
-                rx="5"
-                fill="#8DB2EC"
-              ></rect>
-            </svg>
-          </span>
-          <div style="min-width: 0">
-            <span
-              class="pn"
-              title="fastai-lesson-7"
-            >
-              fastai-lesson-7
-            </span>
-            <div
-              class="plate"
-              style="width: 37.6%"
-              aria-hidden="true"
-            >
-              <i
-                class="compute"
-                style="flex: 3.2"
-              ></i>
-              <i
-                class="ai"
-                style="flex: 0.6"
-              ></i>
-              <i
-                class="storage"
-                style="flex: 0.3"
-              ></i>
-            </div>
-          </div>
-          <span class="pv">
-            $4.10
-            <small>25%</small>
-          </span>
-        </li>
-        <li>
-          <span class="rb">
-            <svg
-              width="32"
-              height="26"
-              viewBox="0 0 44 36"
-              aria-hidden="true"
-            >
-              <rect
-                x="11"
-                y="6"
-                width="8"
-                height="8"
-                rx="2"
-                fill="#6A95DB"
-              ></rect>
-              <rect
-                x="11"
-                y="6"
-                width="8"
-                height="4"
-                rx="2"
-                fill="#8DB2EC"
-              ></rect>
-              <rect
-                x="25"
-                y="6"
-                width="8"
-                height="8"
-                rx="2"
-                fill="#6A95DB"
-              ></rect>
-              <rect
-                x="25"
-                y="6"
-                width="8"
-                height="4"
-                rx="2"
-                fill="#8DB2EC"
-              ></rect>
-              <rect
-                x="4"
-                y="14"
-                width="36"
-                height="18"
-                rx="5"
-                fill="#6A95DB"
-              ></rect>
-              <rect
-                x="4"
-                y="12"
-                width="36"
-                height="18"
-                rx="5"
-                fill="#8DB2EC"
-              ></rect>
-            </svg>
-          </span>
-          <div style="min-width: 0">
-            <span
-              class="pn"
-              title="sandbox"
-            >
-              sandbox
-            </span>
-            <div
-              class="plate"
-              style="width: 14.7%"
-              aria-hidden="true"
-            >
-              <i
-                class="compute"
-                style="flex: 1.1"
-              ></i>
-              <i
-                class="ai"
-                style="flex: 0.3"
-              ></i>
-              <i
-                class="storage"
-                style="flex: 0.2"
-              ></i>
-            </div>
-          </div>
-          <span class="pv">
-            $1.60
-            <small>10%</small>
-          </span>
-        </li>
-      </ol>
-    </section>
+    {% endfor %}
   </div>
 </main>
 {% endblock %}

@@ -1,10 +1,5 @@
-<li
-  class="row u"
-  data-state="{{ instance.state }}"
-  tabindex="-1"
->
-  <span class="pl"></span>
-  <label class="pwr">
+<li data-state="{{ instance.state }}">
+  <label class="power">
     <input
       type="checkbox"
       id="power-{{ instance.id }}"
@@ -12,10 +7,8 @@
       {% if instance.state == "running" %}checked{% endif %}
       {% if instance.locked %}disabled{% endif %}
     >
-    <span class="hit"></span>
-    <span class="tip">{% if instance.state == "running" %}Turn off{% else %}Turn on{% endif %}</span>
     <i>
-      <b class="led"></b>
+      <b class="power-light"></b>
       <svg
         width="18"
         height="18"
@@ -32,299 +25,171 @@
       </svg>
     </i>
   </label>
-  <button
-    class="rinfo" commandfor="panel-{{ instance.id }}" command="show-modal"
-    aria-label="Details for {{ instance.name }}"
-  >
-    <span class="nm">{{ instance.name }}</span>
-    <span class="sub">{{ instance.used }}{% if instance.owner %} · {{ instance.owner }}{% endif %}</span>
+  <button class="restart" aria-label="Restart {{ instance.name }}">
+    <iconify-icon icon="lucide:rotate-cw"></iconify-icon>
   </button>
-  <span class="rkey"><button
-      class="okey life"
-      aria-label="Open {{ instance.name }}"
-    >
-      <i>
-        <svg
-          width="16"
-          height="16"
-          viewBox="0 0 16 16"
-          aria-hidden="true"
-          fill="none"
-          stroke="currentColor"
-          stroke-width="1.6"
-          stroke-linecap="round"
-          stroke-linejoin="round"
-        >
-          <path d="M9.5 2.5h2.5a1.5 1.5 0 0 1 1.5 1.5v8a1.5 1.5 0 0 1-1.5 1.5H9.5"></path>
-          <path d="M2.5 8h7.5M7 5l3 3-3 3"></path>
-        </svg>
-      </i>
-    </button><button
-      class="okey plan"
-      disabled=""
-      aria-label="Open {{ instance.name }} (turn it on first)"
-    >
-      <i><span class="fill"></span>
-        <svg
-          width="16"
-          height="16"
-          viewBox="0 0 16 16"
-          aria-hidden="true"
-          fill="none"
-          stroke="currentColor"
-          stroke-width="1.6"
-          stroke-linecap="round"
-          stroke-linejoin="round"
-        >
-          <path d="M9.5 2.5h2.5a1.5 1.5 0 0 1 1.5 1.5v8a1.5 1.5 0 0 1-1.5 1.5H9.5"></path>
-          <path d="M2.5 8h7.5M7 5l3 3-3 3"></path>
-        </svg>
-      </i>
-    </button>
-  </span>
+  <hgroup>
+    <h3>{{ instance.name }}</h3>
+    <p>{{ instance.used }}{% if instance.owner %} · {{ instance.owner }}{% endif %}</p>
+  </hgroup>
+  <button class="primary open" aria-label="Open {{ instance.name }}">Open</button>
+  <button
+    class="tertiary"
+    commandfor="panel-{{ instance.id }}"
+    command="show-modal"
+    aria-label="Settings for {{ instance.name }}"
+  >
+    <iconify-icon icon="lucide:settings"></iconify-icon>
+  </button>
   <dialog class="panel" id="panel-{{ instance.id }}" closedby="any" aria-labelledby="panel-name-{{ instance.id }}">
-    <div class="phead head-plate" data-state="{{ instance.state }}">
-    <span class="hbrick" aria-hidden="true">
-    <svg width="40" height="33" viewBox="0 0 44 36" aria-hidden="true">
-    <rect x="11" y="6" width="8" height="8" rx="2" fill="#6A95DB">
-    </rect>
-    <rect x="11" y="6" width="8" height="4" rx="2" fill="#8DB2EC">
-    </rect>
-    <rect x="25" y="6" width="8" height="8" rx="2" fill="#6A95DB">
-    </rect>
-    <rect x="25" y="6" width="8" height="4" rx="2" fill="#8DB2EC">
-    </rect>
-    <rect x="4" y="14" width="36" height="18" rx="5" fill="#6A95DB">
-    </rect>
-    <rect x="4" y="12" width="36" height="18" rx="5" fill="#8DB2EC">
-    </rect>
-    </svg>
-    </span>
-    <div class="ptitle">
-    <h2 id="panel-name-{{ instance.id }}" title="{{ instance.name }}">{{ instance.name }}</h2>
-    {% if not instance.owner %}
-    <input class="rename-toggle" type="checkbox" id="rename-{{ instance.id }}" hidden>
-    <label class="tert icon sm" for="rename-{{ instance.id }}" aria-label="Rename">
-    <iconify-icon icon="lucide:pencil"></iconify-icon>
-    </label>
-    <form class="rename" method="dialog">
-      <label class="sr" for="rename-name-{{ instance.id }}">Instance name</label>
-      <input id="rename-name-{{ instance.id }}" value="{{ instance.name }}" maxlength="60" required>
-    </form>
-    {% endif %}
-    </div>
-    <button class="tert icon" data-close="" commandfor="panel-{{ instance.id }}" command="close" aria-label="Close">
-    <iconify-icon icon="lucide:x"></iconify-icon>
-    </button>
-    <p class="pown">
-    {% if instance.owner %}
-    <span>Shared by {{ instance.owner }}</span>
-    <span class="dot" aria-hidden="true">·</span>
-    {% endif %}
-    <span>Last used {{ instance.used }}</span>
-    </p>
-    <section class="rig" data-state="{{ instance.state }}" aria-label="Power and open">
-    <span class="pctl">
-    <label class="pwr" for="power-{{ instance.id }}">
-    <i>
-    <b class="led">
-    </b>
-    <svg width="18" height="18" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M8 2v5.5">
-    </path>
-    <path d="M4.6 4.3a5 5 0 1 0 6.8 0">
-    </path>
-    </svg>
-    </i>
-    </label>
-    <label class="pcap" for="power-{{ instance.id }}" aria-hidden="true"><span class="on">Turn off</span><span class="off">Turn on</span></label>
-    </span>
-    <span class="cable">
-    <span class="lamp wlab running on" role="status">Running</span><span class="lamp wlab stopped off" role="status">Stopped</span>
-    <i aria-hidden="true">
-    </i>
-    </span>
-    <span class="pctl go">
-    <button id="open-{{ instance.id }}" class="okey life on" aria-label="Open {{ instance.name }}">
-    <i>
-    <span class="fill">
-    </span>
-    <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M9.5 2.5h2.5a1.5 1.5 0 0 1 1.5 1.5v8a1.5 1.5 0 0 1-1.5 1.5H9.5">
-    </path>
-    <path d="M2.5 8h7.5M7 5l3 3-3 3">
-    </path>
-    </svg>
-    </i>
-    </button><button class="okey life plan off" disabled title="Turn it on first" aria-label="Open (turn it on first)">
-    <i>
-    <span class="fill">
-    </span>
-    <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M9.5 2.5h2.5a1.5 1.5 0 0 1 1.5 1.5v8a1.5 1.5 0 0 1-1.5 1.5H9.5">
-    </path>
-    <path d="M2.5 8h7.5M7 5l3 3-3 3">
-    </path>
-    </svg>
-    </i>
-    </button>
-    <label class="pcap ocap" for="open-{{ instance.id }}" aria-hidden="true">Open</label>
-    </span>
-    </section>
-    </div>
-      <div class="panel-content">
-      <section class="psec" aria-labelledby="access-{{ instance.id }}">
-        {% set colors = {"You": "#8DB2EC", "Maya Chen": "#A3D7BA", "Ola Berg": "#EDAEC0", "Jeremy Howard": "#F4C08E"} %}
-        {% if instance.owner %}
-        <h3 id="access-{{ instance.id }}"><span class="hi" aria-hidden="true"><iconify-icon icon="lucide:users"></iconify-icon></span>Owner</h3>
-        <ul class="people">
-          <li class="person">
-            <span class="pav" style="background:{{ colors[instance.owner] }}">{{ instance.owner.split() | map("first") | join }}</span>
-            <span class="who"><span class="nm">{{ instance.owner }}<span class="role">· Owner</span></span><small>Pays for usage and manages access</small></span>
-          </li>
-        </ul>
-        {% else %}
-        <h3 id="access-{{ instance.id }}"><span class="hi" aria-hidden="true"><iconify-icon icon="lucide:users"></iconify-icon></span>Access</h3>
-        <p class="lead">People you add can open, start and stop it.</p>
-        <ul class="people">
-          <li class="person">
-            <span class="pav" style="background:{{ colors["You"] }}">CT</span>
-            <span class="who"><span class="nm">You<span class="role">· Owner</span></span><small>chris@example.com</small></span>
-          </li>
-          {% for person in instance.people %}
-          <li class="person">
-            <span class="pav" style="background:{{ colors[person.name] }}">{{ person.name.split() | map("first") | join }}</span>
-            <span class="who"><span class="nm">{{ person.name }}</span><small>{{ person.email }}</small></span>
-            <button class="btn sm ghost tert warn rmv" aria-label="Remove {{ person.name }}"><span class="f">Remove</span></button>
-          </li>
-          {% endfor %}
-        </ul>
-        <form class="invite">
-          <label class="sr" for="invite-{{ instance.id }}">Add people by email</label>
-          <input id="invite-{{ instance.id }}" type="email" placeholder="Add people by email" autocomplete="off">
-          <button class="btn sm blue"><span class="f">Add</span></button>
-        </form>
-        <div class="guest{% if instance.guest_link %} pub{% endif %}">
-          <span class="pav"><iconify-icon icon="lucide:globe"></iconify-icon></span>
-          <label class="who" for="guest-{{ instance.id }}">
-            Guest link
-            <small id="guest-note-{{ instance.id }}">
-              {% if instance.guest_link %}Anyone with the link can open it{% else %}Only the people above{% endif %}
-            </small>
-          </label>
-          <span class="sw">
-            <input
-              type="checkbox"
-              role="switch"
-              class="switch"
-              id="guest-{{ instance.id }}"
-              aria-describedby="guest-note-{{ instance.id }}"
-              {% if instance.guest_link %}checked{% endif %}
-            >
-            <i><b></b></i>
-          </span>
-        </div>
-        {% endif %}
-      </section>
-          {% if instance.owner %}
-      <section class="instance-actions" aria-label="Instance actions">
-      <button class="btn ghost full download-instance" title="answerai-onboarding.tar.gz" aria-label="Download answerai-onboarding.tar.gz">
-      <span class="f">
-      <iconify-icon icon="lucide:download"></iconify-icon>
-      <span>Download instance</span>
-      </span>
-      </button>
-      </section>
-      {% else %}
-      <section class="psec" aria-labelledby="apps-{{ instance.id }}">
-      <h3 id="apps-{{ instance.id }}">
-      <span class="hi" aria-hidden="true">
-      <iconify-icon icon="lucide:link"></iconify-icon>
-      </span>Published apps</h3>
-      <p class="lead">Give apps on ports 6000–9999 a web address.</p>
-      <div class="mhd" aria-hidden="true">
-      <span>Port</span>
-      <span>
-      </span>
-      <span>Web address</span>
-      </div>
-      <ul class="maps">
-      <li class="map solve">
-      <span class="pport lit" aria-hidden="true">5001</span>
-      <span class="wire" aria-hidden="true">
-      </span>
-      <span class="url">
-      <b class="who-app">Solveit</b>
-      <span class="addr">{{ instance.name }}.solve.it.com</span>
-      <span class="sr">, port 5001, always on</span>
-      </span>
-      <span class="macts">
-      <span class="lockd" title="Solveit always uses port 5001">
-      <iconify-icon icon="lucide:lock"></iconify-icon>
-      </span>
-      </span>
-      </li>
-      {% for port in instance.ports %}
-      <li class="map active">
-      <span class="pport mport">
-      <span class="sr">port </span>{{ port.port }}</span>
-      <span class="wire" aria-hidden="true">
-      </span>
-      <span class="url" title="{{ port.address }}">
-      <a href="https://{{ port.address }}" target="_blank" rel="noopener">
-        {% if port.address.endswith(".solveit.pub") %}
-        {{ port.address[:-12] }}<span class="tld">.solveit.pub</span>
-        {% else %}
-        {{ port.address }}
-        {% endif %}
-      </a>
-      </span>
-      <span class="macts">
-      <button class="tert icon" aria-label="Edit {{ port.address }}">
-      <iconify-icon icon="lucide:pencil"></iconify-icon>
-      </button>
-      <button class="tert warn icon del" aria-label="Remove {{ port.address }}">
-      <iconify-icon icon="lucide:trash-2"></iconify-icon>
-      </button>
-      </span>
-      </li>
-      {% endfor %}
-      </ul>
-      <button class="btn sm ghost tert addmap">
-      <span class="f">
-      <iconify-icon icon="lucide:plus"></iconify-icon>Publish an app</span>
-      </button>
-      </section>
-      <section class="psec" aria-labelledby="memory-{{ instance.id }}">
-      <h3 id="memory-{{ instance.id }}">
-      <span class="hi" aria-hidden="true">
-      <iconify-icon icon="lucide:cpu"></iconify-icon>
-      </span>Memory</h3>
-      <p class="lead">Changes apply when the instance restarts.</p>
-      <fieldset class="ram" aria-labelledby="memory-{{ instance.id }}">
-      {% for memory in [2, 4, 8, 16] %}
-      <label class="rk">
-      <input type="radio" name="memory-{{ instance.id }}" value="{{ memory }}" {% if instance.memory == memory %}checked{% endif %}>
-      <span class="rkf">
-      <span class="num">{{ memory }}<small>GB</small></span>
-      </span>
+    <header>
+      <h2 id="panel-name-{{ instance.id }}" title="{{ instance.name }}">{{ instance.name }}</h2>
+      {% if not instance.owner %}
+      <input type="checkbox" id="rename-{{ instance.id }}" hidden>
+      <label class="tertiary" for="rename-{{ instance.id }}" aria-label="Rename">
+        <iconify-icon icon="lucide:pencil"></iconify-icon>
+        <iconify-icon icon="lucide:check"></iconify-icon>
       </label>
-      {% endfor %}
-      </fieldset>
-      </section>
-      <section class="instance-actions" aria-label="Instance actions">
-      <button class="btn ghost full download-instance" title="{{ instance.name }}.tar.gz" aria-label="Download {{ instance.name }}.tar.gz">
-      <span class="f">
-      <iconify-icon icon="lucide:download"></iconify-icon>
-      <span>Download instance</span>
-      </span>
-      </button>
-      <button class="btn ghost red full">
-      <span class="f">
-      <iconify-icon icon="lucide:trash-2"></iconify-icon>Delete instance…</span>
-      </button>
-      </section>
+      <input value="{{ instance.name }}" maxlength="60" required aria-label="Instance name">
       {% endif %}
-    </div>
+      <button class="tertiary" commandfor="panel-{{ instance.id }}" command="close" aria-label="Close">
+        <iconify-icon icon="lucide:x"></iconify-icon>
+      </button>
+      <p>
+        <span role="status"><span class="on">Running</span><span class="off">Stopped</span></span>
+        · {% if instance.owner %}Shared by {{ instance.owner }} · {% endif %}Last used {{ instance.used }}
+      </p>
+      <div role="group" aria-label="Power and open">
+        <label class="power" for="power-{{ instance.id }}" aria-label="Power">
+          <i>
+            <b class="power-light"></b>
+            <svg width="18" height="18" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M8 2v5.5"></path>
+              <path d="M4.6 4.3a5 5 0 1 0 6.8 0"></path>
+            </svg>
+          </i>
+        </label>
+        <button class="restart" aria-label="Restart">
+          <iconify-icon icon="lucide:rotate-cw"></iconify-icon>
+        </button>
+        <button class="primary open">Open</button>
+      </div>
+    </header>
+
+    {% set colors = {"You": "#8DB2EC", "Maya Chen": "#A3D7BA", "Ola Berg": "#EDAEC0", "Jeremy Howard": "#F4C08E"} %}
+    {% if instance.owner %}
+    <!-- Owner -->
+    <section aria-labelledby="owner-{{ instance.id }}">
+      <h3 id="owner-{{ instance.id }}"><iconify-icon icon="lucide:users"></iconify-icon>Owner</h3>
+      <ul>
+        <li>
+          <span aria-hidden="true" style="background: {{ colors[instance.owner] }}">{{ instance.owner.split() | map("first") | join }}</span>
+          <strong>{{ instance.owner }}</strong>
+          <small>Pays for usage and manages access</small>
+        </li>
+      </ul>
+    </section>
+
+    <footer>
+      <button title="answerai-onboarding.tar.gz">
+        <iconify-icon icon="lucide:download"></iconify-icon>Download instance
+      </button>
+    </footer>
+    {% else %}
+    <!-- Public access -->
+    <section aria-labelledby="public-{{ instance.id }}">
+      <h3 id="public-{{ instance.id }}"><iconify-icon icon="lucide:globe"></iconify-icon>Public access</h3>
+      <input type="checkbox" role="switch" aria-labelledby="public-{{ instance.id }}" {% if instance.guest_link %}checked{% endif %}>
+      <p>Anyone with the link can open it (no sign-in).</p>
+      <p>
+        <input id="link-copied-{{ instance.id }}" type="radio" hidden>
+        <code>https://{{ instance.name }}.solve.it.com</code>
+        <label class="tertiary" for="link-copied-{{ instance.id }}" aria-label="Copy link" onclick="navigator.clipboard.writeText(this.previousElementSibling.textContent)">
+          <iconify-icon icon="lucide:copy"></iconify-icon>
+          <iconify-icon icon="lucide:check"></iconify-icon>
+        </label>
+      </p>
+    </section>
+
+    <!-- Collaborators -->
+    <section aria-labelledby="access-{{ instance.id }}">
+      <h3 id="access-{{ instance.id }}"><iconify-icon icon="lucide:users"></iconify-icon>Collaborators</h3>
+      <p>Can open, start &amp; stop, and download files.</p>
+      <ul>
+        <li>
+          <span aria-hidden="true" style="background: {{ colors["You"] }}">CT</span>
+          <strong>You <small>Owner</small></strong>
+          <small>chris@example.com</small>
+        </li>
+        {% for person in instance.people %}
+        <li>
+          <input type="radio" name="person-{{ instance.id }}-{{ loop.index }}" id="person-{{ instance.id }}-{{ loop.index }}-hidden" value="hidden" hidden>
+          <span aria-hidden="true" style="background: {{ colors[person.name] }}">{{ person.name.split() | map("first") | join }}</span>
+          <strong>{{ person.name }}</strong>
+          <small>{{ person.email }}</small>
+          <label class="tertiary danger" for="person-{{ instance.id }}-{{ loop.index }}-hidden" aria-label="Remove {{ person.name }}"><iconify-icon icon="lucide:trash-2"></iconify-icon></label>
+        </li>
+        {% endfor %}
+        <li>
+          {% for state in ["hidden", "edit", "view"] %}<input type="radio" name="person-{{ instance.id }}-new" id="person-{{ instance.id }}-new-{{ state }}" value="{{ state }}" hidden {% if state == "hidden" %}checked{% endif %}>{% endfor %}
+          <span aria-hidden="true"><iconify-icon icon="lucide:user"></iconify-icon></span>
+          <input type="email" placeholder="Email address" autocomplete="off" aria-label="Email address">
+          <label class="tertiary danger" for="person-{{ instance.id }}-new-hidden" aria-label="Remove"><iconify-icon icon="lucide:trash-2"></iconify-icon></label>
+          <label class="tertiary" for="person-{{ instance.id }}-new-view" aria-label="Save"><iconify-icon icon="lucide:check"></iconify-icon></label>
+          <label class="tertiary" for="person-{{ instance.id }}-new-hidden" aria-label="Cancel"><iconify-icon icon="lucide:x"></iconify-icon></label>
+        </li>
+      </ul>
+      <label class="tertiary" for="person-{{ instance.id }}-new-edit"><iconify-icon icon="lucide:plus"></iconify-icon>Add collaborator</label>
+    </section>
+
+    <!-- Published apps -->
+    <section aria-labelledby="apps-{{ instance.id }}">
+      <h3 id="apps-{{ instance.id }}"><iconify-icon icon="lucide:link"></iconify-icon>Published apps</h3>
+      <p>Give apps on ports 6000–9999 a web address.</p>
+      <ul>
+        <li>
+          <b>5001</b>
+          <span>{{ instance.name }}.solve.it.com</span>
+          <iconify-icon icon="lucide:lock" title="Solveit always uses port 5001"></iconify-icon>
+        </li>
+        {% for port in instance.ports + [{"port": "", "address": "", "new": true}] %}
+        {% set row = "app-" ~ instance.id ~ "-" ~ (port.port or "new") %}
+        <li>
+          {% for state in ["hidden", "edit", "view"] %}<input type="radio" name="{{ row }}" id="{{ row }}-{{ state }}" value="{{ state }}" hidden {% if state == ("hidden" if port.new else "view") %}checked{% endif %}>{% endfor %}
+          <input type="number" min="6000" max="9999" value="{{ port.port }}" placeholder="Port" aria-label="Port">
+          <input value="{{ port.address }}" placeholder="Web address" aria-label="Web address">
+          <label class="tertiary" for="{{ row }}-edit" aria-label="Edit"><iconify-icon icon="lucide:pencil"></iconify-icon></label>
+          <label class="tertiary danger" for="{{ row }}-hidden" aria-label="Remove"><iconify-icon icon="lucide:trash-2"></iconify-icon></label>
+          <label class="tertiary" for="{{ row }}-view" aria-label="Save"><iconify-icon icon="lucide:check"></iconify-icon></label>
+          <label class="tertiary" for="{{ row }}-{{ 'hidden' if port.new else 'view' }}" aria-label="Cancel"><iconify-icon icon="lucide:x"></iconify-icon></label>
+        </li>
+        {% endfor %}
+      </ul>
+      <label class="tertiary" for="app-{{ instance.id }}-new-edit"><iconify-icon icon="lucide:plus"></iconify-icon>Publish an app</label>
+    </section>
+
+    <!-- Memory -->
+    <section aria-labelledby="memory-{{ instance.id }}">
+      <h3 id="memory-{{ instance.id }}"><iconify-icon icon="lucide:cpu"></iconify-icon>Memory</h3>
+      <p>Changes apply when the instance restarts.</p>
+      <fieldset aria-labelledby="memory-{{ instance.id }}">
+        {% for memory in [2, 4, 8, 16] %}
+        <label>
+          <input type="radio" name="memory-{{ instance.id }}" value="{{ memory }}" {% if instance.memory == memory %}checked{% endif %}>
+          {{ memory }} <small>GB</small>
+        </label>
+        {% endfor %}
+      </fieldset>
+    </section>
+
+    <footer>
+      <button title="{{ instance.name }}.tar.gz">
+        <iconify-icon icon="lucide:download"></iconify-icon>Download instance
+      </button>
+      <button class="danger">
+        <iconify-icon icon="lucide:trash-2"></iconify-icon>Delete instance…
+      </button>
+    </footer>
+    {% endif %}
   </dialog>
 </li>

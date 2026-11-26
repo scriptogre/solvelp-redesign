@@ -9,14 +9,11 @@
 
     <!-- Create new instance -->
     <button
-      class="btn"
       commandfor="new-instance"
       command="show-modal"
     >
-      <span class="f">
-        <iconify-icon icon="lucide:plus"></iconify-icon>
-        New instance
-      </span>
+      <iconify-icon icon="lucide:plus"></iconify-icon>
+      New instance
     </button>
   </header>
 
@@ -54,10 +51,7 @@
 >
   <form method="dialog">
     <h2>New instance</h2>
-    <label>
-      Name
-      <input name="name" required />
-    </label>
+    <input name="name" placeholder="Enter instance name" aria-label="Instance name" required />
     <footer>
       <button>Create</button>
       <button formnovalidate>Cancel</button>
