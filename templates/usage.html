@@ -3,225 +3,89 @@
 {% block title %}Usage{% endblock %}
 
 {% block content %}
-{% set kinds = {"instances": "Instances", "ai": "AI"} %}
-{% set names = usage.instances %}
-{% set month_initials = ["J", "F", "M", "A", "M", "J", "J", "A", "S", "O", "N", "D"] %}
-{% set month_names = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"] %}
-
-{#
-  Build every view the links can reach: the year, each month with data, and each day with data.
-  A view: id, title, scale, links (prev, next, day, month, year), axis, columns, bars, ticks.
-  A bar: label, href, current, and amounts per kind, one number per instance.
-#}
-{% set views = [] %}
-{# Build in a discarded block, so its whitespace never reaches the page #}
-{% set discarded %}
-{% set days_by_date = {} %}
-{% for day in usage.days %}{% set _ = days_by_date.update({day.date: day}) %}{% endfor %}
-{% set dates = usage.days | map(attribute="date") | list %}
-{% set month_ids = usage.months | map(attribute="id") | list %}
-
-
-{# Year #}
-{% set bars = [] %}
-{% for m in range(12) %}
-  {% set key = "2026-%02d" | format(m + 1) %}
-  {% set month_days = [] %}
-  {% for day in usage.days %}{% if day.date.startswith(key) %}{% set _ = month_days.append(day) %}{% endif %}{% endfor %}
-  {% if month_days %}
-    {% set amounts = {"instances": [], "ai": []} %}
-    {% for kind in kinds %}{% for i in range(names | length) %}
-      {% set _ = amounts[kind].append(month_days | map(attribute=kind) | map(attribute=i) | map("float") | sum) %}
-    {% endfor %}{% endfor %}
-    {% set _ = bars.append({"label": month_names[m], "href": "#" ~ key, "current": key == usage.today[:7], "amounts": amounts}) %}
-  {% else %}
-    {% set _ = bars.append(none) %}
-  {% endif %}
-{% endfor %}
-{% set _ = views.append({
-  "id": "2026", "title": "2026", "scale": "year", "noun": "year",
-  "prev": none, "next": none,
-  "day": "#" ~ usage.today, "month": "#" ~ usage.today[:7], "year": "#2026",
-  "axis": 25, "columns": 12, "bars": bars,
-  "ticks": month_initials | list, "tick_every": 1,
-}) %}
-
-{# Months. Their bars are kept, so each day view can show its month around it. #}
-{% set month_bars = {} %}
-{% for month in usage.months %}
-  {% set bars = [] %}
-  {% for n in range(1, month.days + 1) %}
-    {% set date = month.id ~ "-%02d" | format(n) %}
-    {% if date in days_by_date %}
-      {% set day = days_by_date[date] %}
-      {% set amounts = {"instances": day.instances | map("float") | list, "ai": day.ai | map("float") | list} %}
-      {% set _ = bars.append({"label": day.label, "href": "#" ~ date, "current": date == usage.today, "amounts": amounts}) %}
-    {% else %}
-      {% set _ = bars.append(none) %}
-    {% endif %}
-  {% endfor %}
-  {% set _ = month_bars.update({month.id: bars}) %}
-  {% set month_dates = [] %}
-  {% for date in dates %}{% if date.startswith(month.id) %}{% set _ = month_dates.append(date) %}{% endif %}{% endfor %}
-  {% set _ = views.append({
-    "id": month.id, "title": month.name ~ " 2026", "scale": "month", "noun": "month",
-    "prev": ("#" ~ month_ids[loop.index0 - 1]) if not loop.first else none,
-    "next": ("#" ~ month_ids[loop.index0 + 1]) if not loop.last else none,
-    "day": "#" ~ month_dates[-1], "month": "#" ~ month.id, "year": "#2026",
-    "axis": 1.25, "columns": month.days, "bars": bars,
-    "ticks": range(1, month.days + 1) | list, "tick_every": 5,
-    "default": month.id == usage.today[:7],
-  }) %}
-{% endfor %}
-
-{# Days: the month's chart with this day highlighted, then the breakdown #}
-{% for day in usage.days %}
-  {% set month = usage.months | selectattr("id", "equalto", day.date[:7]) | first %}
-  {% set bars = [] %}
-  {% for bar in month_bars[month.id] %}
-    {% set _ = bars.append(dict(bar, page=bar.href == "#" ~ day.date) if bar else none) %}
-  {% endfor %}
-  {% set _ = views.append({
-    "id": day.date, "title": (day.date[8:] | int) ~ " " ~ month.name ~ " 2026", "scale": "day", "noun": "day",
-    "prev": ("#" ~ dates[loop.index0 - 1]) if not loop.first else none,
-    "next": ("#" ~ dates[loop.index0 + 1]) if not loop.last else none,
-    "day": "#" ~ day.date, "month": "#" ~ day.date[:7], "year": "#2026",
-    "axis": 1.25, "columns": month.days, "bars": bars,
-    "ticks": range(1, month.days + 1) | list, "tick_every": 5,
-    "counted": [{"amounts": {"instances": day.instances | map("float") | list, "ai": day.ai | map("float") | list}}],
-  }) %}
-{% endfor %}
-{% endset %}
-
-{% macro money(amount) %}${{ "%.2f" | format(amount) }}{% endmacro %}
-
 <main id="usage">
-  <a href="dashboard.html">
-    <iconify-icon icon="lucide:arrow-left"></iconify-icon>
-    Instances
-  </a>
+  <a icon="arrow-left" href="dashboard.html">Instances</a>
   <h1>Usage</h1>
 
-  <!--
-    Each view is a section with a hidden anchor. CSS shows the section whose anchor is the URL's
-    :target, so links navigate and Back works.
-    One select (name="show") filters every view; CSS reads its checked option with :has().
-  -->
-  <div>
-    <select name="show" aria-label="Show">
-      <option value="all" selected>All spend</option>
-      <optgroup label="Kind">
-        {% for kind, label in kinds.items() %}
-        <option value="{{ kind }}">{{ label }}</option>
-        {% endfor %}
-      </optgroup>
-      <optgroup label="Instance">
-        {% for name in names %}
-        <option value="instance-{{ loop.index }}">{{ name }}</option>
-        {% endfor %}
-      </optgroup>
-    </select>
-    {% for view in views %}
-    {# Totals count the whole view, except a day view, which counts only its day #}
-    {% set counted = view.counted or view.bars %}
-    {% set totals = {"all": 0, "instances": 0, "ai": 0} %}
-    {% set per_instance = [] %}
-    {% for i in range(names | length) %}
-      {% set ns = namespace(sum=0) %}
-      {% for bar in counted if bar %}{% for kind in kinds %}{% set ns.sum = ns.sum + bar.amounts[kind][i] %}{% endfor %}{% endfor %}
-      {% set _ = per_instance.append(ns.sum) %}
-    {% endfor %}
-    {% for kind in kinds %}
-      {% set ns = namespace(sum=0) %}
-      {% for bar in counted if bar %}{% set ns.sum = ns.sum + bar.amounts[kind] | sum %}{% endfor %}
-      {% set _ = totals.update({kind: ns.sum, "all": totals.all + ns.sum}) %}
-    {% endfor %}
-    <section aria-label="{{ view.title }}"{% if view.default %} data-default{% endif %}>
-      <span id="{{ view.id }}" hidden></span>
-      <header>
-        <nav aria-label="Period">
-          <a {% if view.prev %}href="{{ view.prev }}"{% else %}aria-disabled="true"{% endif %} aria-label="Previous {{ view.noun }}"><iconify-icon icon="lucide:chevron-left"></iconify-icon></a>
-          <h2><small>{{ view.scale | capitalize }}</small> {{ view.title }}</h2>
-          <a {% if view.next %}href="{{ view.next }}"{% else %}aria-disabled="true"{% endif %} aria-label="Next {{ view.noun }}"><iconify-icon icon="lucide:chevron-right"></iconify-icon></a>
-        </nav>
-        <nav aria-label="Scale">
-          {% for scale in ["day", "month", "year"] %}
-          <a href="{{ view[scale] }}"{% if scale == view.scale %} aria-current="page"{% endif %}>{{ scale | capitalize }}</a>
-          {% endfor %}
-        </nav>
-      </header>
-
-      <!-- The total follows the filter: one line per choice, CSS shows the chosen one -->
-      <p>
-        <span data-for="all"><data value="{{ '%.2f' | format(totals.all) }}">{{ money(totals.all) }}</data> spent</span>
-        {% for kind, label in kinds.items() %}
-        <span data-for="{{ kind }}"><data value="{{ '%.2f' | format(totals[kind]) }}">{{ money(totals[kind]) }}</data> on {{ label }}</span>
-        {% endfor %}
-        {% for name in names %}
-        <span data-for="instance-{{ loop.index }}"><data value="{{ '%.2f' | format(per_instance[loop.index0]) }}">{{ money(per_instance[loop.index0]) }}</data> on {{ name }}</span>
-        {% endfor %}
-      </p>
-
-      <figure style="--dollar: calc((200px - 8px) / {{ view.axis }}); --columns: {{ view.columns }}">
-        <p aria-hidden="true">
-          {% for step in range(6) %}
-          <span>{% if view.axis >= 5 %}${{ (step * view.axis / 5) | int }}{% else %}{{ money(step * view.axis / 5) }}{% endif %}</span>
-          {% endfor %}
-        </p>
-        <ol>
-          {%- for bar in view.bars %}
-          {%- if bar %}
-          {%- set total = (bar.amounts.instances + bar.amounts.ai) | sum %}
-          <li><a href="{{ bar.href }}" aria-label="{{ bar.label }}{{ ' so far' if bar.current }}: {{ money(total) }}" data-label="{{ bar.label }}" data-total="{{ money(total) }}"
-            {%- if bar.page %} aria-current="page"{% elif bar.current %} aria-current="date"{% endif %}
-            data-instances="{{ money(bar.amounts.instances | sum) }}" data-ai="{{ money(bar.amounts.ai | sum) }}"
-            {%- for name in names %} data-instance-{{ loop.index }}="{{ money(bar.amounts.instances[loop.index0] + bar.amounts.ai[loop.index0]) }}"{% endfor %}>
-            {%- for kind in kinds %}{% for amount in bar.amounts[kind] %}{% if amount >= 0.005 %}<i class="{{ kind }}" data-instance="{{ loop.index }}" style="--amount: {{ '%.4f' | format(amount) }}"></i>{% endif %}{% endfor %}{% endfor -%}
-          </a></li>
-          {%- else %}
-          <li></li>
-          {%- endif %}
-          {%- endfor %}
-        </ol>
-        <figcaption aria-hidden="true">
-          {% for tick in view.ticks %}
-          {% if loop.index0 % view.tick_every == 0 %}
-          <span style="grid-column: {{ loop.index }}">{{ tick }}</span>
+  <article>
+    <header>
+      <nav aria-label="Period">
+        <a
+          {% if usage.previous %}
+          href="{{ usage.previous }}"
           {% endif %}
-          {% endfor %}
-        </figcaption>
-      </figure>
-
-      <ul aria-label="Legend">
-        {% for kind, label in kinds.items() %}
-        <li class="{{ kind }}">{{ label }} <b>{{ money(totals[kind]) }}</b></li>
+          icon="chevron-left"
+          aria-label="Previous {{ usage.scale | lower }}"
+        ></a>
+        <h2><small>{{ usage.scale }}</small> {{ usage.title }}</h2>
+        <a
+          {% if usage.next %}
+          href="{{ usage.next }}"
+          {% endif %}
+          icon="chevron-right"
+          aria-label="Next {{ usage.scale | lower }}"
+        ></a>
+      </nav>
+      <nav aria-label="Scale">
+        {% for scale in usage.scales %}
+        <a href="{{ scale.href }}" {% if scale.current %}aria-current="page"{% endif %}>{{ scale.name }}</a>
         {% endfor %}
-      </ul>
+      </nav>
+    </header>
 
-      <!-- By instance, sorted by spend -->
-      <section aria-labelledby="instances-{{ view.id }}">
-        <h3 id="instances-{{ view.id }}">By instance</h3>
-        {% set most = per_instance | max %}
-        <ol>
-          {% for name in names %}
-          {% set spent = per_instance[loop.index0] %}
-          <li data-instance="{{ loop.index }}">
-            <span>{{ name }}</span>
-            <span aria-hidden="true" style="width: {{ (spent / most * 100) | round(1) if most else 0 }}%">
-              {% set index = loop.index0 %}
-              {% for kind in kinds %}
-              {% set ns = namespace(sum=0) %}
-              {% for bar in counted if bar %}{% set ns.sum = ns.sum + bar.amounts[kind][index] %}{% endfor %}
-              <i class="{{ kind }}" style="flex: {{ '%.4f' | format(ns.sum) }}"></i>
-              {% endfor %}
-            </span>
-            <b>{{ money(spent) }}</b>
-          </li>
-          {% endfor %}
-        </ol>
-      </section>
+    <p><strong>{{ usage.total }}</strong> spent</p>
+
+    <figure style="--max: {{ usage.max }}">
+      <ol aria-hidden="true">
+        {% for label in usage.axis %}
+        <li>{{ label }}</li>
+        {% endfor %}
+      </ol>
+      <ol>
+        {% for bar in usage.bars %}
+        <li>
+          <a
+            {% if bar.href %}href="{{ bar.href }}"{% endif %}
+            {% if bar.current %}aria-current="{{ bar.current }}"{% endif %}
+            data-label="{{ bar.label }}"
+            data-total="{{ bar.total }}"
+          >
+            {% for kind, amount in bar.parts.items() %}
+            <i data-kind="{{ kind }}" style="--amount: {{ amount }}"></i>
+            {% endfor %}
+          </a>
+        </li>
+        {% endfor %}
+      </ol>
+      <figcaption aria-hidden="true">
+        {% for bar in usage.bars %}
+        <span>{{ bar.tick }}</span>
+        {% endfor %}
+      </figcaption>
+    </figure>
+
+    <ul aria-label="Legend">
+      {% for kind in usage.kinds %}
+      <li data-kind="{{ kind.id }}">{{ kind.name }} <b>{{ kind.spent }}</b></li>
+      {% endfor %}
+    </ul>
+
+    <section>
+      <h3>By instance</h3>
+      <ol>
+        {% for instance in usage.instances %}
+        <li>
+          <span>{{ instance.name }}</span>
+          <span aria-hidden="true" style="width: {{ instance.width }}%">
+            {% for kind, amount in instance.parts.items() %}
+            <i data-kind="{{ kind }}" style="flex: {{ amount }}"></i>
+            {% endfor %}
+          </span>
+          <b>{{ instance.spent }}</b>
+        </li>
+        {% endfor %}
+      </ol>
     </section>
-    {% endfor %}
-  </div>
+  </article>
 </main>
 {% endblock %}

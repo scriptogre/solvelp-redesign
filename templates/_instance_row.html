@@ -1,0 +1,36 @@
+<li>
+  <input
+    id="power-{{ instance.id }}"
+    icon="power"
+    type="checkbox"
+    aria-label="Power {{ instance.name }}"
+    {{ "checked" if instance.state == "running" }}
+  >
+  <button icon="rotate-cw" aria-label="Restart {{ instance.name }}"></button>
+
+  <h3>{{ instance.name }}</h3>
+  <dl>
+    <dt>Last used</dt>
+    <dd>
+      <time datetime="{{ instance.last_used_at }}">{{ instance.last_used }}</time>
+    </dd>
+    {% if instance.owner %}
+    <dt>Owner</dt>
+    <dd>{{ instance.owner }}</dd>
+    {% endif %}
+  </dl>
+
+  <a
+    class="primary"
+    href="{{ instance.url }}"
+    aria-label="Open {{ instance.name }}"
+  >Open</a>
+  <button
+    icon="settings"
+    commandfor="sidebar-{{ instance.id }}"
+    command="show-modal"
+    aria-label="Settings for {{ instance.name }}"
+  ></button>
+
+  {% include "_instance_sidebar.html" %}
+</li>

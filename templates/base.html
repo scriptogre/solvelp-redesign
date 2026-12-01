@@ -1,33 +1,18 @@
 <!doctype html>
 <html lang="en">
   <head>
-    <!-- Metadata -->
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>{% block title %}{% endblock %} · Solveit</title>
-    <link rel="icon" href="static/logo.svg" />
-
-    <!-- Assets -->
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link
-      rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Figtree:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap"
-    />
-    <link rel="stylesheet" href="static/styles.css" />
-    <script src="https://cdn.jsdelivr.net/npm/iconify-icon@3/dist/iconify-icon.min.js"></script>
+    <link rel="icon" href="static/logo.svg">
+    <link rel="stylesheet" href="static/styles.css">
   </head>
   <body ontouchstart>
-
-    <!-- Site Header -->
     <header>
-
-      <!-- Logo -->
       <a href="dashboard.html">
-        <img src="static/logo.svg" width="22" height="22" alt="" />
+        <img src="static/logo.svg" width="22" height="22" alt="">
         Solveit
       </a>
-
-      <!-- Account -->
       {% block account %}
       <button popovertarget="account" aria-label="Account">CT</button>
       <nav id="account" popover>
@@ -36,24 +21,14 @@
           <strong>chris@example.com</strong>
           <small>Balance <b>$24.60</b></small>
         </header>
-        <a href="billing.html">
-          <iconify-icon icon="lucide:credit-card"></iconify-icon>
-          Billing
-        </a>
-        <a href="usage.html">
-          <iconify-icon icon="lucide:chart-column"></iconify-icon>
-          Usage
-        </a>
-        <hr />
-        <a href="signin.html">
-          <iconify-icon icon="lucide:log-out"></iconify-icon>
-          Sign out
-        </a>
+        <a icon="credit-card" href="billing.html">Billing</a>
+        <a icon="chart-column" href="usage.html">Usage</a>
+        <hr>
+        <a icon="log-out" href="signin.html">Sign out</a>
       </nav>
       {% endblock %}
     </header>
 
-    <!-- Page Content -->
     {% block content %}{% endblock %}
   </body>
 </html>

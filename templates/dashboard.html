@@ -4,58 +4,38 @@
 
 {% block content %}
 <main id="dashboard">
-  <header>
-    <h1>Instances</h1>
+  <h1>Instances</h1>
+  <button icon="plus" commandfor="new-instance" command="show-modal">
+    New instance
+  </button>
 
-    <!-- Create new instance -->
-    <button
-      commandfor="new-instance"
-      command="show-modal"
-    >
-      <iconify-icon icon="lucide:plus"></iconify-icon>
-      New instance
-    </button>
-  </header>
-
-  <!-- Your instances -->
   <section>
-    <header>
-      <h2>Yours</h2>
-      <span>{{ instances | rejectattr("owner") | list | length }}</span>
-    </header>
+    <h2>Yours</h2>
     <ul>
-      {% for instance in instances | rejectattr("owner") %}
-        {% include "_instance.html" %}
+      {% for instance in instances if not instance.owner %}
+      {% include "_instance_row.html" %}
       {% endfor %}
     </ul>
   </section>
 
-  <!-- Shared instances -->
   <section>
-    <header>
-      <h2>Shared with you</h2>
-      <span>{{ instances | selectattr("owner") | list | length }}</span>
-    </header>
+    <h2>Shared with you</h2>
     <ul>
-      {% for instance in instances | selectattr("owner") %}
-        {% include "_instance.html" %}
+      {% for instance in instances if instance.owner %}
+      {% include "_instance_row.html" %}
       {% endfor %}
     </ul>
   </section>
+
+  <dialog id="new-instance" closedby="any">
+    <form method="dialog">
+      <h2>New instance</h2>
+      <input placeholder="Enter instance name" aria-label="Instance name" required>
+      <footer>
+        <button class="primary">Create</button>
+        <button formnovalidate>Cancel</button>
+      </footer>
+    </form>
+  </dialog>
 </main>
-
-<!-- New instance dialog -->
-<dialog
-  id="new-instance"
-  closedby="any"
->
-  <form method="dialog">
-    <h2>New instance</h2>
-    <input name="name" placeholder="Enter instance name" aria-label="Instance name" required />
-    <footer>
-      <button>Create</button>
-      <button formnovalidate>Cancel</button>
-    </footer>
-  </form>
-</dialog>
 {% endblock %}

@@ -1,0 +1,152 @@
+<dialog
+  id="sidebar-{{ instance.id }}"
+  class="sidebar"
+  aria-label="{{ instance.name }}"
+  closedby="any"
+>
+  <header>
+    <button
+      icon="x"
+      commandfor="sidebar-{{ instance.id }}"
+      command="close"
+      aria-label="Close"
+    ></button>
+    <h2 {% if not instance.owner %}contenteditable="plaintext-only"{% endif %}>{{ instance.name }}</h2>
+
+    <p>
+      <span role="status"></span> ·
+      {% if instance.owner %}Shared by {{ instance.owner }} ·{% endif %}
+      Last used <time datetime="{{ instance.last_used_at }}">{{ instance.last_used }}</time>
+    </p>
+
+    <div>
+      <label icon="power" for="power-{{ instance.id }}" aria-label="Power"></label>
+      <button icon="rotate-cw" aria-label="Restart"></button>
+      <a class="primary" href="{{ instance.url }}">Open</a>
+    </div>
+  </header>
+
+  {% if instance.owner %}
+  <section>
+    <h3 icon="users">Owner</h3>
+    <span
+      class="avatar"
+      data-label="{{ instance.owner | avatar_label }}"
+      data-color="{{ instance.owner | avatar_color }}"
+    ></span>
+    <strong>{{ instance.owner }}</strong>
+    <small>Pays for usage and manages access</small>
+  </section>
+  {% else %}
+
+  <section>
+    <h3 icon="globe">Public access</h3>
+    <input
+      type="checkbox"
+      role="switch"
+      aria-label="Public access"
+      {{ "checked" if instance.guest_link }}
+    >
+    <p>Anyone with the link can open it without signing in.</p>
+    <code
+      tabindex="0"
+      onclick="navigator.clipboard.writeText(this.textContent)"
+    >https://{{ instance.name }}.solve.it.com</code>
+  </section>
+
+  <section>
+    <h3 icon="users">Collaborators</h3>
+    <p>Can open, start &amp; stop, and download files.</p>
+    <ul>
+      <li>
+        <span
+          class="avatar"
+          data-label="{{ user.name | avatar_label }}"
+          data-color="{{ user.email | avatar_color }}"
+        ></span>
+        <strong>{{ user.name }} <small>Owner</small></strong>
+        <small>{{ user.email }}</small>
+      </li>
+      {% for person in instance.people %}
+      <li>
+        <span
+          class="avatar"
+          data-label="{{ person.name | avatar_label }}"
+          data-color="{{ person.email | avatar_color }}"
+        ></span>
+        <strong>{{ person.name }}</strong>
+        <small>{{ person.email }}</small>
+        <button
+          class="danger"
+          icon="trash-2"
+          aria-label="Remove {{ person.name }}"
+          onclick="parentNode.remove()"
+        ></button>
+      </li>
+      {% endfor %}
+    </ul>
+    <details>
+      <summary icon="plus">Add collaborator</summary>
+      <form>
+        <span icon="user"></span>
+        <input type="email" placeholder="Email address" aria-label="Email address">
+        <button type="reset" icon="x" aria-label="Cancel"></button>
+      </form>
+    </details>
+  </section>
+
+  <section>
+    <h3 icon="link">Published apps</h3>
+    <p>Give apps on ports 6000–9999 a web address.</p>
+    <form>
+      <input type="number" value="5001" aria-label="Port" disabled>
+      <input value="{{ instance.name }}.solve.it.com" aria-label="Web address" disabled>
+      <i icon="lock" title="Solveit always uses port 5001"></i>
+    </form>
+    {% for app in instance.apps %}
+    <form>
+      <input type="number" value="{{ app.port }}" aria-label="Port">
+      <input value="{{ app.address }}" aria-label="Web address">
+      <button type="reset" icon="x" aria-label="Cancel"></button>
+      <button
+        class="danger"
+        type="button"
+        icon="trash-2"
+        aria-label="Remove"
+        onclick="parentNode.remove()"
+      ></button>
+    </form>
+    {% endfor %}
+    <details>
+      <summary icon="plus">Publish an app</summary>
+      <form>
+        <input type="number" placeholder="Port" aria-label="Port">
+        <input placeholder="Web address" aria-label="Web address">
+        <button type="reset" icon="x" aria-label="Cancel"></button>
+      </form>
+    </details>
+  </section>
+
+  <fieldset>
+    <legend icon="cpu">Memory</legend>
+    <p>Changes apply when the instance restarts.</p>
+    {% for gb in [2, 4, 8, 16] %}
+    <label>
+      <input
+        type="radio"
+        name="memory-{{ instance.id }}"
+        {{ "checked" if instance.memory == gb }}
+      >
+      {{ gb }}
+    </label>
+    {% endfor %}
+  </fieldset>
+  {% endif %}
+
+  <footer>
+    <button icon="download">Download instance</button>
+    {% if not instance.owner %}
+    <button class="danger" icon="trash-2">Delete instance…</button>
+    {% endif %}
+  </footer>
+</dialog>
