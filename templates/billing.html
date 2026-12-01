@@ -4,299 +4,191 @@
 
 {% block content %}
 <main id="billing">
-  <a href="dashboard.html">
-    <iconify-icon icon="lucide:arrow-left"></iconify-icon>
-    Instances
-  </a>
+  <a icon="arrow-left" href="dashboard.html">Instances</a>
   <h1>Billing</h1>
 
   <!-- Outputs follow the wallet balance, slider, and top-up threshold -->
   <form
     oninput="
-      if (event?.target != customAmount) customAmount.value = amount.value;
-      else if (customAmount.checkValidity()) amount.value = customAmount.value;
-      style.setProperty('--balance', balance.value);
-      style.setProperty('--credit-amount', amount.value);
-      add.value = amount.value;
-      if (topUpThreshold.checkValidity()) {
-        style.setProperty('--threshold', topUpThreshold.value);
-        threshold.value = topUpThreshold.value;
-      }
-      if (topUpAmount.checkValidity()) {
-        style.setProperty('--top-up-amount', topUpAmount.value);
-      }
+      if (event?.target == custom) amount.value = custom.value;
+      else custom.value = amount.value;
+      for (const field of elements) if (field.checkValidity()) style.setProperty('--' + field.name, field.value);
     "
   >
-    <!-- Wallet -->
     <section id="wallet">
       <h2>Balance</h2>
       <strong>$<output name="balance">24.60</output></strong>
-      <figure aria-label="Wallet balance gauge, with the auto top-up trigger">
-        <div aria-hidden="true"></div>
-        <figcaption>Auto top-up <span>$<output name="threshold" for="top-up-threshold">5</output></span></figcaption>
+      <figure aria-label="Balance gauge, with the auto top-up trigger">
+        <figcaption>Auto top-up</figcaption>
       </figure>
-      <ul aria-hidden="true">
+      <ol aria-hidden="true">
         <li>$0</li>
         <li>$50</li>
         <li>$100</li>
         <li>$150</li>
-      </ul>
+      </ol>
     </section>
 
-    <!-- Left column: put money in -->
-    <div>
-      <div>
-        <!-- Add credits -->
-        <section id="add-credits">
-          <h2>Add credits</h2>
-          <label>+$<input name="customAmount" type="number" min="1" max="100" step="1" value="20" required aria-label="Credit amount in US dollars" /><abbr title="US dollars">USD</abbr></label>
-          <input
-            type="range"
-            name="amount"
-            min="1"
-            max="100"
-            value="20"
-            aria-label="Credit amount slider"
-          />
-          <div aria-hidden="true">
-            <span>$1</span>
-            <span>$100</span>
-          </div>
-          <footer>
-            <button
-              type="submit"
-              formmethod="dialog"
-              onclick="
-                balance.value = (+balance.value + +amount.value).toFixed(2);
-                form.oninput();
-                for (const element of document.querySelectorAll('body > header b')) {
-                  element.textContent = '$' + balance.value;
-                }
-              "
-            >
-              Add $<output name="add">20</output>
-            </button>
-            <small>Charged to •••• 4242</small>
-          </footer>
-          <p>Each top-up is final (EU/EEA: you waive the 14-day right of withdrawal).</p>
-        </section>
-      </div>
+    <section id="add-credits">
+      <h2>Add credits</h2>
+      <label>
+        <input
+          name="custom"
+          type="number"
+          min="1"
+          max="100"
+          value="20"
+          aria-label="Credit amount in US dollars"
+          required
+        >
+      </label>
+      <input
+        name="amount"
+        type="range"
+        min="1"
+        max="100"
+        value="20"
+        aria-label="Credit amount"
+      >
+      <ol aria-hidden="true">
+        <li>$1</li>
+        <li>$100</li>
+      </ol>
+      <button
+        class="primary"
+        type="button"
+        onclick="
+          balance.value = (+balance.value + +amount.value).toFixed(2);
+          form.oninput();
+          document.querySelector('#account b').textContent = '$' + balance.value;
+        "
+      >Add $</button>
+      <small>Charged to •••• 4242</small>
+      <p>Each top-up is final (EU/EEA: you waive the 14-day right of withdrawal).</p>
+    </section>
 
-      <div>
-        <!-- Auto top-up -->
-        <section id="auto-top-up">
-          <header>
-            <h2><label for="auto-top-up-switch">Auto top-up</label></h2>
-            <input id="auto-top-up-switch" type="checkbox" role="switch" onchange="topUpSettings.disabled = !checked" />
-            <small id="top-up-now">Your balance is already below this, so it tops up right away.</small>
-          </header>
-          <fieldset name="topUpSettings" disabled>
-            <p>
-              When my balance drops below
-              <label>$<input id="top-up-threshold" name="topUpThreshold" type="number" min="1" max="100" value="5" aria-label="Top up below this amount" aria-describedby="threshold-error" /></label>,
-              add
-              <label>$<input id="top-up-amount" name="topUpAmount" type="number" min="5" max="500" value="20" aria-label="Amount to add each time" aria-describedby="top-up-error" /></label>.
-            </p>
-            <p>
-              Add at most
-              <label><span>$</span><input id="monthly-limit" type="number" min="5" max="1000" placeholder="no limit" aria-label="Monthly top-up limit, optional" aria-describedby="limit-error" /></label>
-              a month.
-            </p>
-          </fieldset>
-          <p id="top-up-terms">
-            <span>Turning on lets us charge your card when your balance is low.</span>
-            <span>Each top-up is final (EU/EEA: you waive the 14-day right of withdrawal).</span>
-          </p>
-          <small id="threshold-error">Pick a trigger from $1 to $100.</small>
-          <small id="top-up-error">Add between $5 and $500 each time.</small>
-          <small id="limit-error">Set a monthly limit from $5 to $1000, or leave it empty.</small>
-        </section>
-      </div>
-    </div>
+    <section id="auto-top-up">
+      <h2>
+        <label>
+          <input type="checkbox" role="switch" onchange="settings.disabled = !checked">
+          Auto top-up
+        </label>
+      </h2>
+      <fieldset name="settings" disabled>
+        <p>
+          When my balance drops below
+          <label>
+            <input name="threshold" type="number" min="1" max="100" value="5" aria-label="Trigger">
+          </label>,
+          add
+          <label>
+            <input name="refill" type="number" min="5" max="500" value="20" aria-label="Amount">
+          </label>.
+        </p>
+        <p>
+          Add at most
+          <label>
+            <input type="number" min="5" max="1000" placeholder="no limit" aria-label="Monthly limit">
+          </label>
+          a month.
+        </p>
+      </fieldset>
+      <p>Turning on lets us charge your card when your balance is low.</p>
+      <p>Each top-up is final (EU/EEA: you waive the 14-day right of withdrawal).</p>
+    </section>
 
-    <!-- Right column: the card and what it paid -->
-    <div>
-      <div>
-        <!-- Payment card -->
-        <section id="payment-card">
-          <h2>Payment card</h2>
-          <figure>
-            <div aria-hidden="true">
-              <span>•••• 4242</span>
-              <small><span>08/28</span><span>VISA</span></small>
-            </div>
-            <figcaption>
-              <b>Visa ending 4242</b>
-              <small>Expires 08/28</small>
-              <button type="button" class="tertiary" aria-label="Replace card">Replace</button>
-            </figcaption>
-          </figure>
-          <p>Charged only when you add credits or auto top-up runs.</p>
-        </section>
-      </div>
+    <section id="payment-card">
+      <h2>Payment card</h2>
+      <figure>
+        <div aria-hidden="true">•••• 4242</div>
+        <figcaption>
+          <b>Visa ending 4242</b>
+          <small>Expires 08/28</small>
+        </figcaption>
+      </figure>
+      <p>Charged only when you add credits or auto top-up runs.</p>
+    </section>
 
-      <div>
-        <!-- Credit history -->
-        <section id="credit-history">
-          <h2>Credit history</h2>
-          <ol>
-            {% for credit in credit_history %}
-              <li>
-                <time>{{ credit.date }}</time>
-                <span>{{ credit.description }}</span>
-                <strong>{{ credit.amount }}</strong>
-              </li>
-            {% endfor %}
-          </ol>
-          <footer>
-            <span>Total</span>
-            <span>+${{ "%.2f" | format(credit_history | map(attribute="amount") | map("replace", "+$", "") | map("float") | sum) }}</span>
-          </footer>
-        </section>
-      </div>
-    </div>
+    <section id="credit-history">
+      <h2>Credit history</h2>
+      <table>
+        {% for credit in credit_history %}
+        <tr>
+          <td><time>{{ credit.date }}</time></td>
+          <td>{{ credit.description }}</td>
+          <td>{{ credit.amount }}</td>
+        </tr>
+        {% endfor %}
+        <tr>
+          <th colspan="2">Total</th>
+          <td>{{ credit_total }}</td>
+        </tr>
+      </table>
+    </section>
   </form>
 
-
-  <!-- Subscriptions -->
   <section id="subscriptions">
     <h2>Subscriptions</h2>
-    <ul>
-
-      <!-- Claude Code -->
-      <li>
-        <input id="claude-linked" type="checkbox" checked hidden />
-        <input name="claude-panel" id="claude-closed" type="radio" value="closed" checked hidden />
-        <input name="claude-panel" id="claude-guide" type="radio" value="guide" hidden />
-        <input name="claude-panel" id="claude-disconnect" type="radio" value="disconnect" hidden />
-
-        <iconify-icon icon="ri:claude-fill" aria-hidden="true"></iconify-icon>
-        <div>
-          <b>Claude Code</b>
-          <small class="on">Max plan</small>
-          <small class="off">Not connected</small>
-        </div>
-        <footer>
-          <label class="tertiary" for="claude-guide" title="Replace sign-in" aria-label="Replace Claude Code sign-in">
-            <iconify-icon icon="lucide:rotate-cw"></iconify-icon>
-          </label>
-          <label class="tertiary danger" for="claude-disconnect" title="Disconnect" aria-label="Disconnect Claude Code">
-            <iconify-icon icon="lucide:trash-2"></iconify-icon>
-          </label>
-        </footer>
-        <label for="claude-guide">
-          <iconify-icon icon="lucide:plus"></iconify-icon>
-          Connect
+    {% for sub in subscriptions %}
+    <input type="checkbox" hidden {{ "checked" if sub.linked }}>
+    <form>
+      <i icon="{{ sub.id }}"></i>
+      <div>
+        <b>{{ sub.name }}</b>
+        <small class="on">{{ sub.plan }}</small>
+        <small class="off">Not connected</small>
+      </div>
+      <footer>
+        <label icon="rotate-cw" aria-label="Replace {{ sub.name }} sign-in">
+          <input type="radio" name="panel" value="guide" hidden>
         </label>
-
-        <!-- Disconnect confirmation -->
-        <aside class="disconnect">
-          <p>Disconnect Claude Code?</p>
-          <label class="tertiary" for="claude-closed">Cancel</label>
-          <label class="danger" for="claude-linked">Disconnect</label>
-        </aside>
-
-        <!-- Connection guide -->
-        <aside class="guide">
-          <ol>
-            <li>
-              Run this in a terminal
-              <p>
-                <input id="claude-copied" type="radio" hidden />
-                <code>claude setup-token</code>
-                <label
-                  class="tertiary"
-                  for="claude-copied"
-                  aria-label="Copy command"
-                  onclick="navigator.clipboard.writeText(this.previousElementSibling.textContent)"
-                >
-                  <iconify-icon icon="lucide:copy"></iconify-icon>
-                  <iconify-icon icon="lucide:check"></iconify-icon>
-                </label>
-              </p>
-            </li>
-            <li>Sign in when your browser opens</li>
-            <li>
-              <label>
-                Paste the token it prints
-                <textarea id="claude-token" rows="2" spellcheck="false" placeholder="sk-ant-oat01-…"></textarea>
-              </label>
-            </li>
-          </ol>
-          <footer>
-            <label class="tertiary" for="claude-closed">Cancel</label>
-            <button type="submit">Connect</button>
-          </footer>
-        </aside>
-      </li>
-
-      <!-- Codex -->
-      <li>
-        <input id="codex-linked" type="checkbox" hidden />
-        <input name="codex-panel" id="codex-closed" type="radio" value="closed" checked hidden />
-        <input name="codex-panel" id="codex-guide" type="radio" value="guide" hidden />
-        <input name="codex-panel" id="codex-disconnect" type="radio" value="disconnect" hidden />
-
-        <iconify-icon icon="ri:openai-fill" aria-hidden="true"></iconify-icon>
-        <div>
-          <b>Codex</b>
-          <small class="on">ChatGPT Plus</small>
-          <small class="off">Not connected</small>
-        </div>
-        <footer>
-          <label class="tertiary" for="codex-guide" title="Replace sign-in" aria-label="Replace Codex sign-in">
-            <iconify-icon icon="lucide:rotate-cw"></iconify-icon>
-          </label>
-          <label class="tertiary danger" for="codex-disconnect" title="Disconnect" aria-label="Disconnect Codex">
-            <iconify-icon icon="lucide:trash-2"></iconify-icon>
-          </label>
-        </footer>
-        <label for="codex-guide">
-          <iconify-icon icon="lucide:plus"></iconify-icon>
-          Connect
+        <label class="danger" icon="trash-2" aria-label="Disconnect {{ sub.name }}">
+          <input type="radio" name="panel" value="disconnect" hidden>
         </label>
+      </footer>
+      <label icon="plus">
+        Connect
+        <input type="radio" name="panel" value="guide" hidden>
+      </label>
 
-        <!-- Disconnect confirmation -->
-        <aside class="disconnect">
-          <p>Disconnect Codex?</p>
-          <label class="tertiary" for="codex-closed">Cancel</label>
-          <label class="danger" for="codex-linked">Disconnect</label>
-        </aside>
+      <aside class="disconnect">
+        <p>Disconnect {{ sub.name }}?</p>
+        <button type="reset">Cancel</button>
+        <button
+          class="danger"
+          type="button"
+          onclick="form.reset(); form.previousElementSibling.checked = false"
+        >Disconnect</button>
+      </aside>
 
-        <!-- Connection guide -->
-        <aside class="guide">
-          <ol>
-            <li>
-              Run this in a terminal
-              <p>
-                <input id="codex-copied" type="radio" hidden />
-                <code>codex login &amp;&amp; cat ~/.codex/auth.json</code>
-                <label
-                  class="tertiary"
-                  for="codex-copied"
-                  aria-label="Copy command"
-                  onclick="navigator.clipboard.writeText(this.previousElementSibling.textContent)"
-                >
-                  <iconify-icon icon="lucide:copy"></iconify-icon>
-                  <iconify-icon icon="lucide:check"></iconify-icon>
-                </label>
-              </p>
-            </li>
-            <li>Sign in when your browser opens</li>
-            <li>
-              <label>
-                Paste what it prints
-                <textarea id="codex-credentials" rows="2" spellcheck="false" placeholder='{ "tokens": … }'></textarea>
-              </label>
-            </li>
-          </ol>
-          <footer>
-            <label class="tertiary" for="codex-closed">Cancel</label>
-            <button type="submit">Connect</button>
-          </footer>
-        </aside>
-      </li>
-    </ul>
+      <aside class="guide">
+        <ol>
+          <li>
+            Run this in a terminal
+            <code
+              tabindex="0"
+              onclick="navigator.clipboard.writeText(this.textContent)"
+            >{{ sub.command }}</code>
+          </li>
+          <li>Sign in when your browser opens</li>
+          <li>
+            <label>
+              {{ sub.paste }}
+              <textarea rows="2" spellcheck="false" placeholder="{{ sub.placeholder }}"></textarea>
+            </label>
+          </li>
+        </ol>
+        <footer>
+          <button type="reset">Cancel</button>
+          <button
+            class="primary"
+            type="button"
+            onclick="form.reset(); form.previousElementSibling.checked = true"
+          >Connect</button>
+        </footer>
+      </aside>
+    </form>
+    {% endfor %}
   </section>
 </main>
 {% endblock %}
