@@ -237,7 +237,7 @@
     padding: 0;
     border: 0;
     border-radius: 0.5em;
-    background: light-dark(var(--gray-200), var(--gray-800));
+    background: var(--color-element);
     box-shadow:
       var(--shadow-inset),
       inset 0 2px 3px light-dark(rgb(29 43 68 / 0.12), rgb(0 0 0 / 0.3));
@@ -257,7 +257,7 @@
       width: 1.125em;
       height: 1em;
       border-radius: 0.3125em;
-      background: linear-gradient(light-dark(var(--gray-50), var(--gray-700)), var(--color-element) 75%);
+      background: linear-gradient(color-mix(in oklab, var(--color-element), white 13%), var(--color-element) 75%);
       box-shadow:
         inset 0 0 0 1px var(--color-border-input),
         0 2px 0 var(--color-border-input);
@@ -316,10 +316,10 @@
   :where(button, .primary, .danger, .google, [icon="power"], label:has(> [type="radio"][hidden]), .sidebar :is(summary, fieldset > label)) {
     --button-3d-depth: 3px;
     --button-3d-offset: 0px;
-    --button-3d-gradient-top: light-dark(var(--gray-50), var(--gray-700));
-    --button-3d-gradient-bottom: var(--color-element);
-    --button-3d-border: light-dark(var(--gray-300), var(--gray-600));
-    --button-3d-side: light-dark(oklch(from var(--button-3d-gradient-bottom) calc(l * 0.83) c h), var(--gray-700));
+    --button-3d-gradient-bottom: color-mix(in oklab, var(--color-element), white 5%);
+    --button-3d-gradient-top: color-mix(in oklab, var(--button-3d-gradient-bottom), white 13%);
+    --button-3d-border: var(--color-border-input);
+    --button-3d-side: color-mix(in oklab, var(--button-3d-gradient-bottom), var(--color-foreground) 14%); /* away from the ground: darker in light, lighter in dark */
     --button-3d-outer-shadow: transparent;
     --button-3d-inner-shadow: 0;
     --icon-size: var(--text-base);
@@ -336,12 +336,9 @@
     background: linear-gradient(var(--button-3d-gradient-top), var(--button-3d-gradient-bottom) 75%);
     box-shadow:
       inset 0 0 0 1px var(--button-3d-border),
-      inset 0 1px 0 light-dark(rgb(255 255 255 / 0.55), rgb(255 255 255 / 0.04)),
-      inset 0 1px 3px light-dark(rgb(29 43 68 / var(--button-3d-inner-shadow)), rgb(0 0 0 / var(--button-3d-inner-shadow))),
-      0 max(0px, var(--button-3d-depth) / 2 + var(--button-3d-offset)) 0 light-dark(
-        color-mix(in oklab, var(--button-3d-side), var(--button-3d-gradient-bottom)),
-        oklch(from var(--button-3d-side) calc(l + 0.06) c h)
-      ),
+      inset 0 1px 0 color-mix(in oklab, white 8%, transparent),
+      inset 0 1px 3px oklch(0% 0 0 / var(--button-3d-inner-shadow)),
+      0 max(0px, var(--button-3d-depth) / 2 + var(--button-3d-offset)) 0 color-mix(in oklab, var(--button-3d-side), var(--button-3d-gradient-bottom)),
       0 calc(var(--button-3d-depth) + var(--button-3d-offset)) 0 var(--button-3d-side),
       0 calc(var(--button-3d-depth) + var(--button-3d-offset) + 4px) 10px -4px var(--button-3d-outer-shadow);
     transform: translateY(calc(-1 * var(--button-3d-offset)));
@@ -360,8 +357,7 @@
 
     @media (hover: hover) and (pointer: fine) {
       &:hover {
-        --button-3d-gradient-top: light-dark(var(--gray-50), var(--gray-600));
-        --button-3d-gradient-bottom: light-dark(var(--gray-100), var(--gray-700));
+        --button-3d-gradient-bottom: color-mix(in oklab, var(--color-element), white 13%);
       }
     }
 
@@ -371,17 +367,14 @@
 
     &:active {
       --button-3d-offset: calc(-1 * var(--button-3d-depth));
-      --button-3d-gradient-top: var(--color-element);
-      --button-3d-gradient-bottom: light-dark(var(--gray-200), var(--gray-800));
+      --button-3d-gradient-bottom: color-mix(in oklab, var(--color-element), var(--color-foreground) 5%);
+      --button-3d-gradient-top: var(--button-3d-gradient-bottom);
       --button-3d-inner-shadow: 0.08;
       transition-duration: var(--duration-press);
     }
 
     /* Google keeps Google's white button; other secondary buttons stay dark gray */
     &.google {
-      --button-3d-gradient-top: light-dark(var(--gray-50), var(--gray-300));
-      --button-3d-gradient-bottom: light-dark(var(--gray-100), var(--gray-400));
-      --button-3d-border: light-dark(var(--gray-300), var(--gray-500));
       color-scheme: light;
     }
 
@@ -431,7 +424,7 @@
       @media (hover: hover) and (pointer: fine) {
         &:hover {
           --button-3d-gradient-bottom: var(--color-danger-muted);
-          --button-3d-border: var(--color-red-6);
+          --button-3d-border: var(--color-danger);
         }
       }
 
@@ -449,8 +442,8 @@
         }
 
         &:active {
-          --button-3d-gradient-top: var(--color-red-4);
-          --button-3d-gradient-bottom: var(--color-red-4);
+          --button-3d-gradient-top: var(--color-danger-muted);
+          --button-3d-gradient-bottom: var(--color-danger-muted);
         }
       }
     }
@@ -488,7 +481,7 @@
     background:
       linear-gradient(var(--color-border-subtle) 1px, transparent 1px) center / 1rem 1rem,
       linear-gradient(90deg, var(--color-border-subtle) 1px, transparent 1px) center / 1rem 1rem,
-      light-dark(var(--gray-100), color-mix(in oklab, var(--color-background), var(--gray-900)));
+      var(--color-surface);
   }
 
   /* Site header */
