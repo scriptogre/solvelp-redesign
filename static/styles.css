@@ -79,6 +79,10 @@
 
     --header-height: calc(var(--spacing) * 15);
     --button-height: calc(var(--spacing) * 10);
+
+    @media (max-width: 640px) {
+      --header-height: calc(var(--spacing) * 14);
+    }
   }
 }
 
@@ -164,10 +168,6 @@
   }
 
   @media (max-width: 640px) {
-    :root {
-      --header-height: calc(var(--spacing) * 14);
-    }
-
     main {
       padding: calc(var(--spacing) * 6) calc(var(--spacing) * 4) calc(var(--spacing) * 12);
     }
@@ -200,7 +200,7 @@
     padding: calc(var(--spacing) * 2) calc(var(--spacing) * 2.5) calc(var(--spacing) * 2) calc(var(--spacing) * 3);
     overflow-wrap: anywhere;
     border-radius: var(--radius-md);
-    background: light-dark(var(--gray-100), var(--gray-800));
+    background: var(--color-element);
     box-shadow: var(--shadow-inset);
     font: 500 var(--text-sm)/var(--text-xl) var(--font-mono);
     cursor: copy;
@@ -256,7 +256,7 @@
       width: 1.125em;
       height: 1em;
       border-radius: 0.3125em;
-      background: linear-gradient(light-dark(var(--gray-50), var(--gray-700)), light-dark(var(--gray-100), var(--gray-800)) 75%);
+      background: linear-gradient(light-dark(var(--gray-50), var(--gray-700)), var(--color-element) 75%);
       box-shadow:
         inset 0 0 0 1px light-dark(var(--gray-300), var(--gray-700)),
         0 2px 0 light-dark(var(--gray-300), var(--gray-700));
@@ -316,7 +316,7 @@
     --rise: 3px;
     --lift: 0px;
     --face: light-dark(var(--gray-50), var(--gray-700));
-    --face-low: light-dark(var(--gray-100), var(--gray-800));
+    --face-low: var(--color-element);
     --rim: light-dark(var(--gray-300), var(--gray-600));
     --edge: light-dark(oklch(from var(--face-low) calc(l * 0.83) c h), var(--gray-700));
     --glow: transparent;
@@ -370,7 +370,7 @@
 
     &:active {
       --lift: calc(-1 * var(--rise));
-      --face: light-dark(var(--gray-100), var(--gray-800));
+      --face: var(--color-element);
       --face-low: light-dark(var(--gray-200), var(--gray-800));
       --sink: 0.08;
       transition-duration: var(--duration-press);
@@ -477,7 +477,7 @@
     background: var(--color-surface);
   }
 
-  :where(#new-instance, #account) {
+  :where(#account) {
     box-shadow: var(--shadow-lg);
   }
 
@@ -1324,6 +1324,7 @@
     /* New instance */
     #new-instance {
       width: min(22.5rem, calc(100% - var(--spacing) * 8));
+      box-shadow: var(--shadow-lg);
       padding: calc(var(--spacing) * 6);
       color: var(--color-foreground);
 
