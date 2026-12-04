@@ -1,20 +1,20 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 22 22">
   <style>
     rect {
-      fill: #edf2fe;
+      fill: oklch(96.1% 0.017 267.8);
     }
 
     rect, path {
-      stroke: #3e63dd;
+      stroke: oklch(54.4% 0.191 267);
     }
 
     @media (prefers-color-scheme: dark) {
       rect {
-        fill: #1d2e62;
+        fill: color-mix(in oklab, oklch(77.6% 0.114 273) 12%, oklch(21% 0.006 285.885));
       }
 
       rect, path {
-        stroke: #5472e4;
+        stroke: oklch(77.6% 0.114 273);
       }
     }
   </style>

@@ -1363,8 +1363,8 @@
       margin: 0 calc(var(--spacing) * -9) calc(var(--spacing) * 9);
       padding: calc(var(--spacing) * 9);
       background-image:
-        linear-gradient(light-dark(color-mix(in oklab, var(--gray-100), var(--gray-200)), oklch(from var(--gray-900) l c h / 0.5)) 1px, transparent 1px),
-        linear-gradient(90deg, light-dark(color-mix(in oklab, var(--gray-100), var(--gray-200)), oklch(from var(--gray-900) l c h / 0.5)) 1px, transparent 1px);
+        linear-gradient(light-dark(var(--gray-100), oklch(from var(--gray-900) calc(l + 0.014) c h)) 1px, transparent 1px),
+        linear-gradient(90deg, light-dark(var(--gray-100), oklch(from var(--gray-900) calc(l + 0.014) c h)) 1px, transparent 1px);
 
       > img {
         display: block;
