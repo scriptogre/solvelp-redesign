@@ -314,37 +314,37 @@
 
   /* Button */
   :where(button, .primary, .danger, .google, [icon="power"], label:has(> [type="radio"][hidden]), .sidebar :is(summary, fieldset > label)) {
-    --rise: 3px;
-    --lift: 0px;
-    --face: light-dark(var(--gray-50), var(--gray-700));
-    --face-low: var(--color-element);
-    --rim: light-dark(var(--gray-300), var(--gray-600));
-    --edge: light-dark(oklch(from var(--face-low) calc(l * 0.83) c h), var(--gray-700));
-    --glow: transparent;
-    --sink: 0;
+    --button-3d-depth: 3px;
+    --button-3d-offset: 0px;
+    --button-3d-gradient-top: light-dark(var(--gray-50), var(--gray-700));
+    --button-3d-gradient-bottom: var(--color-element);
+    --button-3d-border: light-dark(var(--gray-300), var(--gray-600));
+    --button-3d-side: light-dark(oklch(from var(--button-3d-gradient-bottom) calc(l * 0.83) c h), var(--gray-700));
+    --button-3d-outer-shadow: transparent;
+    --button-3d-inner-shadow: 0;
     --icon-size: var(--text-base);
     display: inline-flex;
     align-items: center;
     justify-content: center;
     gap: calc(var(--spacing) * 2);
-    height: calc(var(--button-height) - var(--rise));
+    height: calc(var(--button-height) - var(--button-3d-depth));
     min-width: var(--button-height);
-    margin: 0 0 var(--rise);
+    margin: 0 0 var(--button-3d-depth);
     padding: 0 calc(var(--spacing) * 3);
     border: 0;
     border-radius: var(--radius-md);
-    background: linear-gradient(var(--face), var(--face-low) 75%);
+    background: linear-gradient(var(--button-3d-gradient-top), var(--button-3d-gradient-bottom) 75%);
     box-shadow:
-      inset 0 0 0 1px var(--rim),
+      inset 0 0 0 1px var(--button-3d-border),
       inset 0 1px 0 light-dark(rgb(255 255 255 / 0.55), rgb(255 255 255 / 0.04)),
-      inset 0 1px 3px light-dark(rgb(29 43 68 / var(--sink)), rgb(0 0 0 / var(--sink))),
-      0 max(0px, var(--rise) / 2 + var(--lift)) 0 light-dark(
-        color-mix(in oklab, var(--edge), var(--face-low)),
-        oklch(from var(--edge) calc(l + 0.06) c h)
+      inset 0 1px 3px light-dark(rgb(29 43 68 / var(--button-3d-inner-shadow)), rgb(0 0 0 / var(--button-3d-inner-shadow))),
+      0 max(0px, var(--button-3d-depth) / 2 + var(--button-3d-offset)) 0 light-dark(
+        color-mix(in oklab, var(--button-3d-side), var(--button-3d-gradient-bottom)),
+        oklch(from var(--button-3d-side) calc(l + 0.06) c h)
       ),
-      0 calc(var(--rise) + var(--lift)) 0 var(--edge),
-      0 calc(var(--rise) + var(--lift) + 4px) 10px -4px var(--glow);
-    transform: translateY(calc(-1 * var(--lift)));
+      0 calc(var(--button-3d-depth) + var(--button-3d-offset)) 0 var(--button-3d-side),
+      0 calc(var(--button-3d-depth) + var(--button-3d-offset) + 4px) 10px -4px var(--button-3d-outer-shadow);
+    transform: translateY(calc(-1 * var(--button-3d-offset)));
     font: 600 var(--text-base)/1 var(--font-sans);
     color: var(--color-foreground);
     text-decoration: none;
@@ -355,13 +355,13 @@
     transition:
       transform var(--duration-release) var(--ease-spring),
       box-shadow var(--duration-release) var(--ease-spring),
-      --face 0.15s ease,
-      --face-low 0.15s ease;
+      --button-3d-gradient-top 0.15s ease,
+      --button-3d-gradient-bottom 0.15s ease;
 
     @media (hover: hover) and (pointer: fine) {
       &:hover {
-        --face: light-dark(var(--gray-50), var(--gray-600));
-        --face-low: light-dark(var(--gray-100), var(--gray-700));
+        --button-3d-gradient-top: light-dark(var(--gray-50), var(--gray-600));
+        --button-3d-gradient-bottom: light-dark(var(--gray-100), var(--gray-700));
       }
     }
 
@@ -370,58 +370,58 @@
     }
 
     &:active {
-      --lift: calc(-1 * var(--rise));
-      --face: var(--color-element);
-      --face-low: light-dark(var(--gray-200), var(--gray-800));
-      --sink: 0.08;
+      --button-3d-offset: calc(-1 * var(--button-3d-depth));
+      --button-3d-gradient-top: var(--color-element);
+      --button-3d-gradient-bottom: light-dark(var(--gray-200), var(--gray-800));
+      --button-3d-inner-shadow: 0.08;
       transition-duration: var(--duration-press);
     }
 
     /* Google keeps Google's white button; other secondary buttons stay dark gray */
     &.google {
-      --face: light-dark(var(--gray-50), var(--gray-300));
-      --face-low: light-dark(var(--gray-100), var(--gray-400));
-      --rim: light-dark(var(--gray-300), var(--gray-500));
+      --button-3d-gradient-top: light-dark(var(--gray-50), var(--gray-300));
+      --button-3d-gradient-bottom: light-dark(var(--gray-100), var(--gray-400));
+      --button-3d-border: light-dark(var(--gray-300), var(--gray-500));
       color-scheme: light;
     }
 
     &.primary {
-      --face: var(--color-primary);
-      --face-low: var(--color-primary);
-      --edge: color-mix(in oklab, var(--color-primary), #000 30%);
-      --rim: transparent;
-      --glow: color-mix(in oklab, var(--color-primary) 30%, transparent);
+      --button-3d-gradient-top: var(--color-primary);
+      --button-3d-gradient-bottom: var(--color-primary);
+      --button-3d-side: color-mix(in oklab, var(--color-primary), #000 30%);
+      --button-3d-border: transparent;
+      --button-3d-outer-shadow: color-mix(in oklab, var(--color-primary) 30%, transparent);
       color: #fff;
 
       @media (hover: hover) and (pointer: fine) {
         &:hover {
-          --face: var(--color-primary-hover);
-          --face-low: var(--color-primary-hover);
+          --button-3d-gradient-top: var(--color-primary-hover);
+          --button-3d-gradient-bottom: var(--color-primary-hover);
         }
       }
 
       &:active {
-        --face: var(--color-primary-hover);
-        --face-low: var(--color-primary-hover);
+        --button-3d-gradient-top: var(--color-primary-hover);
+        --button-3d-gradient-bottom: var(--color-primary-hover);
       }
     }
 
     &:is(button:empty:not([icon="rotate-cw"]), label[aria-label], [type="reset"], summary, [formnovalidate]) {
-      --rise: 0px;
-      --face: transparent;
-      --face-low: transparent;
+      --button-3d-depth: 0px;
+      --button-3d-gradient-top: transparent;
+      --button-3d-gradient-bottom: transparent;
       box-shadow: none;
 
       @media (hover: hover) and (pointer: fine) {
         &:hover {
-          --face: var(--color-accent);
-          --face-low: var(--color-accent);
+          --button-3d-gradient-top: var(--color-accent);
+          --button-3d-gradient-bottom: var(--color-accent);
         }
       }
 
       &:active {
-        --face: var(--color-accent);
-        --face-low: var(--color-accent);
+        --button-3d-gradient-top: var(--color-accent);
+        --button-3d-gradient-bottom: var(--color-accent);
       }
     }
 
@@ -430,38 +430,38 @@
 
       @media (hover: hover) and (pointer: fine) {
         &:hover {
-          --face-low: var(--color-danger-muted);
-          --rim: var(--color-red-6);
+          --button-3d-gradient-bottom: var(--color-danger-muted);
+          --button-3d-border: var(--color-red-6);
         }
       }
 
       &:active {
-        --face: var(--color-danger-muted);
-        --face-low: var(--color-danger-muted);
+        --button-3d-gradient-top: var(--color-danger-muted);
+        --button-3d-gradient-bottom: var(--color-danger-muted);
       }
 
       &:is(button:empty, label[aria-label]) {
         @media (hover: hover) and (pointer: fine) {
           &:hover {
-            --face: var(--color-danger-muted);
-            --face-low: var(--color-danger-muted);
+            --button-3d-gradient-top: var(--color-danger-muted);
+            --button-3d-gradient-bottom: var(--color-danger-muted);
           }
         }
 
         &:active {
-          --face: var(--color-red-4);
-          --face-low: var(--color-red-4);
+          --button-3d-gradient-top: var(--color-red-4);
+          --button-3d-gradient-bottom: var(--color-red-4);
         }
       }
     }
 
     &:is(:disabled, a:not([href]), li:has(> [icon="power"]:not(:checked)) :is([icon="rotate-cw"], a.primary)) {
-      --rise: 0px;
-      --lift: 0px;
-      --face: var(--color-element);
-      --face-low: var(--color-element);
-      --rim: transparent;
-      --glow: transparent;
+      --button-3d-depth: 0px;
+      --button-3d-offset: 0px;
+      --button-3d-gradient-top: var(--color-element);
+      --button-3d-gradient-bottom: var(--color-element);
+      --button-3d-border: transparent;
+      --button-3d-outer-shadow: transparent;
       color: var(--color-faint-foreground);
       cursor: not-allowed;
     }
@@ -709,13 +709,13 @@
 }
 
 /* Registered, so button faces can transition */
-@property --face {
+@property --button-3d-gradient-top {
   syntax: "<color>";
   inherits: false;
   initial-value: transparent;
 }
 
-@property --face-low {
+@property --button-3d-gradient-bottom {
   syntax: "<color>";
   inherits: false;
   initial-value: transparent;
@@ -1279,7 +1279,7 @@
 
         > label {
           gap: calc(var(--spacing) * 0.75);
-          height: calc(var(--spacing) * 13 - var(--rise));
+          height: calc(var(--spacing) * 13 - var(--button-3d-depth));
           font: 600 var(--text-xl)/1 var(--font-display);
 
           &::after {
@@ -1299,10 +1299,10 @@
           }
 
           &:has(:checked) {
-            --lift: calc(-1 * var(--rise));
-            --face: var(--color-primary-muted);
-            --face-low: var(--color-primary-muted);
-            --rim: var(--color-primary);
+            --button-3d-offset: calc(-1 * var(--button-3d-depth));
+            --button-3d-gradient-top: var(--color-primary-muted);
+            --button-3d-gradient-bottom: var(--color-primary-muted);
+            --button-3d-border: var(--color-primary);
 
             &,
             &::after {
@@ -1417,12 +1417,12 @@
 
     /* Unavailable by state, not by the disabled attribute: same flat face as a disabled button */
     #add-credits:has([name="custom"]:invalid) > button {
-      --rise: 0px;
-      --lift: 0px;
-      --face: var(--color-element);
-      --face-low: var(--color-element);
-      --rim: transparent;
-      --glow: transparent;
+      --button-3d-depth: 0px;
+      --button-3d-offset: 0px;
+      --button-3d-gradient-top: var(--color-element);
+      --button-3d-gradient-bottom: var(--color-element);
+      --button-3d-border: transparent;
+      --button-3d-outer-shadow: transparent;
       color: var(--color-faint-foreground);
       pointer-events: none;
     }
