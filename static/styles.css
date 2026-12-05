@@ -1418,8 +1418,8 @@
     :scope {
       /* Icon-only */
       :where(#subscriptions form > footer > label) {
-        width: 36px;
-        height: 36px;
+        width: calc(var(--spacing) * 9);
+        height: calc(var(--spacing) * 9);
         min-width: 0;
         padding: 0;
       }
@@ -1432,17 +1432,17 @@
         --below-trigger: clamp(0, (var(--threshold) - var(--balance)) * 1000, 1); /* 1 or 0 */
         --stripes: repeating-linear-gradient(-45deg, color-mix(in oklab, var(--color-primary) 30%, transparent) 0 5px, var(--color-primary-muted) 5px 10px);
         columns: 2;
-        column-gap: 16px;
+        column-gap: calc(var(--spacing) * 4);
 
         /* Two independent columns of cards: each card is as tall as its content */
         > section {
           break-inside: avoid;
-          margin-bottom: 16px;
-          padding: 24px 32px;
+          margin-bottom: calc(var(--spacing) * 4);
+          padding: calc(var(--spacing) * 6) calc(var(--spacing) * 8);
 
           h2 {
-            margin: 0 0 16px;
-            font: 600 var(--text-base)/20px var(--font-sans);
+            margin: 0 0 calc(var(--spacing) * 4);
+            font: 600 var(--text-base)/calc(var(--spacing) * 5) var(--font-sans);
           }
         }
 
@@ -1457,7 +1457,7 @@
         /* Receipt card: torn bottom edge */
         > #credit-history {
           position: relative;
-          margin-bottom: 8px;
+          margin-bottom: calc(var(--spacing) * 2);
           border-radius: var(--radius-2xl) var(--radius-2xl) 0 0;
 
           &::after {
@@ -1466,7 +1466,7 @@
             left: 0;
             right: 0;
             top: 100%;
-            height: 8px;
+            height: calc(var(--spacing) * 2);
             background:
               linear-gradient(135deg, var(--color-surface) 25%, transparent 25%) -8px 0 / 16px 16px repeat-x,
               linear-gradient(225deg, var(--color-surface) 25%, transparent 25%) -8px 0 / 16px 16px repeat-x;
@@ -1478,7 +1478,7 @@
           columns: 1;
 
           > section {
-            padding: 20px;
+            padding: calc(var(--spacing) * 5);
           }
 
           > #payment-card {
@@ -1522,7 +1522,7 @@
       #wallet {
 
         > h2 {
-          margin: 0 0 8px;
+          margin: 0 0 calc(var(--spacing) * 2);
           font: 500 var(--text-xs) var(--font-mono);
           letter-spacing: 0.08em;
           text-transform: uppercase;
@@ -1537,9 +1537,9 @@
 
         > figure {
           position: relative;
-          height: 36px;
-          margin: 40px 0 0;
-          padding: 4px;
+          height: calc(var(--spacing) * 9);
+          margin: calc(var(--spacing) * 10) 0 0;
+          padding: calc(var(--spacing) * 1);
           border-radius: var(--radius-xl);
           background: var(--color-background);
           box-shadow: inset 0 2px 4px oklch(0% 0 0 / 0.16);
@@ -1551,7 +1551,7 @@
           &::after {
             content: "";
             position: absolute;
-            inset: 4px auto 4px 4px;
+            inset: calc(var(--spacing) * 1) auto calc(var(--spacing) * 1) calc(var(--spacing) * 1);
             border-radius: var(--radius-xl);
           }
 
@@ -1582,8 +1582,8 @@
           > figcaption {
             position: absolute;
             z-index: 1;
-            top: -24px;
-            bottom: -32px;
+            top: calc(var(--spacing) * -6);
+            bottom: calc(var(--spacing) * -8);
             left: var(--trigger-x);
             display: flex;
             flex-direction: column;
@@ -1612,7 +1612,7 @@
             &::after {
               content: "$" counter(threshold);
               margin-left: -7px;
-              padding: 0 4px;
+              padding: 0 calc(var(--spacing) * 1);
               background: var(--color-surface);
               transform: translateX(-50%);
             }
@@ -1632,7 +1632,7 @@
         > ol {
           display: flex;
           justify-content: space-between;
-          margin: 8px 4px 0;
+          margin: calc(var(--spacing) * 2) calc(var(--spacing) * 1) 0;
           padding: 9px 0 0;
           list-style: none;
           font: 500 var(--text-xs) var(--font-mono);
@@ -1658,7 +1658,7 @@
         }
 
         @media (max-width: 640px) {
-          padding: 24px 20px 20px;
+          padding: calc(var(--spacing) * 6) calc(var(--spacing) * 5) calc(var(--spacing) * 5);
 
           > strong {
             font-size: var(--text-3xl);
@@ -1669,7 +1669,7 @@
       /* Notices: one look wherever a card explains how money is charged */
       :where(#add-credits > p, #payment-card > p, #auto-top-up > p) {
         font-size: var(--text-sm);
-        line-height: 18px;
+        line-height: calc(var(--spacing) * 4.5);
         color: var(--color-muted-foreground);
       }
 
@@ -1678,7 +1678,7 @@
         display: grid;
         grid-template-columns: auto 1fr;
         align-items: center;
-        column-gap: 14px;
+        column-gap: calc(var(--spacing) * 3.5);
 
         > * {
           grid-column: 1 / -1;
@@ -1689,8 +1689,8 @@
           justify-self: start;
           display: inline-flex;
           align-items: baseline;
-          padding: 0 6px 2px;
-          margin-left: -6px;
+          padding: 0 calc(var(--spacing) * 1.5) calc(var(--spacing) * 0.5);
+          margin-left: calc(var(--spacing) * -1.5);
           /* Dashed underline = editable, like the Auto top-up fields */
           border-bottom: 1.5px dashed var(--color-border);
           border-radius: var(--radius-lg) var(--radius-lg) 0 0;
@@ -1727,7 +1727,7 @@
           /* Currency: a quiet unit beside the figure */
           &::after {
             content: "USD";
-            margin-left: 6px;
+            margin-left: calc(var(--spacing) * 1.5);
             font: 600 var(--text-sm)/1 var(--font-sans);
             letter-spacing: 0.04em;
             color: var(--color-muted-foreground);
@@ -1754,8 +1754,8 @@
           appearance: none;
           display: block;
           width: 100%;
-          height: 40px;
-          margin: 12px 0 0;
+          height: calc(var(--spacing) * 10);
+          margin: calc(var(--spacing) * 3) 0 0;
           background: transparent;
           cursor: pointer;
           touch-action: pan-y;
@@ -1765,7 +1765,7 @@
           }
 
           &::-webkit-slider-runnable-track {
-            height: 10px;
+            height: calc(var(--spacing) * 2.5);
             border-radius: var(--radius-sm);
             background:
               linear-gradient(var(--color-primary), var(--color-primary)) 0 0 /
@@ -1775,14 +1775,14 @@
           }
 
           &::-moz-range-track {
-            height: 10px;
+            height: calc(var(--spacing) * 2.5);
             border-radius: var(--radius-sm);
             background: var(--color-background);
             box-shadow: inset 0 1px 2px oklch(0% 0 0 / 0.16);
           }
 
           &::-moz-range-progress {
-            height: 10px;
+            height: calc(var(--spacing) * 2.5);
             border-radius: var(--radius-sm);
             background: linear-gradient(var(--color-primary), var(--color-primary));
           }
@@ -1790,8 +1790,8 @@
           &::-webkit-slider-thumb {
             -webkit-appearance: none;
             color-scheme: light;
-            width: 28px;
-            height: 34px;
+            width: calc(var(--spacing) * 7);
+            height: calc(var(--spacing) * 8.5);
             margin-top: -13px;
             border: 0;
             border-radius: var(--radius-lg);
@@ -1816,8 +1816,8 @@
 
           &::-moz-range-thumb {
             color-scheme: light;
-            width: 28px;
-            height: 34px;
+            width: calc(var(--spacing) * 7);
+            height: calc(var(--spacing) * 8.5);
             border: 0;
             border-radius: var(--radius-lg);
             background: linear-gradient(var(--button-3d-gradient-top), var(--button-3d-gradient-bottom) 75%);
@@ -1857,7 +1857,7 @@
             content: "";
             flex: 0 0 calc(100% - 28px);
             height: 7px;
-            margin: 2px 14px 6px;
+            margin: calc(var(--spacing) * 0.5) calc(var(--spacing) * 3.5) calc(var(--spacing) * 1.5);
             border-right: 1px solid var(--color-border);
             background: repeating-linear-gradient(90deg, var(--color-border) 0 1px, transparent 1px calc(100% / 18));
           }
@@ -1867,8 +1867,8 @@
         > button {
           grid-column: 1;
           gap: 0;
-          min-width: 96px; /* Fits "Add $100", so the button does not jump as the amount changes */
-          margin-top: 20px;
+          min-width: calc(var(--spacing) * 24); /* Fits "Add $100", so the button does not jump as the amount changes */
+          margin-top: calc(var(--spacing) * 5);
           counter-reset: amount var(--amount);
 
           &::after {
@@ -1878,14 +1878,14 @@
 
         > small {
           grid-column: 2;
-          margin-top: 20px;
+          margin-top: calc(var(--spacing) * 5);
           font: 500 var(--text-xs) var(--font-mono);
           color: var(--color-muted-foreground);
         }
 
         /* Consent notice, under the action it covers */
         > p {
-          margin: 16px 0 0;
+          margin: calc(var(--spacing) * 4) 0 0;
         }
       }
 
@@ -1904,17 +1904,17 @@
           > label {
             display: flex;
             align-items: center;
-            gap: 12px;
+            gap: calc(var(--spacing) * 3);
             cursor: pointer;
           }
 
           /* Beside the title, at the right: no room is reserved below, and nothing shifts */
           &::after {
             content: "Your balance is already below this, so it tops up right away.";
-            min-height: 32px;
+            min-height: calc(var(--spacing) * 8);
             max-width: 15em;
             margin: 0 0 0 auto;
-            font: 400 var(--text-sm)/16px var(--font-sans);
+            font: 400 var(--text-sm)/calc(var(--spacing) * 4) var(--font-sans);
             text-align: right;
             color: var(--color-muted-foreground);
             opacity: var(--below-trigger);
@@ -1935,20 +1935,20 @@
         > fieldset > p {
           margin: 0;
           font-size: var(--text-base);
-          line-height: 46px;
+          line-height: calc(var(--spacing) * 11.5);
           color: var(--color-foreground);
           transition: opacity 0.2s ease;
 
           label {
             display: inline-flex;
             align-items: baseline;
-            height: 34px;
-            padding: 0 8px;
-            margin: 0 2px;
+            height: calc(var(--spacing) * 8.5);
+            padding: 0 calc(var(--spacing) * 2);
+            margin: 0 calc(var(--spacing) * 0.5);
             border-radius: var(--radius-lg);
             background: var(--color-surface);
             border-bottom: 1.5px dashed color-mix(in oklab, var(--color-primary) 45%, transparent);
-            font: 600 var(--text-base)/34px var(--font-mono);
+            font: 600 var(--text-base)/calc(var(--spacing) * 8.5) var(--font-mono);
             color: color-mix(in oklab, var(--color-primary), var(--color-foreground) 25%);
             cursor: text;
             transition:
@@ -2012,7 +2012,7 @@
 
         > p + p {
           grid-row: 3;
-          margin-top: 8px;
+          margin-top: calc(var(--spacing) * 2);
         }
 
         /* Only one of the two shows. visibility keeps both in layout and out of reach. */
@@ -2025,7 +2025,7 @@
         /* A field out of range explains its limits below the card */
         &::after {
           display: none;
-          margin: 4px 0 0;
+          margin: calc(var(--spacing) * 1) 0 0;
           color: var(--color-danger);
           font-size: var(--text-sm);
         }
@@ -2050,13 +2050,13 @@
       #payment-card {
         /* Reassurance: the saved card is used for nothing else */
         > p {
-          margin: 28px 0 0;
+          margin: calc(var(--spacing) * 7) 0 0;
         }
 
         > figure {
           display: flex;
           align-items: center;
-          gap: 24px;
+          gap: calc(var(--spacing) * 6);
           margin: 0;
 
           > div {
@@ -2064,9 +2064,9 @@
             display: grid;
             grid-template-rows: auto 1fr auto;
             align-items: end;
-            width: 164px;
-            height: 104px;
-            padding: 13px 14px;
+            width: calc(var(--spacing) * 41);
+            height: calc(var(--spacing) * 26);
+            padding: 13px calc(var(--spacing) * 3.5);
             border-radius: var(--radius-xl);
             color: #fff;
             background:
@@ -2081,8 +2081,8 @@
 
             &::before {
               content: "";
-              width: 24px;
-              height: 18px;
+              width: calc(var(--spacing) * 6);
+              height: calc(var(--spacing) * 4.5);
               border-radius: var(--radius-sm);
               background: rgba(255, 255, 255, 0.72);
               box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.4);
@@ -2095,7 +2095,7 @@
             &::after {
               content: "08/28 VISA";
               text-align-last: justify;
-              margin-top: 4px;
+              margin-top: calc(var(--spacing) * 1);
               font: 600 var(--text-xs) var(--font-mono);
               letter-spacing: 0.06em;
               opacity: 0.85;
@@ -2110,23 +2110,23 @@
 
             > small {
               display: block;
-              margin-top: 2px;
+              margin-top: calc(var(--spacing) * 0.5);
               font-size: var(--text-sm);
               color: var(--color-muted-foreground);
             }
 
             > button {
-              margin-top: 10px;
-              translate: -12px 0; /* Ghost button: its label lines up with the text above at rest */
+              margin-top: calc(var(--spacing) * 2.5);
+              translate: calc(var(--spacing) * -3) 0; /* Ghost button: its label lines up with the text above at rest */
             }
           }
 
           @media (max-width: 640px) {
-            gap: 20px;
+            gap: calc(var(--spacing) * 5);
 
             > div {
-              width: 140px;
-              height: 90px;
+              width: calc(var(--spacing) * 35);
+              height: calc(var(--spacing) * 22.5);
             }
           }
         }
@@ -2139,7 +2139,7 @@
         /* Long history scrolls inside the receipt, with a thin quiet scrollbar */
         > table {
           display: block;
-          max-height: 296px; /* About 8 rows */
+          max-height: calc(var(--spacing) * 74); /* About 8 rows */
           overflow-y: auto;
           overscroll-behavior: contain;
           border-collapse: collapse;
@@ -2154,7 +2154,7 @@
         }
 
         :is(td, th) {
-          padding: 8px 16px 8px 0;
+          padding: calc(var(--spacing) * 2) calc(var(--spacing) * 4) calc(var(--spacing) * 2) 0;
           border-top: 1px dashed var(--color-border);
           font-size: var(--text-sm);
           text-align: left;
@@ -2169,7 +2169,7 @@
         }
 
         td:first-child {
-          width: 88px;
+          width: calc(var(--spacing) * 22);
           font: 500 var(--text-xs) var(--font-mono);
           color: var(--color-muted-foreground);
         }
@@ -2184,30 +2184,30 @@
       #subscriptions {
         display: grid;
         grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 12px;
+        gap: calc(var(--spacing) * 3);
         align-items: start;
-        padding: 32px; /* The cards above end in a 16px margin */
+        padding: calc(var(--spacing) * 8); /* The cards above end in a calc(var(--spacing) * 4) margin */
 
         > h2 {
           grid-column: 1 / -1;
-          margin: 0 0 4px; /* 16px with the grid gap */
-          font: 600 var(--text-base)/20px var(--font-sans);
+          margin: 0 0 calc(var(--spacing) * 1); /* calc(var(--spacing) * 4) with the grid gap */
+          font: 600 var(--text-base)/calc(var(--spacing) * 5) var(--font-sans);
         }
 
         > form {
           display: grid;
-          grid-template-columns: 40px minmax(0, 1fr) auto;
-          column-gap: 14px;
+          grid-template-columns: calc(var(--spacing) * 10) minmax(0, 1fr) auto;
+          column-gap: calc(var(--spacing) * 3.5);
           align-items: center;
-          min-height: 68px;
-          padding: 12px 12px 12px 14px;
+          min-height: calc(var(--spacing) * 17);
+          padding: calc(var(--spacing) * 3) calc(var(--spacing) * 3) calc(var(--spacing) * 3) calc(var(--spacing) * 3.5);
 
           > i {
             --icon-size: var(--text-2xl);
             display: grid;
             place-items: center;
-            width: 40px;
-            height: 40px;
+            width: calc(var(--spacing) * 10);
+            height: calc(var(--spacing) * 10);
             font-size: var(--text-2xl);
 
             &[icon="claude"] {
@@ -2221,7 +2221,7 @@
 
           > div {
             display: grid;
-            gap: 2px;
+            gap: calc(var(--spacing) * 0.5);
             min-width: 0;
 
             > b {
@@ -2229,17 +2229,17 @@
               text-overflow: ellipsis;
               white-space: nowrap;
               font-weight: 600;
-              line-height: 20px;
+              line-height: calc(var(--spacing) * 5);
             }
 
             > small {
               display: flex;
               align-items: center;
-              gap: 6px;
+              gap: calc(var(--spacing) * 1.5);
               overflow: hidden;
               white-space: nowrap;
               font-size: var(--text-sm);
-              line-height: 18px;
+              line-height: calc(var(--spacing) * 4.5);
               color: var(--color-muted-foreground);
             }
           }
@@ -2303,7 +2303,7 @@
           > footer {
             display: flex;
             align-items: center;
-            gap: 8px;
+            gap: calc(var(--spacing) * 2);
 
           }
 
@@ -2311,8 +2311,8 @@
           > aside.disconnect {
             grid-column: 1 / -1;
             align-items: center;
-            gap: 8px;
-            margin-top: 12px;
+            gap: calc(var(--spacing) * 2);
+            margin-top: calc(var(--spacing) * 3);
 
             > p {
               margin: 0 auto 0 0;
@@ -2325,14 +2325,14 @@
           /* Connection guide */
           > aside.guide {
             grid-column: 1 / -1;
-            margin-top: 12px;
-            padding-top: 12px;
+            margin-top: calc(var(--spacing) * 3);
+            padding-top: calc(var(--spacing) * 3);
             border-top: 1px dashed var(--color-border);
 
             > ol {
               counter-reset: guide-step;
               display: grid;
-              gap: 16px;
+              gap: calc(var(--spacing) * 4);
               margin: 0;
               padding: 0;
               list-style: none;
@@ -2341,10 +2341,10 @@
                 counter-increment: guide-step;
                 position: relative;
                 min-width: 0;
-                min-height: 24px;
-                padding: 2px 0 0 36px;
+                min-height: calc(var(--spacing) * 6);
+                padding: calc(var(--spacing) * 0.5) 0 0 calc(var(--spacing) * 9);
                 font-size: var(--text-sm);
-                line-height: 20px;
+                line-height: calc(var(--spacing) * 5);
                 color: var(--color-muted-foreground);
 
                 &::before {
@@ -2354,8 +2354,8 @@
                   left: 0;
                   display: grid;
                   place-items: center;
-                  width: 24px;
-                  height: 24px;
+                  width: calc(var(--spacing) * 6);
+                  height: calc(var(--spacing) * 6);
                   border-radius: 50%;
                   background: var(--color-surface);
                   box-shadow: inset 0 0 0 1.5px var(--color-border);
@@ -2367,8 +2367,8 @@
                   content: "";
                   position: absolute;
                   left: 11.25px;
-                  top: 30px;
-                  bottom: -14px;
+                  top: calc(var(--spacing) * 7.5);
+                  bottom: calc(var(--spacing) * -3.5);
                   border-left: 1.5px dashed var(--color-border);
                 }
 
@@ -2383,7 +2383,7 @@
                 }
 
                 > p {
-                  margin-top: 8px;
+                  margin-top: calc(var(--spacing) * 2);
                 }
 
                 > label {
@@ -2393,9 +2393,9 @@
                   > textarea {
                     display: block;
                     width: 100%;
-                    min-height: 52px;
-                    margin-top: 8px;
-                    padding: 10px 12px;
+                    min-height: calc(var(--spacing) * 13);
+                    margin-top: calc(var(--spacing) * 2);
+                    padding: calc(var(--spacing) * 2.5) calc(var(--spacing) * 3);
                     border: 1px solid var(--color-border-input);
                     border-radius: var(--radius-xl);
                     background: var(--color-surface);
@@ -2470,15 +2470,15 @@
               display: flex;
               align-items: center;
               justify-content: flex-end;
-              gap: 8px;
-              margin-top: 16px;
+              gap: calc(var(--spacing) * 2);
+              margin-top: calc(var(--spacing) * 4);
             }
           }
         }
 
         @media (max-width: 640px) {
           grid-template-columns: 1fr;
-          padding: 28px 20px;
+          padding: calc(var(--spacing) * 7) calc(var(--spacing) * 5);
         }
       }
     }
@@ -2499,10 +2499,10 @@
       > article {
         position: relative;
         overflow: hidden;
-        padding: 20px 32px 32px;
+        padding: calc(var(--spacing) * 5) calc(var(--spacing) * 8) calc(var(--spacing) * 8);
 
         @media (max-width: 640px) {
-          padding: 16px 20px 28px;
+          padding: calc(var(--spacing) * 4) calc(var(--spacing) * 5) calc(var(--spacing) * 7);
         }
       }
 
@@ -2511,17 +2511,17 @@
         display: grid;
         grid-template-columns: 1fr auto 1fr;
         align-items: center;
-        gap: 12px;
-        margin: 0 -8px 20px;
+        gap: calc(var(--spacing) * 3);
+        margin: 0 calc(var(--spacing) * -2) calc(var(--spacing) * 5);
 
         > nav:first-child {
           grid-column: 2;
           display: flex;
           align-items: center;
-          gap: 4px;
+          gap: calc(var(--spacing) * 1);
 
           > h2 {
-            min-width: 180px;
+            min-width: calc(var(--spacing) * 45);
             margin: 0;
             font: 600 var(--text-xl)/1 var(--font-display);
             text-align: center;
@@ -2529,7 +2529,7 @@
             /* The scale, so Day, Month and Year never look alike */
             > small {
               display: block;
-              margin-bottom: 6px;
+              margin-bottom: calc(var(--spacing) * 1.5);
               font: 600 var(--text-xs)/1 var(--font-sans);
               letter-spacing: 0.08em;
               text-transform: uppercase;
@@ -2540,8 +2540,8 @@
           > a {
             display: grid;
             place-items: center;
-            width: 36px;
-            height: 36px;
+            width: calc(var(--spacing) * 9);
+            height: calc(var(--spacing) * 9);
             border-radius: 50%;
             color: var(--color-muted-foreground);
             transition: background-color 0.15s ease;
@@ -2570,8 +2570,8 @@
         /* Phones: the period gets row 1; the filter and the scale share row 2 */
         @media (max-width: 640px) {
           grid-template-columns: 1fr auto;
-          grid-template-rows: 40px 40px;
-          margin: 0 0 24px;
+          grid-template-rows: calc(var(--spacing) * 10) calc(var(--spacing) * 10);
+          margin: 0 0 calc(var(--spacing) * 6);
 
           > nav:first-child {
             grid-column: 1 / -1;
@@ -2588,10 +2588,10 @@
       /* Segmented tray: the scale */
       > article > header > nav:last-child {
         display: flex;
-        gap: 4px;
+        gap: calc(var(--spacing) * 1);
         width: fit-content;
         margin: 0;
-        padding: 4px;
+        padding: calc(var(--spacing) * 1);
         border: 0;
         border-radius: var(--radius-xl);
         background: var(--color-surface);
@@ -2601,9 +2601,9 @@
           position: relative;
           display: flex;
           align-items: center;
-          gap: 8px;
-          height: 32px;
-          padding: 0 12px;
+          gap: calc(var(--spacing) * 2);
+          height: calc(var(--spacing) * 8);
+          padding: 0 calc(var(--spacing) * 3);
           border-radius: var(--radius-lg);
           font-size: var(--text-sm);
           font-weight: 500;
@@ -2640,13 +2640,13 @@
 
       /* ── Total ── */
       > article > p {
-        margin: 0 0 28px;
+        margin: 0 0 calc(var(--spacing) * 7);
         text-align: center;
         font-size: var(--text-base);
         color: var(--color-faint-foreground);
 
         strong {
-          margin-right: 4px;
+          margin-right: calc(var(--spacing) * 1);
           font: 600 var(--text-4xl)/1 var(--font-display);
           color: var(--color-foreground);
         }
@@ -2656,8 +2656,8 @@
       figure {
         display: grid;
         grid-template-columns: auto minmax(0, 1fr);
-        column-gap: 12px;
-        margin: 0 0 24px;
+        column-gap: calc(var(--spacing) * 3);
+        margin: 0 0 calc(var(--spacing) * 6);
 
         > ol[aria-hidden] {
           grid-area: 1 / 1;
@@ -2665,7 +2665,7 @@
           flex-direction: column-reverse;
           justify-content: space-between;
           margin: 0;
-          padding: 8px 0 0;
+          padding: calc(var(--spacing) * 2) 0 0;
           list-style: none;
           font: 500 var(--text-xs)/1 var(--font-mono);
           color: var(--color-faint-foreground);
@@ -2684,15 +2684,15 @@
           display: grid;
           grid-auto-flow: column;
           grid-auto-columns: minmax(0, 1fr);
-          gap: 4px;
+          gap: calc(var(--spacing) * 1);
         }
 
         > ol + ol {
           grid-area: 1 / 2;
           align-items: end;
-          height: 200px;
+          height: calc(var(--spacing) * 50);
           margin: 0;
-          padding: 8px 0 0;
+          padding: calc(var(--spacing) * 2) 0 0;
           list-style: none;
           background:
             linear-gradient(var(--color-border), var(--color-border)) bottom/100% 1px no-repeat,
@@ -2701,7 +2701,7 @@
 
         > figcaption {
           grid-area: 2 / 2;
-          margin-top: 8px;
+          margin-top: calc(var(--spacing) * 2);
           font: 500 var(--text-xs) var(--font-mono);
           color: var(--color-faint-foreground);
           white-space: nowrap;
@@ -2709,11 +2709,11 @@
 
         /* Phones: thinner gaps, so 31 bars stay readable */
         @media (max-width: 640px) {
-          column-gap: 8px;
+          column-gap: calc(var(--spacing) * 2);
 
           > ol + ol,
           > figcaption {
-            gap: 2px;
+            gap: calc(var(--spacing) * 0.5);
           }
 
           > ol[aria-hidden],
@@ -2763,7 +2763,7 @@
 
           /* A small gap between the two kinds */
           > [data-kind="compute"] + [data-kind="ai"] {
-            margin-bottom: 2px;
+            margin-bottom: calc(var(--spacing) * 0.5);
           }
 
           /* The current period is still being built */
@@ -2777,8 +2777,8 @@
             position: absolute;
             left: 50%;
             box-sizing: border-box;
-            width: 104px;
-            padding: 0 10px;
+            width: calc(var(--spacing) * 26);
+            padding: 0 calc(var(--spacing) * 2.5);
             white-space: nowrap;
             opacity: 0;
             transform: translate(-50%, 4px);
@@ -2792,14 +2792,14 @@
             content: attr(data-total);
             bottom: calc(100% + 10px);
             z-index: 2;
-            padding-top: 26px;
-            padding-bottom: 8px;
+            padding-top: calc(var(--spacing) * 6.5);
+            padding-bottom: calc(var(--spacing) * 2);
             border-radius: var(--radius-xl);
             background: var(--color-surface);
             box-shadow:
               0 0 0 1px var(--color-border),
               0 8px 16px -8px oklch(0% 0 0 / 0.25);
-            font: 600 var(--text-base)/20px var(--font-sans);
+            font: 600 var(--text-base)/calc(var(--spacing) * 5) var(--font-sans);
             color: var(--color-foreground);
           }
 
@@ -2807,7 +2807,7 @@
             content: attr(data-label);
             bottom: calc(100% + 10px + 30px);
             z-index: 3;
-            font: 500 var(--text-xs)/16px var(--font-sans);
+            font: 500 var(--text-xs)/calc(var(--spacing) * 4) var(--font-sans);
             color: var(--color-faint-foreground);
           }
 
@@ -2875,7 +2875,7 @@
         display: flex;
         justify-content: center;
         flex-wrap: wrap;
-        gap: 6px 20px;
+        gap: calc(var(--spacing) * 1.5) calc(var(--spacing) * 5);
         margin: 0;
         padding: 0;
         list-style: none;
@@ -2886,12 +2886,12 @@
         > li {
           display: flex;
           align-items: center;
-          gap: 8px;
+          gap: calc(var(--spacing) * 2);
 
           &::before {
             content: "";
-            width: 10px;
-            height: 10px;
+            width: calc(var(--spacing) * 2.5);
+            height: calc(var(--spacing) * 2.5);
             border-radius: var(--radius-sm);
             background: var(--c);
           }
@@ -2905,19 +2905,19 @@
 
       /* ── By instance ── */
       > article > section {
-        margin: 32px -32px 0;
-        padding: 28px 32px 0;
+        margin: calc(var(--spacing) * 8) calc(var(--spacing) * -8) 0;
+        padding: calc(var(--spacing) * 7) calc(var(--spacing) * 8) 0;
         border-top: 1px solid var(--color-border);
 
         > h3 {
-          margin: 0 0 12px;
-          font: 600 var(--text-base)/20px var(--font-sans);
+          margin: 0 0 calc(var(--spacing) * 3);
+          font: 600 var(--text-base)/calc(var(--spacing) * 5) var(--font-sans);
         }
 
         > ol {
           display: grid;
-          gap: 4px;
-          margin: 0 -12px;
+          gap: calc(var(--spacing) * 1);
+          margin: 0 calc(var(--spacing) * -3);
           padding: 0;
           list-style: none;
         }
@@ -2925,9 +2925,9 @@
         li {
           display: grid;
           grid-template-columns: minmax(0, 1fr) auto;
-          gap: 8px 14px;
+          gap: calc(var(--spacing) * 2) calc(var(--spacing) * 3.5);
           align-items: center;
-          padding: 10px 12px;
+          padding: calc(var(--spacing) * 2.5) calc(var(--spacing) * 3);
           transition: opacity 0.2s ease;
 
           > span:first-of-type {
@@ -2946,8 +2946,8 @@
           /* Share bar */
           > span:last-of-type {
             display: flex;
-            gap: 2px;
-            height: 10px;
+            gap: calc(var(--spacing) * 0.5);
+            height: calc(var(--spacing) * 2.5);
             border-radius: var(--radius-sm);
             overflow: hidden;
 
@@ -2959,8 +2959,8 @@
         }
 
         @media (max-width: 640px) {
-          margin: 28px -20px 0;
-          padding: 24px 20px 0;
+          margin: calc(var(--spacing) * 7) calc(var(--spacing) * -5) 0;
+          padding: calc(var(--spacing) * 6) calc(var(--spacing) * 5) 0;
         }
       }
     }
