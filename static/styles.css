@@ -241,13 +241,13 @@
 
 @layer components {
 	/* Copy field */
-	code[onclick] {
+	.copy-field {
 		display: flex;
 		align-items: center;
 		gap: calc(var(--spacing) * 2);
 		min-width: 0;
-		padding-block: calc(var(--spacing) * 2);
-		padding-inline: calc(var(--spacing) * 3) calc(var(--spacing) * 2.5);
+		padding: var(--spacing) var(--spacing) var(--spacing)
+			calc(var(--spacing) * 3);
 		overflow-wrap: anywhere;
 		border-radius: var(--radius-xl);
 		background: var(--color-page);
@@ -256,27 +256,37 @@
 		font-size: var(--text-sm);
 		line-height: var(--text-xl);
 		font-family: var(--font-mono);
-		cursor: copy;
 
-		&::after {
-			content: "";
-			flex: none;
-			width: calc(var(--spacing) * 4);
-			height: calc(var(--spacing) * 4);
-			margin-left: auto;
-			background: currentcolor;
-			mask:
-				url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cg fill='none' stroke='black' stroke-linecap='round' stroke-linejoin='round' stroke-width='2'%3E%3Crect width='14' height='14' x='8' y='8' rx='2' ry='2'/%3E%3Cpath d='M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2'/%3E%3C/g%3E%3C/svg%3E")
-				center / contain no-repeat;
+		> code {
+			min-width: 0;
+			font: inherit;
 		}
 
-		&:focus {
-			outline: 2px solid var(--color-primary);
-			outline-offset: 2px;
+		> button {
+			position: relative;
+			flex: none;
+			width: calc(var(--spacing) * 7);
+			height: calc(var(--spacing) * 7);
+			min-width: 0;
+			margin-left: auto;
+			padding: 0;
+
+			&::before {
+				opacity: calc(1 - var(--copied, 0));
+			}
 
 			&::after {
-				background: var(--color-primary);
-				mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='none' stroke='black' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M20 6L9 17l-5-5'/%3E%3C/svg%3E");
+				content: "";
+				position: absolute;
+				inset: 0;
+				width: var(--icon-size);
+				height: var(--icon-size);
+				margin: auto;
+				background: currentcolor;
+				mask:
+					url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='none' stroke='black' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M20 6L9 17l-5-5'/%3E%3C/svg%3E")
+					center / contain no-repeat;
+				opacity: var(--copied, 0);
 			}
 		}
 	}
@@ -448,6 +458,9 @@
 		mask: var(--icon) center / contain no-repeat;
 	}
 
+	[icon="copy"] {
+		--icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cg fill='none' stroke='black' stroke-linecap='round' stroke-linejoin='round' stroke-width='2'%3E%3Crect width='14' height='14' x='8' y='8' rx='2' ry='2'/%3E%3Cpath d='M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2'/%3E%3C/g%3E%3C/svg%3E");
+	}
 	[icon="arrow-left"] {
 		--icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='none' stroke='black' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='m12 19l-7-7l7-7m7 7H5'/%3E%3C/svg%3E");
 	}
@@ -1512,7 +1525,7 @@
 					margin-top: calc(var(--spacing) * 2);
 				}
 
-				&:not(:has(> [role="switch"]:checked)) > code {
+				&:not(:has(> [role="switch"]:checked)) > .copy-field {
 					display: none;
 				}
 			}
@@ -2736,7 +2749,8 @@
 								border-left: 1.5px dashed var(--color-border);
 							}
 
-							> p {
+							> p,
+							> .copy-field {
 								margin-top: calc(var(--spacing) * 2);
 							}
 
