@@ -1150,7 +1150,7 @@
 
 		/* Sidebar */
 		.sidebar {
-			--pad: calc(var(--spacing) * 6);
+			--sidebar-padding: calc(var(--spacing) * 6);
 
 			inset: 0 0 0 auto;
 			width: min(27.5rem, 100%);
@@ -1158,7 +1158,7 @@
 			height: 100%;
 			max-height: none;
 			margin: 0;
-			padding: 0 var(--pad);
+			padding: 0 var(--sidebar-padding);
 			border: 0;
 			background: var(--color-surface);
 			box-shadow: -1px 0 0 var(--color-border);
@@ -1185,9 +1185,9 @@
 				grid-template-columns: minmax(0, 1fr) auto;
 				align-items: center;
 				margin-block: 0;
-				margin-inline: calc(-1 * var(--pad));
+				margin-inline: calc(-1 * var(--sidebar-padding));
 				padding-top: calc(var(--spacing) * 4);
-				padding-inline: var(--pad);
+				padding-inline: var(--sidebar-padding);
 				padding-bottom: calc(var(--spacing) * 6);
 				border-bottom: 1px solid var(--color-border);
 				background: var(--grid-pattern), var(--color-surface);
@@ -2992,11 +2992,11 @@
        One card for the selected period: navigation, total, chart, and instance split. */
 		:scope {
 			[data-kind="compute"] {
-				--c: var(--color-primary);
+				--kind-color: var(--color-primary);
 			}
 
 			[data-kind="ai"] {
-				--c: #f0ae66;
+				--kind-color: #f0ae66;
 			}
 
 			> article {
@@ -3286,7 +3286,7 @@
 					> i {
 						flex: none;
 						height: calc(var(--amount) / var(--max) * 192px);
-						background: var(--c);
+						background: var(--kind-color);
 						transition: filter 0.2s ease;
 
 						/* Same-kind bricks join without seams; only the ends are rounded */
@@ -3445,7 +3445,7 @@
 						width: calc(var(--spacing) * 2.5);
 						height: calc(var(--spacing) * 2.5);
 						border-radius: var(--radius-sm);
-						background: var(--c);
+						background: var(--kind-color);
 					}
 
 					> b {
@@ -3521,7 +3521,7 @@
 
 						> i {
 							height: 100%;
-							background: var(--c);
+							background: var(--kind-color);
 						}
 					}
 				}
