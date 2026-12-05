@@ -973,7 +973,7 @@
 	}
 
 	/* Back link */
-	main > a:first-child {
+	.back-link {
 		--icon-size: var(--text-sm);
 
 		display: flex;
