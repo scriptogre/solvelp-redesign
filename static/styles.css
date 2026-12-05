@@ -1,17 +1,33 @@
 @layer reset, tokens, base, components, app;
 
 @layer reset {
-  * {
+  :where(*),
+  ::before,
+  ::after {
     box-sizing: border-box;
   }
 
-  body {
+  :where(body, h1, h2, h3, h4, h5, h6, p, ul, ol, dl, dd, blockquote, pre, figure, figcaption, hr) {
     margin: 0;
   }
 
-  :where(button, input, select, textarea) {
+  :where(button, input, textarea, select) {
     font: inherit;
-    color: inherit;
+    color: inherit; /* Ours: AnswerUI colors controls in its components */
+  }
+
+  :where(img, picture, video, canvas, svg) {
+    max-inline-size: 100%;
+  }
+
+  :where(img:not([height]), img[width], picture, video, canvas, svg) {
+    block-size: auto;
+  }
+
+  :where(img[height]:not([width])) {
+    inline-size: auto;
+    object-fit: contain;
+    object-position: left top;
   }
 
   :where(a, button) {
