@@ -205,7 +205,6 @@
 	}
 
 	h1 {
-		margin: 0;
 		font-weight: 600;
 		font-size: var(--text-3xl);
 		line-height: 1.1;
@@ -1085,7 +1084,6 @@
 				display: grid;
 				grid-template-columns: minmax(0, 1fr);
 				gap: calc(var(--spacing) * 2);
-				margin: 0;
 				padding: 0;
 				list-style: none;
 			}
@@ -1140,7 +1138,6 @@
 
 				> dd {
 					display: inline;
-					margin: 0;
 				}
 
 				> dd + dt + dd::before {
@@ -1335,7 +1332,6 @@
 
 				> p {
 					grid-column: 1 / -1;
-					margin: 0;
 					font-size: var(--text-sm);
 					color: var(--color-muted-foreground);
 
@@ -1373,7 +1369,6 @@
 				> ul {
 					display: grid;
 					gap: calc(var(--spacing) * 2);
-					margin: 0;
 					padding: 0;
 					list-style: none;
 				}
@@ -1400,7 +1395,6 @@
 			}
 
 			> :is(section, fieldset) > p {
-				margin: 0;
 				color: var(--color-muted-foreground);
 			}
 
@@ -1682,7 +1676,6 @@
 			}
 
 			h2 {
-				margin: 0;
 				font-weight: 600;
 				font-size: var(--text-xl);
 				line-height: normal;
@@ -2206,7 +2199,6 @@
 				display: flex;
 				flex-wrap: wrap;
 				justify-content: space-between;
-				margin: 0;
 				padding: 0;
 				list-style: none;
 				font-weight: 500;
@@ -2310,7 +2302,6 @@
 			}
 
 			> fieldset > p {
-				margin: 0;
 				font-size: var(--text-base);
 				line-height: calc(var(--spacing) * 11.5);
 				color: var(--color-foreground);
@@ -2392,7 +2383,6 @@
 			/* Off-state consent notice */
 			> p {
 				grid-column: 1;
-				margin: 0;
 			}
 
 			> fieldset + p {
@@ -2450,7 +2440,6 @@
 				display: flex;
 				align-items: center;
 				gap: calc(var(--spacing) * 6);
-				margin: 0;
 
 				> div {
 					flex: none;
@@ -2756,7 +2745,6 @@
 						counter-reset: guide-step;
 						display: grid;
 						gap: calc(var(--spacing) * 4);
-						margin: 0;
 						padding: 0;
 						list-style: none;
 
@@ -2924,7 +2912,6 @@
 
 				> h2 {
 					min-width: calc(var(--spacing) * 45);
-					margin: 0;
 					font-weight: 600;
 					font-size: var(--text-xl);
 					line-height: 1;
@@ -3113,7 +3100,6 @@
 				grid-area: 1 / 2;
 				align-items: end;
 				height: calc(var(--spacing) * 50);
-				margin: 0;
 				padding-top: calc(var(--spacing) * 2);
 				padding-inline: 0;
 				padding-bottom: 0;
@@ -3318,7 +3304,6 @@
 			justify-content: center;
 			flex-wrap: wrap;
 			gap: calc(var(--spacing) * 1.5) calc(var(--spacing) * 5);
-			margin: 0;
 			padding: 0;
 			list-style: none;
 			font-size: var(--text-sm);
