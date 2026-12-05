@@ -13,7 +13,7 @@
 
   :where(button, input, textarea, select) {
     font: inherit;
-    color: inherit; /* Ours: AnswerUI colors controls in its components */
+    color: inherit;
   }
 
   :where(img, picture, video, canvas, svg) {
@@ -97,15 +97,11 @@
     --color-muted-foreground: light-dark(var(--color-gray-600), var(--color-gray-400));
     --color-faint-foreground: light-dark(var(--color-gray-400), var(--color-gray-500));
     --color-primary: light-dark(var(--color-blue-600), var(--color-blue-500));
-    --color-primary-hover: light-dark(var(--color-blue-700), color-mix(in oklab, var(--color-blue-500), #fff 13%));
-    --color-primary-muted: light-dark(var(--color-blue-100), var(--color-blue-900));
     /* Primary face: the button, the balance bar and the payment card share it */
     --color-primary-top: light-dark(var(--color-primary), color-mix(in oklab, var(--color-primary), #fff 13%));
     --color-primary-rim: light-dark(transparent, color-mix(in oklab, var(--color-primary), #fff 45%));
     --color-primary-side: light-dark(color-mix(in oklab, var(--color-primary), #000 30%), color-mix(in oklab, var(--color-primary), #fff 5%));
     --color-danger: light-dark(var(--color-red-600), var(--color-red-400));
-    --color-danger-hover: light-dark(color-mix(in oklab, var(--color-red-600), #000 18%), color-mix(in oklab, var(--color-red-600), #fff 15%));
-    --color-danger-muted: light-dark(var(--color-red-100), var(--color-red-900));
     /* Dark borders are translucent white, so one line reads on any surface */
     --color-border: light-dark(var(--color-gray-200), oklch(100% 0 0 / 10%));
     --color-border-input: light-dark(var(--color-gray-300), oklch(100% 0 0 / 15%));
@@ -416,15 +412,15 @@
 
       @media (hover: hover) and (pointer: fine) {
         &:hover {
-          --button-3d-gradient-top: light-dark(var(--color-primary-hover), color-mix(in oklab, var(--color-primary-hover), #fff 13%));
-          --button-3d-gradient-bottom: var(--color-primary-hover);
+          --button-3d-gradient-bottom: color-mix(in oklab, var(--color-primary), light-dark(#000, #fff) 13%);
+          --button-3d-gradient-top: light-dark(var(--button-3d-gradient-bottom), color-mix(in oklab, var(--button-3d-gradient-bottom), #fff 13%));
           --button-3d-border: light-dark(transparent, color-mix(in oklab, var(--color-primary), #fff 70%));
         }
       }
 
       &:active {
-        --button-3d-gradient-top: var(--color-primary-hover);
-        --button-3d-gradient-bottom: var(--color-primary-hover);
+        --button-3d-gradient-top: color-mix(in oklab, var(--color-primary), light-dark(#000, #fff) 13%);
+        --button-3d-gradient-bottom: color-mix(in oklab, var(--color-primary), light-dark(#000, #fff) 13%);
       }
     }
 
@@ -456,14 +452,14 @@
 
       @media (hover: hover) and (pointer: fine) {
         &:hover {
-          --button-3d-gradient-top: var(--color-danger-hover);
-          --button-3d-gradient-bottom: var(--color-danger-hover);
+          --button-3d-gradient-top: color-mix(in oklab, var(--color-red-600), light-dark(#000, #fff) 15%);
+          --button-3d-gradient-bottom: color-mix(in oklab, var(--color-red-600), light-dark(#000, #fff) 15%);
         }
       }
 
       &:active {
-        --button-3d-gradient-top: var(--color-danger-hover);
-        --button-3d-gradient-bottom: var(--color-danger-hover);
+        --button-3d-gradient-top: color-mix(in oklab, var(--color-red-600), light-dark(#000, #fff) 15%);
+        --button-3d-gradient-bottom: color-mix(in oklab, var(--color-red-600), light-dark(#000, #fff) 15%);
       }
 
       /* Icon-only buttons keep a text face, tinted red on hover */
@@ -472,14 +468,14 @@
 
         @media (hover: hover) and (pointer: fine) {
           &:hover {
-            --button-3d-gradient-top: var(--color-danger-muted);
-            --button-3d-gradient-bottom: var(--color-danger-muted);
+            --button-3d-gradient-top: color-mix(in oklab, var(--color-danger) 15%, transparent);
+            --button-3d-gradient-bottom: color-mix(in oklab, var(--color-danger) 15%, transparent);
           }
         }
 
         &:active {
-          --button-3d-gradient-top: var(--color-danger-muted);
-          --button-3d-gradient-bottom: var(--color-danger-muted);
+          --button-3d-gradient-top: color-mix(in oklab, var(--color-danger) 15%, transparent);
+          --button-3d-gradient-bottom: color-mix(in oklab, var(--color-danger) 15%, transparent);
         }
       }
     }
@@ -1307,8 +1303,8 @@
 
           &:has(:checked) {
             --button-3d-offset: calc(-1 * var(--button-3d-depth));
-            --button-3d-gradient-top: var(--color-primary-muted);
-            --button-3d-gradient-bottom: var(--color-primary-muted);
+            --button-3d-gradient-top: color-mix(in oklab, var(--color-primary) 15%, transparent);
+            --button-3d-gradient-bottom: color-mix(in oklab, var(--color-primary) 15%, transparent);
             --button-3d-border: var(--color-primary);
 
             &,
@@ -1450,7 +1446,7 @@
         --threshold: 5;
         --refill: 20;
         --below-trigger: clamp(0, (var(--threshold) - var(--balance)) * 1000, 1); /* 1 or 0 */
-        --stripes: repeating-linear-gradient(-45deg, color-mix(in oklab, var(--color-primary) 30%, transparent) 0 5px, var(--color-primary-muted) 5px 10px);
+        --stripes: repeating-linear-gradient(-45deg, color-mix(in oklab, var(--color-primary) 30%, transparent) 0 5px, color-mix(in oklab, var(--color-primary) 15%, transparent) 5px 10px);
         columns: 2;
         column-gap: calc(var(--spacing) * 4);
 
@@ -1758,13 +1754,13 @@
           }
 
           &:focus-within {
-            background: var(--color-primary-muted);
+            background: color-mix(in oklab, var(--color-primary) 15%, transparent);
             border-bottom-style: solid;
             border-bottom-color: var(--color-primary);
           }
 
           &:has(:user-invalid) {
-            background: var(--color-danger-muted);
+            background: color-mix(in oklab, var(--color-danger) 15%, transparent);
             border-bottom-color: var(--color-danger);
           }
         }
@@ -1976,13 +1972,13 @@
               border-color 0.15s ease;
 
             &:focus-within {
-              background: var(--color-primary-muted);
+              background: color-mix(in oklab, var(--color-primary) 15%, transparent);
               border-bottom-style: solid;
               border-bottom-color: var(--color-primary);
             }
 
             &:has(:user-invalid) {
-              background: var(--color-danger-muted);
+              background: color-mix(in oklab, var(--color-danger) 15%, transparent);
               border-bottom-color: var(--color-danger);
               color: var(--color-danger);
             }
@@ -2436,7 +2432,7 @@
                 color: var(--color-foreground);
 
                 &::before {
-                  background: var(--color-primary-muted);
+                  background: color-mix(in oklab, var(--color-primary) 15%, transparent);
                   color: color-mix(in oklab, var(--color-primary), var(--color-foreground) 25%);
                   box-shadow: inset 0 0 0 1.5px var(--color-primary);
                 }
@@ -2464,7 +2460,7 @@
                 color: var(--color-foreground);
 
                 &::before {
-                  background: var(--color-primary-muted);
+                  background: color-mix(in oklab, var(--color-primary) 15%, transparent);
                   color: color-mix(in oklab, var(--color-primary), var(--color-foreground) 25%);
                   box-shadow: inset 0 0 0 1.5px var(--color-primary);
                 }
