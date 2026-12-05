@@ -19,10 +19,10 @@
     --text-3xl: 2rem;
     --text-4xl: 2.25rem;
 
-    --radius-xs: 0.25rem;
-    --radius-sm: 0.5rem;
-    --radius-md: 0.75rem;
-    --radius-lg: 1rem;
+    --radius-sm: 0.25rem;
+    --radius-lg: 0.5rem;
+    --radius-xl: 0.75rem;
+    --radius-2xl: 1rem;
     --radius-full: 9999px;
 
 
@@ -206,7 +206,7 @@
     min-width: 0;
     padding: calc(var(--spacing) * 2) calc(var(--spacing) * 2.5) calc(var(--spacing) * 2) calc(var(--spacing) * 3);
     overflow-wrap: anywhere;
-    border-radius: var(--radius-md);
+    border-radius: var(--radius-xl);
     background: var(--color-background);
     box-shadow: var(--shadow-inset);
     font: 500 var(--text-sm)/var(--text-xl) var(--font-mono);
@@ -341,7 +341,7 @@
     margin: 0 0 var(--button-3d-depth);
     padding: 0 calc(var(--spacing) * 3);
     border: 0;
-    border-radius: var(--radius-md);
+    border-radius: var(--radius-xl);
     background: linear-gradient(var(--button-3d-gradient-top), var(--button-3d-gradient-bottom) 75%);
     box-shadow:
       inset 0 0 0 1px var(--button-3d-border),
@@ -474,7 +474,7 @@
   /* Card */
   :where(#usage > article, #signin > section, #billing > form > section, #subscriptions, #new-instance, #account) {
     border: 1px solid var(--color-border);
-    border-radius: var(--radius-lg);
+    border-radius: var(--radius-2xl);
     background: var(--color-surface);
   }
 
@@ -647,7 +647,7 @@
       gap: calc(var(--spacing) * 3);
       min-height: calc(var(--spacing) * 11);
       padding: 0 calc(var(--spacing) * 3);
-      border-radius: var(--radius-sm);
+      border-radius: var(--radius-lg);
       font-weight: 500;
       text-decoration: none;
       color: inherit;
@@ -763,7 +763,7 @@
       min-height: calc(var(--spacing) * 19);
       padding: 0 calc(var(--spacing) * 3.5);
       border: 1px solid var(--color-border);
-      border-radius: var(--radius-md);
+      border-radius: var(--radius-xl);
       background: var(--color-surface);
       counter-increment: instances;
 
@@ -846,7 +846,7 @@
         left: calc(50% - var(--spacing) * 1.5);
         width: calc(var(--spacing) * 3);
         height: calc(var(--spacing) * 0.75);
-        border-radius: var(--radius-xs);
+        border-radius: var(--radius-sm);
         background: var(--led);
         box-shadow: 0 0 6px 2px var(--led-glow, transparent);
         transition: 0.25s;
@@ -962,7 +962,7 @@
           margin: 0 0 0 calc(var(--spacing) * 1.5 * -1);
           padding: 0 calc(var(--spacing) * 1.5);
           overflow: hidden;
-          border-radius: var(--radius-sm);
+          border-radius: var(--radius-lg);
           font: 600 var(--text-xl)/calc(var(--spacing) * 10) var(--font-display);
           white-space: nowrap;
           text-overflow: ellipsis;
@@ -1123,7 +1123,7 @@
         height: var(--button-height);
         padding: 0 calc(var(--spacing) * 3);
         border: 1px solid transparent;
-        border-radius: var(--radius-md);
+        border-radius: var(--radius-xl);
         background: transparent;
         font: 500 var(--text-sm) var(--font-mono);
         text-overflow: ellipsis;
@@ -1212,7 +1212,7 @@
 
         > [type="number"] {
           padding: 0;
-          border-radius: var(--radius-sm);
+          border-radius: var(--radius-lg);
           background: var(--color-background);
           font-weight: 600;
           text-align: center;
@@ -1331,7 +1331,7 @@
         height: calc(var(--spacing) * 11);
         padding: 0 calc(var(--spacing) * 3.5);
         border: 1px solid var(--color-border-input);
-        border-radius: var(--radius-md);
+        border-radius: var(--radius-xl);
         background: var(--color-surface);
       }
 
@@ -1399,7 +1399,7 @@
     /* Inner card: an item in a list. Its border stays quieter than the buttons inside it. */
     :where(#subscriptions > form) {
       border: 1px solid var(--color-border);
-      border-radius: var(--radius-md);
+      border-radius: var(--radius-xl);
       background: var(--color-surface);
     }
 
@@ -1459,7 +1459,7 @@
         > #credit-history {
           position: relative;
           margin-bottom: 8px;
-          border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+          border-radius: var(--radius-2xl) var(--radius-2xl) 0 0;
 
           &::after {
             content: "";
@@ -1541,7 +1541,7 @@
           height: 36px;
           margin: 40px 0 0;
           padding: 4px;
-          border-radius: var(--radius-md);
+          border-radius: var(--radius-xl);
           background: var(--color-background);
           box-shadow: inset 0 2px 4px oklch(0% 0 0 / 0.16);
 
@@ -1553,7 +1553,7 @@
             content: "";
             position: absolute;
             inset: 4px auto 4px 4px;
-            border-radius: var(--radius-md);
+            border-radius: var(--radius-xl);
           }
 
           &::before {
@@ -1694,7 +1694,7 @@
           margin-left: -6px;
           /* Dashed underline = editable, like the Auto top-up fields */
           border-bottom: 1.5px dashed var(--color-border);
-          border-radius: var(--radius-sm) var(--radius-sm) 0 0;
+          border-radius: var(--radius-lg) var(--radius-lg) 0 0;
           font: 600 var(--text-3xl)/1.1 var(--font-display);
           cursor: text;
           transition:
@@ -1767,7 +1767,7 @@
 
           &::-webkit-slider-runnable-track {
             height: 10px;
-            border-radius: var(--radius-xs);
+            border-radius: var(--radius-sm);
             background:
               linear-gradient(var(--color-primary), var(--color-primary)) 0 0 /
                 calc(14px + (100% - 28px) * (var(--amount) - 1) / 99) 100% no-repeat,
@@ -1777,14 +1777,14 @@
 
           &::-moz-range-track {
             height: 10px;
-            border-radius: var(--radius-xs);
+            border-radius: var(--radius-sm);
             background: var(--color-background);
             box-shadow: inset 0 1px 2px oklch(0% 0 0 / 0.16);
           }
 
           &::-moz-range-progress {
             height: 10px;
-            border-radius: var(--radius-xs);
+            border-radius: var(--radius-sm);
             background: linear-gradient(var(--color-primary), var(--color-primary));
           }
 
@@ -1795,7 +1795,7 @@
             height: 34px;
             margin-top: -13px;
             border: 0;
-            border-radius: var(--radius-sm);
+            border-radius: var(--radius-lg);
             background:
               linear-gradient(
                   90deg,
@@ -1820,7 +1820,7 @@
             width: 28px;
             height: 34px;
             border: 0;
-            border-radius: var(--radius-sm);
+            border-radius: var(--radius-lg);
             background: linear-gradient(var(--button-3d-gradient-top), var(--button-3d-gradient-bottom) 75%);
             box-shadow:
               inset 0 0 0 1px var(--button-3d-border),
@@ -1946,7 +1946,7 @@
             height: 34px;
             padding: 0 8px;
             margin: 0 2px;
-            border-radius: var(--radius-sm);
+            border-radius: var(--radius-lg);
             background: var(--color-surface);
             border-bottom: 1.5px dashed color-mix(in oklab, var(--color-primary) 45%, transparent);
             font: 600 var(--text-lg)/34px var(--font-mono);
@@ -2068,7 +2068,7 @@
             width: 164px;
             height: 104px;
             padding: 13px 14px;
-            border-radius: var(--radius-md);
+            border-radius: var(--radius-xl);
             color: #fff;
             background:
               linear-gradient(rgba(255, 255, 255, 0.09) 1px, transparent 1px) -1px -1px/12px 12px,
@@ -2084,7 +2084,7 @@
               content: "";
               width: 24px;
               height: 18px;
-              border-radius: var(--radius-xs);
+              border-radius: var(--radius-sm);
               background: rgba(255, 255, 255, 0.72);
               box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.4);
             }
@@ -2398,7 +2398,7 @@
                     margin-top: 8px;
                     padding: 10px 12px;
                     border: 1px solid var(--color-border-input);
-                    border-radius: var(--radius-md);
+                    border-radius: var(--radius-xl);
                     background: var(--color-surface);
                     font: 500 var(--text-sm)/1.45 var(--font-mono);
                     resize: vertical;
@@ -2594,7 +2594,7 @@
         margin: 0;
         padding: 4px;
         border: 0;
-        border-radius: var(--radius-md);
+        border-radius: var(--radius-xl);
         background: var(--color-surface);
         box-shadow: inset 0 1px 2px oklch(0% 0 0 / 0.09);
 
@@ -2605,7 +2605,7 @@
           gap: 8px;
           height: 32px;
           padding: 0 12px;
-          border-radius: var(--radius-sm);
+          border-radius: var(--radius-lg);
           font-size: var(--text-base);
           font-weight: 500;
           color: var(--color-muted-foreground);
@@ -2795,7 +2795,7 @@
             z-index: 2;
             padding-top: 26px;
             padding-bottom: 8px;
-            border-radius: var(--radius-md);
+            border-radius: var(--radius-xl);
             background: var(--color-surface);
             box-shadow:
               0 0 0 1px var(--color-border),
@@ -2893,7 +2893,7 @@
             content: "";
             width: 10px;
             height: 10px;
-            border-radius: var(--radius-xs);
+            border-radius: var(--radius-sm);
             background: var(--c);
           }
 
@@ -2949,7 +2949,7 @@
             display: flex;
             gap: 2px;
             height: 10px;
-            border-radius: var(--radius-xs);
+            border-radius: var(--radius-sm);
             overflow: hidden;
 
             > i {
