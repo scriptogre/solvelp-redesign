@@ -230,10 +230,6 @@
 		}
 	}
 
-	dialog::backdrop {
-		background: light-dark(rgb(29 43 68 / 26%), rgb(0 0 0 / 50%));
-	}
-
 	@media (prefers-reduced-motion: reduce) {
 		*,
 		::before,
@@ -697,6 +693,11 @@
 		border: 1px solid var(--color-border);
 		border-radius: var(--radius-2xl);
 		background: var(--color-surface);
+	}
+
+	/* Dialog */
+	dialog::backdrop {
+		background: light-dark(rgb(29 43 68 / 26%), rgb(0 0 0 / 50%));
 	}
 
 	/* Site header */
