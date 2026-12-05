@@ -85,6 +85,7 @@
     --color-primary-hover: light-dark(var(--color-blue-700), var(--color-blue-500));
     --color-primary-muted: light-dark(var(--color-blue-100), var(--color-blue-900));
     --color-danger: light-dark(var(--color-red-600), var(--color-red-400));
+    --color-danger-hover: light-dark(color-mix(in oklab, var(--color-red-600), #000 18%), color-mix(in oklab, var(--color-red-600), #fff 15%));
     --color-danger-muted: light-dark(var(--color-red-100), var(--color-red-900));
     /* Dark borders are translucent white, so one line reads on any surface */
     --color-border: light-dark(var(--color-gray-200), oklch(100% 0 0 / 10%));
@@ -333,7 +334,6 @@
   :where(button, .primary, .danger, .google, [icon="power"], label:has(> [type="radio"][hidden]), .sidebar :is(summary, fieldset > label)) {
     --button-3d-depth: 3px;
     --button-3d-offset: 0px;
-    --button-3d-outer-shadow: transparent;
     --button-3d-inner-shadow: 0;
     --icon-size: var(--text-sm);
     display: inline-flex;
@@ -352,8 +352,7 @@
       inset 0 1px 0 color-mix(in oklab, white 8%, transparent),
       inset 0 1px 3px oklch(0% 0 0 / var(--button-3d-inner-shadow)),
       0 max(0px, var(--button-3d-depth) / 2 + var(--button-3d-offset)) 0 color-mix(in oklab, var(--button-3d-side), var(--button-3d-gradient-bottom)),
-      0 calc(var(--button-3d-depth) + var(--button-3d-offset)) 0 var(--button-3d-side),
-      0 calc(var(--button-3d-depth) + var(--button-3d-offset) + 4px) 10px -4px var(--button-3d-outer-shadow);
+      0 calc(var(--button-3d-depth) + var(--button-3d-offset)) 0 var(--button-3d-side);
     transform: translateY(calc(-1 * var(--button-3d-offset)));
     font: 600 var(--text-sm)/1 var(--font-sans);
     color: var(--color-foreground);
@@ -394,7 +393,6 @@
       --button-3d-gradient-bottom: var(--color-primary);
       --button-3d-side: color-mix(in oklab, var(--color-primary), #000 30%);
       --button-3d-border: transparent;
-      --button-3d-outer-shadow: color-mix(in oklab, var(--color-primary) 30%, transparent);
       color: #fff;
 
       @media (hover: hover) and (pointer: fine) {
@@ -430,21 +428,28 @@
     }
 
     &.danger {
-      color: var(--color-danger);
+      --button-3d-gradient-top: var(--color-red-600);
+      --button-3d-gradient-bottom: var(--color-red-600);
+      --button-3d-side: color-mix(in oklab, var(--color-red-600), #000 30%);
+      --button-3d-border: transparent;
+      color: #fff;
 
       @media (hover: hover) and (pointer: fine) {
         &:hover {
-          --button-3d-gradient-bottom: var(--color-danger-muted);
-          --button-3d-border: var(--color-danger);
+          --button-3d-gradient-top: var(--color-danger-hover);
+          --button-3d-gradient-bottom: var(--color-danger-hover);
         }
       }
 
       &:active {
-        --button-3d-gradient-top: var(--color-danger-muted);
-        --button-3d-gradient-bottom: var(--color-danger-muted);
+        --button-3d-gradient-top: var(--color-danger-hover);
+        --button-3d-gradient-bottom: var(--color-danger-hover);
       }
 
+      /* Icon-only buttons keep a text face, tinted red on hover */
       &:is(button:empty, label[aria-label]) {
+        color: var(--color-danger);
+
         @media (hover: hover) and (pointer: fine) {
           &:hover {
             --button-3d-gradient-top: var(--color-danger-muted);
@@ -459,14 +464,9 @@
       }
     }
 
-    &:is(:disabled, a:not([href]), li:has(> [icon="power"]:not(:checked)) :is([icon="rotate-cw"], a.primary)) {
+    &:disabled {
       --button-3d-depth: 0px;
-      --button-3d-offset: 0px;
-      --button-3d-gradient-top: var(--color-element);
-      --button-3d-gradient-bottom: var(--color-element);
-      --button-3d-border: transparent;
-      --button-3d-outer-shadow: transparent;
-      color: var(--color-faint-foreground);
+      opacity: 0.45;
       cursor: not-allowed;
     }
 
@@ -810,7 +810,10 @@
       }
     }
 
+    /* Power off: the controls that would start or open the instance look unavailable */
     li:has(> [icon="power"]:not(:checked)) :is([icon="rotate-cw"], a.primary) {
+      --button-3d-depth: 0px;
+      opacity: 0.45;
       pointer-events: none;
     }
 
@@ -1407,12 +1410,7 @@
     /* Unavailable by state, not by the disabled attribute: same flat face as a disabled button */
     #add-credits:has([name="custom"]:invalid) > button {
       --button-3d-depth: 0px;
-      --button-3d-offset: 0px;
-      --button-3d-gradient-top: var(--color-element);
-      --button-3d-gradient-bottom: var(--color-element);
-      --button-3d-border: transparent;
-      --button-3d-outer-shadow: transparent;
-      color: var(--color-faint-foreground);
+      opacity: 0.45;
       pointer-events: none;
     }
 
