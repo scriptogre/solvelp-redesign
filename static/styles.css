@@ -1709,10 +1709,6 @@
 		}
 
 		> form {
-			--balance: 24.6;
-			--amount: 20;
-			--threshold: 5;
-			--refill: 20;
 			--below-trigger: clamp(
 				0,
 				(var(--threshold) - var(--balance)) *
