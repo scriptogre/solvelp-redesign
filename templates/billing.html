@@ -13,6 +13,7 @@
       if (event?.target == custom) amount.value = custom.value;
       else custom.value = amount.value;
       for (const field of elements) if (field.checkValidity()) style.setProperty('--' + field.name, field.value);
+      addMoney.disabled = !custom.checkValidity();
     "
   >
     <section id="wallet" class="card">
@@ -55,6 +56,7 @@
         <li>$100</li>
       </ol>
       <button
+        name="addMoney"
         class="primary"
         type="button"
         onclick="

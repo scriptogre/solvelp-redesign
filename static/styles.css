@@ -1693,14 +1693,6 @@
 			background: var(--color-surface);
 		}
 
-		/* Invalid amount */
-		#add-credits:has([name="custom"]:invalid) > button {
-			--button-3d-depth: 0px;
-
-			opacity: 0.45;
-			pointer-events: none;
-		}
-
 		/* Icon-only */
 		:where(#subscriptions form > footer > label) {
 			width: calc(var(--spacing) * 9);
