@@ -418,7 +418,7 @@
 
 	/* Button */
 
-	/* 3D recipe colors, shared by buttons, slider thumbs and switch knobs */
+	/* 3D colors */
 	:where(
 		button,
 		.primary,
@@ -441,7 +441,7 @@
 			in oklab,
 			var(--button-3d-gradient-bottom),
 			var(--color-foreground) 14%
-		); /* away from the ground: darker in light, lighter in dark */
+		);
 	}
 
 	:where(
@@ -526,7 +526,7 @@
 			transition-duration: var(--duration-press);
 		}
 
-		/* Google keeps Google's white button; other secondary buttons stay dark gray */
+		/* Keep Google white */
 		&.google {
 			color-scheme: light;
 		}
@@ -587,7 +587,7 @@
 		&.danger {
 			--button-3d-color: var(--color-red-600);
 
-			/* Icon-only buttons keep a text face, tinted red on hover */
+			/* Icon-only danger */
 			&:is(button:empty, label[aria-label]) {
 				color: var(--color-danger);
 
@@ -1064,7 +1064,7 @@
 			}
 		}
 
-		/* Power off: the controls that would start or open the instance look unavailable */
+		/* Powered-off controls */
 		li:has(> [icon="power"]:not(:checked)) :is([icon="rotate-cw"], a.primary) {
 			--button-3d-depth: 0px;
 
@@ -1684,16 +1684,16 @@
 		}
 	}
 
-	/* TODO: Clean up styles */
+	/* Billing */
 	@scope (#billing) {
-		/* Inner card: an item in a list. Its border stays quieter than the buttons inside it. */
+		/* Inner card */
 		:where(#subscriptions > form) {
 			border: 1px solid var(--color-border);
 			border-radius: var(--radius-xl);
 			background: var(--color-surface);
 		}
 
-		/* Unavailable by state, not by the disabled attribute: same flat face as a disabled button */
+		/* Invalid amount */
 		#add-credits:has([name="custom"]:invalid) > button {
 			--button-3d-depth: 0px;
 
@@ -1701,7 +1701,6 @@
 			pointer-events: none;
 		}
 
-		/* ── Billing (#billing) ── */
 		/* Icon-only */
 		:where(#subscriptions form > footer > label) {
 			width: calc(var(--spacing) * 9);
@@ -1730,7 +1729,7 @@
 			columns: 2;
 			column-gap: calc(var(--spacing) * 4);
 
-			/* Two independent columns of cards: each card is as tall as its content */
+			/* Two card columns */
 			> section {
 				break-inside: avoid;
 				margin-bottom: calc(var(--spacing) * 4);
@@ -1756,7 +1755,7 @@
 				break-before: column;
 			}
 
-			/* Receipt card: torn bottom edge */
+			/* Torn receipt edge */
 			> #credit-history {
 				position: relative;
 				margin-bottom: calc(var(--spacing) * 2);
@@ -1797,8 +1796,7 @@
 				pointer-events: none;
 			}
 
-			/* Bar cues. Stripes = money arriving. Each section shows one fixed set of cues.
-           A hovered section wins over a focused one. */
+			/* Bar cues */
 			&:is(
 					:has(#add-credits:hover),
 					:has(#add-credits :focus-visible):not(:has(#auto-top-up:hover))
@@ -1813,7 +1811,7 @@
 				:has(#auto-top-up:focus-within):not(:has(#add-credits:hover))
 			) {
 				#wallet > figure {
-					/* The balance is below the trigger, so the top-up lands on the bar now */
+					/* Refill below trigger */
 					&::before {
 						width: calc(
 							min(1, (var(--balance) + var(--refill)) / 150) *
@@ -1872,7 +1870,7 @@
 
 				--trigger-x: calc(4px + (100% - 8px) * min(1, var(--threshold) / 150));
 
-				/* Stripes preview the money arriving; the blue fill is the balance */
+				/* Stripes: incoming money */
 				&::before,
 				&::after {
 					content: "";
@@ -1918,7 +1916,7 @@
 					}
 				}
 
-				/* Trigger: name above the bar, dashed tick down to its value on the ruler */
+				/* Trigger marker */
 				> figcaption {
 					position: absolute;
 					z-index: 1;
@@ -1948,12 +1946,12 @@
 						border-left: 1.5px dashed;
 						border-left-color: inherit;
 
-						/* Hairline white edges keep the dashes legible over the blue balance */
+						/* Keep dashes legible */
 						filter: drop-shadow(0.5px 0 0 rgb(255 255 255 / 70%))
 							drop-shadow(-0.5px 0 0 rgb(255 255 255 / 70%));
 					}
 
-					/* The trigger value covers any ruler value it overlaps */
+					/* Trigger hides ruler value */
 					&::after {
 						content: "$" counter(threshold);
 						margin-left: calc(var(--spacing) * -2);
@@ -2026,7 +2024,7 @@
 			}
 		}
 
-		/* Notices: one look wherever a card explains how money is charged */
+		/* Notices */
 		:where(#add-credits > p, #payment-card > p, #auto-top-up > p) {
 			font-size: var(--text-sm);
 			line-height: calc(var(--spacing) * 4.5);
@@ -2044,7 +2042,7 @@
 				grid-column: 1 / -1;
 			}
 
-			/* Typed amount: looks like the heading figure, edits like a field */
+			/* Typed amount */
 			> label {
 				justify-self: start;
 				display: inline-flex;
@@ -2054,7 +2052,7 @@
 				padding-bottom: calc(var(--spacing) * 0.5);
 				margin-left: calc(var(--spacing) * -1.5);
 
-				/* Dashed underline = editable, like the Auto top-up fields */
+				/* Dashed means editable */
 				border-bottom: 1.5px dashed var(--color-border);
 				border-radius: var(--radius-lg) var(--radius-lg) 0 0;
 				font-weight: 600;
@@ -2090,7 +2088,7 @@
 					content: "+$";
 				}
 
-				/* Currency: a quiet unit beside the figure */
+				/* Currency unit */
 				&::after {
 					content: "USD";
 					margin-left: calc(var(--spacing) * 1.5);
@@ -2259,14 +2257,11 @@
 				}
 			}
 
-			/* The amount is CSS text, so the button follows the slider */
+			/* Label follows slider */
 			> button {
 				grid-column: 1;
 				gap: 0;
-				min-width: calc(
-					var(--spacing) *
-					24
-				); /* Fits "Add $100", so the button does not jump as the amount changes */
+				min-width: calc(var(--spacing) * 24); /* Fits "Add $100" */
 				margin-top: calc(var(--spacing) * 5);
 				counter-reset: amount var(--amount);
 
@@ -2285,7 +2280,7 @@
 				color: var(--color-muted-foreground);
 			}
 
-			/* Consent notice, under the action it covers */
+			/* Consent notice */
 			> p {
 				margin-top: calc(var(--spacing) * 4);
 				margin-inline: 0;
@@ -2295,12 +2290,12 @@
 
 		/* Auto top-up */
 		#auto-top-up {
-			/* The settings and the consent notice share one cell, so toggling never moves the page */
+			/* Shared cell, no shift */
 			display: grid;
 			grid-template-columns: minmax(0, 1fr);
-			grid-template-rows: auto auto auto 1fr; /* The settings fill the last row, the terms the two above */
+			grid-template-rows: auto auto auto 1fr;
 
-			/* The switch sits right before its heading, so the two read as one control */
+			/* Switch before heading */
 			> h2 {
 				display: flex;
 				align-items: center;
@@ -2312,7 +2307,7 @@
 					cursor: pointer;
 				}
 
-				/* Beside the title, at the right: no room is reserved below, and nothing shifts */
+				/* Beside the title */
 				&::after {
 					content: "Your balance is already below this, so it tops up right away.";
 					min-height: calc(var(--spacing) * 8);
@@ -2328,8 +2323,7 @@
 				}
 			}
 
-			/* Lines are 46px around 34px chips (5px above, 7px below on the baseline). Trim that at
-           both ends, so visible spacing comes from the chips: 12px between the two lines. */
+			/* Trim line overhang */
 			> fieldset {
 				grid-area: 2 / 1 / -1;
 				display: grid;
@@ -2429,7 +2423,7 @@
 				}
 			}
 
-			/* Consent notice: the off-state counterpart of the settings, one sentence per line */
+			/* Off-state consent notice */
 			> p {
 				grid-column: 1;
 				margin: 0;
@@ -2444,14 +2438,14 @@
 				margin-top: calc(var(--spacing) * 2);
 			}
 
-			/* Only one of the two shows. visibility keeps both in layout and out of reach. */
+			/* Swap without shift */
 			&:has(input[role="switch"]:checked) > p,
 			&:has(input[role="switch"]:not(:checked)) > fieldset,
 			&:has(input[role="switch"]:not(:checked)) > h2::after {
 				visibility: hidden;
 			}
 
-			/* A field out of range explains its limits below the card */
+			/* Out-of-range hint */
 			&::after {
 				display: none;
 				margin-top: calc(var(--spacing) * 1);
@@ -2479,7 +2473,7 @@
 
 		/* Payment card */
 		#payment-card {
-			/* Reassurance: the saved card is used for nothing else */
+			/* Card reassurance */
 			> p {
 				margin-top: calc(var(--spacing) * 7);
 				margin-inline: 0;
@@ -2570,7 +2564,7 @@
 
 					> button {
 						margin-top: calc(var(--spacing) * 2.5);
-						translate: calc(var(--spacing) * -3) 0; /* Ghost button: its label lines up with the text above at rest */
+						translate: calc(var(--spacing) * -3) 0; /* Align ghost label */
 					}
 				}
 
@@ -2589,7 +2583,7 @@
 		#credit-history {
 			font-family: var(--font-mono);
 
-			/* Long history scrolls inside the receipt, with a thin quiet scrollbar */
+			/* Scroll long history */
 			> table {
 				display: block;
 				max-height: calc(var(--spacing) * 74); /* About 8 rows */
@@ -2649,14 +2643,11 @@
 			grid-template-columns: repeat(2, minmax(0, 1fr));
 			gap: calc(var(--spacing) * 3);
 			align-items: start;
-			padding: calc(
-				var(--spacing) *
-				8
-			); /* The cards above end in a calc(var(--spacing) * 4) margin */
+			padding: calc(var(--spacing) * 8);
 
 			> h2 {
 				grid-column: 1 / -1;
-				margin: 0 0 calc(var(--spacing) * 1); /* calc(var(--spacing) * 4) with the grid gap */
+				margin: 0 0 calc(var(--spacing) * 1);
 				font-weight: 600;
 				font-size: var(--text-base);
 				line-height: calc(var(--spacing) * 5);
@@ -2975,10 +2966,8 @@
 		}
 	}
 
-	/* TODO: Clean up styles */
+	/* Usage */
 	@scope (#usage) {
-		/* ── Usage (#usage) ──
-       One card for the selected period: navigation, total, chart, and instance split. */
 		[data-kind="compute"] {
 			--kind-color: var(--color-primary);
 		}
@@ -3001,7 +2990,7 @@
 			}
 		}
 
-		/* ── Period and scale ── */
+		/* Period and scale */
 		> article > header {
 			display: grid;
 			grid-template-columns: 1fr auto 1fr;
@@ -3026,7 +3015,7 @@
 					font-family: var(--font-display);
 					text-align: center;
 
-					/* The scale, so Day, Month and Year never look alike */
+					/* Scale label */
 					> small {
 						display: block;
 						margin-bottom: calc(var(--spacing) * 1.5);
@@ -3070,7 +3059,7 @@
 				justify-self: end;
 			}
 
-			/* Phones: the period gets row 1; the filter and the scale share row 2 */
+			/* Phones: two rows */
 			@media (width <= 640px) {
 				grid-template-columns: 1fr auto;
 				grid-template-rows: calc(var(--spacing) * 10) calc(var(--spacing) * 10);
@@ -3090,7 +3079,7 @@
 			}
 		}
 
-		/* Segmented tray: the scale */
+		/* Scale tray */
 		> article > header > nav:last-child {
 			display: flex;
 			gap: calc(var(--spacing) * 1);
@@ -3143,7 +3132,7 @@
 			}
 		}
 
-		/* ── Total ── */
+		/* Total */
 		> article > p {
 			margin-top: 0;
 			margin-inline: 0;
@@ -3162,7 +3151,7 @@
 			}
 		}
 
-		/* ── Chart: the axis on the left, then bars, then tick labels ── */
+		/* Chart */
 		figure {
 			display: grid;
 			grid-template-columns: auto minmax(0, 1fr);
@@ -3187,7 +3176,7 @@
 				font-family: var(--font-mono);
 				color: var(--color-muted-foreground);
 
-				/* Zero-height labels land exactly on their gridlines */
+				/* Labels on gridlines */
 				> li {
 					display: flex;
 					align-items: center;
@@ -3234,7 +3223,7 @@
 				white-space: nowrap;
 			}
 
-			/* Phones: thinner gaps, so 31 bars stay readable */
+			/* Phones: thinner gaps */
 			@media (width <= 640px) {
 				column-gap: calc(var(--spacing) * 2);
 
@@ -3249,7 +3238,7 @@
 				}
 			}
 
-			/* Touch: the whole column is the tap target, not only the bricks */
+			/* Whole column tappable */
 			@media (pointer: coarse) {
 				> ol + ol {
 					align-items: stretch;
@@ -3260,7 +3249,7 @@
 				}
 			}
 
-			/* One bar: a link to the next scale down. Bricks stack bottom up. */
+			/* Bar */
 			li > * {
 				position: relative;
 				display: flex;
@@ -3274,7 +3263,7 @@
 					background: var(--kind-color);
 					transition: filter 0.2s ease;
 
-					/* Same-kind bricks join without seams; only the ends are rounded */
+					/* Seamless same-kind bricks */
 					&:first-child,
 					&[data-kind="compute"] + [data-kind="ai"] {
 						border-bottom-left-radius: 3px;
@@ -3288,17 +3277,17 @@
 					}
 				}
 
-				/* A small gap between the two kinds */
+				/* Gap between kinds */
 				> [data-kind="compute"] + [data-kind="ai"] {
 					margin-bottom: calc(var(--spacing) * 0.5);
 				}
 
-				/* The current period is still being built */
+				/* Current period */
 				&[aria-current="date"] > i {
 					opacity: 0.45;
 				}
 
-				/* Tooltip: ::after is the box and the amount, ::before the date on top. Same width, so they align. */
+				/* Tooltip */
 				&::before,
 				&::after {
 					position: absolute;
@@ -3345,7 +3334,7 @@
 					color: var(--color-muted-foreground);
 				}
 
-				/* Tooltips on keyboard focus and on hover-capable devices; on touch, a tap opens the period */
+				/* Tooltip triggers */
 				&:focus-visible {
 					outline: 2px solid var(--color-primary);
 
@@ -3379,13 +3368,13 @@
 				}
 			}
 
-			/* Day view: the chosen day stands out from the rest of its month */
+			/* Highlight chosen day */
 			ol:has(li:target) > li:not(:target) i,
 			ol:has([aria-current="page"]) > li > :not([aria-current="page"]) > i {
 				opacity: 0.25;
 			}
 
-			/* Edge bars pin the tooltip to their side */
+			/* Pin edge tooltips */
 			li:nth-child(-n + 4) > ::before,
 			li:nth-child(-n + 4) > ::after {
 				left: 0;
@@ -3407,7 +3396,7 @@
 			}
 		}
 
-		/* Legend: a color key per kind, with its total */
+		/* Legend */
 		> article > ul {
 			display: flex;
 			justify-content: center;
@@ -3443,7 +3432,7 @@
 			}
 		}
 
-		/* ── By instance ── */
+		/* By instance */
 		> article > section {
 			margin-top: calc(var(--spacing) * 8);
 			margin-inline: calc(var(--spacing) * -8);
