@@ -76,11 +76,10 @@
       color-mix(in oklab, var(--color-gray-950), var(--color-gray-900))
     );
     --color-surface: light-dark(var(--color-gray-50), var(--color-gray-900));
-    --color-element: light-dark(var(--color-gray-100), var(--color-gray-800));
+    --color-secondary: light-dark(var(--color-gray-100), var(--color-gray-800));
     --color-foreground: light-dark(var(--color-gray-900), var(--color-gray-100));
     --color-muted-foreground: light-dark(var(--color-gray-600), var(--color-gray-400));
     --color-faint-foreground: light-dark(var(--color-gray-400), var(--color-gray-500));
-    --color-accent: light-dark(var(--color-gray-100), var(--color-gray-800)); /* shadcn accent: hover and pressed surfaces */
     --color-primary: light-dark(var(--color-blue-600), var(--color-blue-500));
     --color-primary-hover: light-dark(var(--color-blue-700), color-mix(in oklab, var(--color-blue-500), #fff 13%));
     --color-primary-muted: light-dark(var(--color-blue-100), var(--color-blue-900));
@@ -252,7 +251,7 @@
     padding: 0;
     border: 0;
     border-radius: 0.5em;
-    background: var(--color-element);
+    background: var(--color-secondary);
     box-shadow: var(--shadow-inset);
     font-size: var(--text-xl);
     appearance: none;
@@ -329,7 +328,7 @@
   /* Button */
   /* 3D recipe colors, shared by buttons, slider thumbs and switch knobs */
   :where(button, .primary, .danger, .google, [icon="power"], label:has(> [type="radio"][hidden]), .sidebar :is(summary, fieldset > label), [type="range"], [role="switch"]) {
-    --button-3d-gradient-bottom: color-mix(in oklab, var(--color-element), white 5%);
+    --button-3d-gradient-bottom: color-mix(in oklab, var(--color-secondary), white 5%);
     --button-3d-gradient-top: color-mix(in oklab, var(--button-3d-gradient-bottom), white 13%);
     --button-3d-border: var(--color-border-input);
     --button-3d-side: color-mix(in oklab, var(--button-3d-gradient-bottom), var(--color-foreground) 14%); /* away from the ground: darker in light, lighter in dark */
@@ -371,7 +370,7 @@
 
     @media (hover: hover) and (pointer: fine) {
       &:hover {
-        --button-3d-gradient-bottom: color-mix(in oklab, var(--color-element), white 13%);
+        --button-3d-gradient-bottom: color-mix(in oklab, var(--color-secondary), white 13%);
       }
     }
 
@@ -381,7 +380,7 @@
 
     &:active {
       --button-3d-offset: calc(-1 * var(--button-3d-depth));
-      --button-3d-gradient-bottom: color-mix(in oklab, var(--color-element), var(--color-foreground) 5%);
+      --button-3d-gradient-bottom: color-mix(in oklab, var(--color-secondary), var(--color-foreground) 5%);
       --button-3d-gradient-top: var(--button-3d-gradient-bottom);
       --button-3d-inner-shadow: 0.08;
       transition-duration: var(--duration-press);
@@ -421,14 +420,14 @@
 
       @media (hover: hover) and (pointer: fine) {
         &:hover {
-          --button-3d-gradient-top: var(--color-accent);
-          --button-3d-gradient-bottom: var(--color-accent);
+          --button-3d-gradient-top: var(--color-secondary);
+          --button-3d-gradient-bottom: var(--color-secondary);
         }
       }
 
       &:active {
-        --button-3d-gradient-top: var(--color-accent);
-        --button-3d-gradient-bottom: var(--color-accent);
+        --button-3d-gradient-top: var(--color-secondary);
+        --button-3d-gradient-bottom: var(--color-secondary);
       }
     }
 
@@ -520,7 +519,7 @@
   }
 
   /* Avatar */
-  :is(body > header > button, #account > header > span, .avatar) {
+  .avatar {
     display: grid;
     place-items: center;
     flex: none;
@@ -529,13 +528,13 @@
     padding: 0;
     border: 0;
     border-radius: var(--radius-full);
-    background: var(--avatar-color, var(--color-element));
+    background: var(--avatar-color, var(--color-secondary));
     font: 600 var(--text-xs)/1 var(--font-sans);
     color: var(--avatar-ink, var(--color-foreground));
   }
 
   .avatar {
-    &::before {
+    &[data-label]::before {
       content: attr(data-label);
     }
 
@@ -567,17 +566,17 @@
 
     @media (hover: hover) and (pointer: fine) {
       &:hover {
-        background: var(--color-accent);
+        background: var(--color-secondary);
       }
     }
 
     &:is(:active, :has(+ :popover-open)) {
-      background: var(--color-accent);
+      background: var(--color-secondary);
     }
   }
 
-  /* Account menu */
-  #account {
+  /* Menu */
+  nav[popover] {
     position-anchor: --account;
     inset: auto;
     top: anchor(bottom);
@@ -660,12 +659,12 @@
 
       @media (hover: hover) and (pointer: fine) {
         &:hover {
-          background: var(--color-accent);
+          background: var(--color-secondary);
         }
       }
 
       &:active {
-        background: var(--color-accent);
+        background: var(--color-secondary);
       }
     }
 
@@ -1223,7 +1222,7 @@
           color: var(--color-muted-foreground);
 
           &:disabled {
-            background: var(--color-element);
+            background: var(--color-secondary);
             color: var(--color-faint-foreground);
           }
         }
@@ -2701,7 +2700,7 @@
           list-style: none;
           background:
             linear-gradient(var(--color-border), var(--color-border)) bottom/100% 1px no-repeat,
-            repeating-linear-gradient(var(--color-element) 0 1px, transparent 1px 20%) 0 8px/100% calc(100% - 8px) no-repeat;
+            repeating-linear-gradient(var(--color-secondary) 0 1px, transparent 1px 20%) 0 8px/100% calc(100% - 8px) no-repeat;
         }
 
         > figcaption {
