@@ -2,7 +2,7 @@
 
 Static HTML + CSS redesign prototype for [Solveit](https://solve.it.com).
 
-[Instances](https://scriptogre.github.io/solvelp-redesign/dashboard.html) · [Billing](https://scriptogre.github.io/solvelp-redesign/billing.html) · [Usage](https://scriptogre.github.io/solvelp-redesign/usage.html) · [Sign in](https://scriptogre.github.io/solvelp-redesign/signin.html)
+[Instances](https://solvelp.christiantanul.com/dashboard.html) · [Billing](https://solvelp.christiantanul.com/billing.html) · [Usage](https://solvelp.christiantanul.com/usage.html) · [Sign in](https://solvelp.christiantanul.com/signin.html)
 
 ```bash
 uv run build.py
