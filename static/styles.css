@@ -476,7 +476,7 @@
   }
 
   /* Card */
-  :where(#usage > article, #signin > section, #billing > form > section, #subscriptions, #new-instance, #account) {
+  .card {
     border: 1px solid var(--color-border);
     border-radius: var(--radius-2xl);
     background: var(--color-surface);
