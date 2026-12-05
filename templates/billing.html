@@ -133,7 +133,7 @@
     <h2>Subscriptions</h2>
     {% for sub in subscriptions %}
     <input type="checkbox" hidden {{ "checked" if sub.linked }}>
-    <form>
+    <form class="card">
       <i icon="{{ sub.id }}"></i>
       <div>
         <b>{{ sub.name }}</b>
