@@ -1,13 +1,19 @@
-<li class="card">
+<li class="instance card">
   <input
     id="power-{{ instance.id }}"
-    class="button"
+    class="button power"
     icon="power"
     type="checkbox"
     aria-label="Power {{ instance.name }}"
+    onchange="closest('.instance').querySelectorAll('.restart,.open').forEach(e=>e.inert=!checked)"
     {{ "checked" if instance.state == "running" }}
   >
-  <button icon="rotate-cw" aria-label="Restart {{ instance.name }}"></button>
+  <button
+    class="restart"
+    icon="rotate-cw"
+    aria-label="Restart {{ instance.name }}"
+    {{ "inert" if instance.state != "running" }}
+  ></button>
 
   <h3>{{ instance.name }}</h3>
   <dl>
@@ -22,8 +28,9 @@
   </dl>
 
   <a
-    class="button primary"
+    class="button primary open"
     href="{{ instance.url }}"
+    {{ "inert" if instance.state != "running" }}
     aria-label="Open {{ instance.name }}"
   >Open</a>
   <button

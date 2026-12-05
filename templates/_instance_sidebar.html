@@ -22,8 +22,17 @@
 
     <div>
       <label class="button ghost" icon="power" for="power-{{ instance.id }}" aria-label="Power"></label>
-      <button icon="rotate-cw" aria-label="Restart"></button>
-      <a class="button primary" href="{{ instance.url }}">Open</a>
+      <button
+        class="restart"
+        icon="rotate-cw"
+        aria-label="Restart"
+        {{ "inert" if instance.state != "running" }}
+      ></button>
+      <a
+        class="button primary open"
+        href="{{ instance.url }}"
+        {{ "inert" if instance.state != "running" }}
+      >Open</a>
     </div>
   </header>
 
