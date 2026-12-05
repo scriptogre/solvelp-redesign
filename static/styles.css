@@ -109,36 +109,25 @@
 		--color-green-600: oklch(62.7% 0.194 149.214deg);
 
 		/* Semantic Colors */
-		--color-background: light-dark(
+		--color-page: light-dark(
 			var(--color-gray-100),
 			color-mix(in oklab, var(--color-gray-950), var(--color-gray-900))
 		);
-		--color-surface: light-dark(var(--color-gray-50), var(--color-gray-900));
+		--color-container: light-dark(var(--color-gray-50), var(--color-gray-900));
 		--color-secondary: light-dark(
-			color-mix(in oklab, var(--color-surface), var(--color-foreground) 2%),
-			color-mix(in oklab, var(--color-surface), var(--color-foreground) 18%)
+			color-mix(in oklab, var(--color-container), var(--color-text) 2%),
+			color-mix(in oklab, var(--color-container), var(--color-text) 18%)
 		);
-		--color-foreground: light-dark(
-			var(--color-gray-900),
-			var(--color-gray-100)
-		);
-		--color-muted-foreground: light-dark(
+		--color-text: light-dark(var(--color-gray-900), var(--color-gray-100));
+		--color-text-subtle: light-dark(
 			var(--color-gray-600),
 			var(--color-gray-400)
 		);
 		--color-primary: light-dark(var(--color-blue-600), var(--color-blue-500));
 		--color-danger: light-dark(var(--color-red-600), var(--color-red-400));
 		--color-success: light-dark(var(--color-green-600), var(--color-green-400));
-		--color-border: color-mix(
-			in oklab,
-			var(--color-foreground) 10%,
-			transparent
-		);
-		--color-input: color-mix(
-			in oklab,
-			var(--color-foreground) 15%,
-			transparent
-		);
+		--color-border: color-mix(in oklab, var(--color-text) 10%, transparent);
+		--color-input: color-mix(in oklab, var(--color-text) 15%, transparent);
 
 		/* Motion */
 		--ease-spring: linear(
@@ -198,13 +187,13 @@
 
 	body {
 		min-height: 100vh;
-		background: var(--grid-pattern), var(--color-background);
+		background: var(--grid-pattern), var(--color-page);
 		background-position: center var(--header-height);
 		background-size: 6rem 6rem;
 		font-size: var(--text-sm);
 		line-height: 1.45;
 		font-family: var(--font-sans);
-		color: var(--color-foreground);
+		color: var(--color-text);
 	}
 
 	:focus-visible {
@@ -261,7 +250,7 @@
 		padding-inline: calc(var(--spacing) * 3) calc(var(--spacing) * 2.5);
 		overflow-wrap: anywhere;
 		border-radius: var(--radius-xl);
-		background: var(--color-background);
+		background: var(--color-page);
 		box-shadow: inset 0 1px 2px light-dark(rgb(29 43 68 / 9%), rgb(0 0 0 / 30%));
 		font-weight: 500;
 		font-size: var(--text-sm);
@@ -368,14 +357,14 @@
 			background:
 				linear-gradient(var(--color-primary), var(--color-primary)) 0 0 /
 				calc(14px + (100% - 28px) * var(--fill, 0)) 100% no-repeat,
-				var(--color-background);
+				var(--color-page);
 			box-shadow: inset 0 1px 2px oklch(0% 0 0deg / 16%);
 		}
 
 		&::-moz-range-track {
 			height: calc(var(--spacing) * 2.5);
 			border-radius: var(--radius-sm);
-			background: var(--color-background);
+			background: var(--color-page);
 			box-shadow: inset 0 1px 2px oklch(0% 0 0deg / 16%);
 		}
 
@@ -537,7 +526,7 @@
 		--button-3d-side: color-mix(
 			in oklab,
 			var(--button-3d-gradient-bottom),
-			var(--color-foreground) 14%
+			var(--color-text) 14%
 		);
 	}
 
@@ -578,7 +567,7 @@
 		font-weight: 600;
 		font-size: var(--text-sm);
 		line-height: 1;
-		color: var(--color-foreground);
+		color: var(--color-text);
 		text-decoration: none;
 		white-space: nowrap;
 		cursor: pointer;
@@ -607,7 +596,7 @@
 			--button-3d-gradient-bottom: color-mix(
 				in oklab,
 				var(--color-secondary),
-				var(--color-foreground) 5%
+				var(--color-text) 5%
 			);
 			--button-3d-gradient-top: var(--button-3d-gradient-bottom);
 			--button-3d-inner-shadow: 0.08;
@@ -746,7 +735,7 @@
 	.card {
 		border: 1px solid var(--color-border);
 		border-radius: var(--radius-2xl);
-		background: var(--color-surface);
+		background: var(--color-container);
 	}
 
 	/* Field */
@@ -764,7 +753,7 @@
 		padding-inline: calc(var(--spacing) * 3);
 		border: 1px solid var(--color-input);
 		border-radius: var(--radius-xl);
-		background: var(--color-surface);
+		background: var(--color-container);
 
 		&:focus-visible {
 			outline-offset: -1px;
@@ -779,7 +768,7 @@
 
 	/* Dialog */
 	dialog {
-		color: var(--color-foreground);
+		color: var(--color-text);
 
 		&::backdrop {
 			background: light-dark(rgb(29 43 68 / 26%), rgb(0 0 0 / 50%));
@@ -814,7 +803,7 @@
 			calc(50% - 64rem / 2 + var(--spacing) * 6)
 		);
 		border-bottom: 1px solid var(--grid-line);
-		background: var(--color-background);
+		background: var(--color-page);
 
 		> a {
 			display: flex;
@@ -851,7 +840,7 @@
 		font-weight: 600;
 		font-size: var(--text-xs);
 		line-height: 1;
-		color: var(--avatar-ink, var(--color-foreground));
+		color: var(--avatar-ink, var(--color-text));
 
 		&[data-label]::before {
 			content: attr(data-label);
@@ -901,7 +890,7 @@
 		padding: calc(var(--spacing) * 2);
 		box-shadow: 0 0.75rem 2rem -0.75rem
 			light-dark(rgb(29 43 68 / 20%), rgb(0 0 0 / 40%));
-		color: var(--color-foreground);
+		color: var(--color-text);
 		transform-origin: calc(100% - var(--spacing) * 4.5)
 			calc(var(--spacing) * -2);
 		transition:
@@ -945,14 +934,14 @@
 			> small {
 				align-self: start;
 				font-size: var(--text-xs);
-				color: var(--color-muted-foreground);
+				color: var(--color-text-subtle);
 
 				> b {
 					font-weight: 600;
 					font-size: var(--text-xs);
 					line-height: normal;
 					font-family: var(--font-mono);
-					color: var(--color-foreground);
+					color: var(--color-text);
 				}
 			}
 		}
@@ -970,7 +959,7 @@
 			transition: background-color 0.15s ease;
 
 			&::before {
-				background: var(--color-muted-foreground);
+				background: var(--color-text-subtle);
 			}
 
 			&:focus-visible {
@@ -1013,7 +1002,7 @@
 		font-size: var(--text-sm);
 		line-height: 1;
 		text-decoration: none;
-		color: var(--color-muted-foreground);
+		color: var(--color-text-subtle);
 
 		&:hover {
 			text-decoration: underline;
@@ -1075,7 +1064,7 @@
 				font-family: var(--font-mono);
 				letter-spacing: 0.08em;
 				text-transform: uppercase;
-				color: var(--color-muted-foreground);
+				color: var(--color-text-subtle);
 			}
 
 			&::after {
@@ -1084,7 +1073,7 @@
 				font-size: var(--text-xs);
 				line-height: normal;
 				font-family: var(--font-mono);
-				color: var(--color-muted-foreground);
+				color: var(--color-text-subtle);
 			}
 
 			> ul {
@@ -1134,7 +1123,7 @@
 				margin-top: calc(var(--spacing) * 0.5);
 				font-size: var(--text-sm);
 				line-height: calc(var(--spacing) * 4.5);
-				color: var(--color-muted-foreground);
+				color: var(--color-text-subtle);
 
 				> dt {
 					position: absolute;
@@ -1179,7 +1168,7 @@
 			width: var(--button-height);
 			padding: 0;
 			appearance: none;
-			color: var(--color-muted-foreground);
+			color: var(--color-text-subtle);
 
 			&::before {
 				position: absolute;
@@ -1202,7 +1191,7 @@
 
 			@media (hover: hover) and (pointer: fine) {
 				&:hover {
-					color: var(--color-foreground);
+					color: var(--color-text);
 				}
 			}
 		}
@@ -1211,7 +1200,7 @@
 			--led: var(--color-success);
 			--led-glow: color-mix(in oklab, var(--color-success) 70%, transparent);
 
-			color: var(--color-muted-foreground);
+			color: var(--color-text-subtle);
 
 			@media (hover: hover) and (pointer: fine) {
 				&:hover {
@@ -1258,7 +1247,7 @@
 			margin: 0;
 			padding: 0 var(--sidebar-padding);
 			border: 0;
-			background: var(--color-surface);
+			background: var(--color-container);
 			box-shadow: -1px 0 0 var(--color-border);
 			overflow-y: auto;
 			overscroll-behavior: contain;
@@ -1288,7 +1277,7 @@
 				padding-inline: var(--sidebar-padding);
 				padding-bottom: calc(var(--spacing) * 6);
 				border-bottom: 1px solid var(--color-border);
-				background: var(--grid-pattern), var(--color-surface);
+				background: var(--grid-pattern), var(--color-container);
 				background-position: center;
 				background-size: 1rem 1rem;
 
@@ -1341,7 +1330,7 @@
 				> p {
 					grid-column: 1 / -1;
 					font-size: var(--text-sm);
-					color: var(--color-muted-foreground);
+					color: var(--color-text-subtle);
 
 					> [role="status"]::before {
 						content: "Stopped";
@@ -1398,12 +1387,12 @@
 				line-height: var(--text-xl);
 
 				&::before {
-					background: var(--color-muted-foreground);
+					background: var(--color-text-subtle);
 				}
 			}
 
 			> :is(section, fieldset) > p {
-				color: var(--color-muted-foreground);
+				color: var(--color-text-subtle);
 			}
 
 			> section > :is(h3 + p, h3 + [role="switch"] + p) {
@@ -1431,7 +1420,7 @@
 
 				> [icon="user"] {
 					justify-self: center;
-					color: var(--color-muted-foreground);
+					color: var(--color-text-subtle);
 				}
 			}
 
@@ -1449,7 +1438,7 @@
 
 					> small {
 						font-weight: 400;
-						color: var(--color-muted-foreground);
+						color: var(--color-text-subtle);
 
 						&::before {
 							content: "· ";
@@ -1460,7 +1449,7 @@
 				> small {
 					align-self: start;
 					font-size: var(--text-xs);
-					color: var(--color-muted-foreground);
+					color: var(--color-text-subtle);
 				}
 			}
 
@@ -1481,7 +1470,7 @@
 
 				&:is(:hover, :focus, :placeholder-shown):not(:disabled) {
 					border-color: var(--color-input);
-					background: var(--color-surface);
+					background: var(--color-container);
 				}
 			}
 
@@ -1560,10 +1549,10 @@
 				> [type="number"] {
 					padding: 0;
 					border-radius: var(--radius-lg);
-					background: var(--color-background);
+					background: var(--color-page);
 					font-weight: 600;
 					text-align: center;
-					color: var(--color-muted-foreground);
+					color: var(--color-text-subtle);
 
 					&:disabled {
 						background: var(--color-secondary);
@@ -1572,7 +1561,7 @@
 				}
 
 				> i {
-					color: var(--color-muted-foreground);
+					color: var(--color-text-subtle);
 				}
 			}
 
@@ -1626,7 +1615,7 @@
 						font-size: var(--text-xs);
 						line-height: normal;
 						font-family: var(--font-sans);
-						color: var(--color-muted-foreground);
+						color: var(--color-text-subtle);
 					}
 
 					> input {
@@ -1726,7 +1715,7 @@
 			margin-bottom: calc(var(--spacing) * 9);
 			padding: calc(var(--spacing) * 9);
 			border-bottom: 1px solid var(--color-border);
-			background: var(--grid-pattern), var(--color-surface);
+			background: var(--grid-pattern), var(--color-container);
 			background-position: center;
 			background-size: 1rem 1rem;
 
@@ -1753,7 +1742,7 @@
 			margin-top: 0;
 			margin-inline: 0;
 			margin-bottom: calc(var(--spacing) * 6);
-			color: var(--color-muted-foreground);
+			color: var(--color-text-subtle);
 		}
 
 		.google {
@@ -1832,9 +1821,9 @@
 					top: 100%;
 					height: calc(var(--spacing) * 2);
 					background:
-						linear-gradient(135deg, var(--color-surface) 25%, transparent 25%)
+						linear-gradient(135deg, var(--color-container) 25%, transparent 25%)
 						-8px 0 / 16px 16px repeat-x,
-						linear-gradient(225deg, var(--color-surface) 25%, transparent 25%)
+						linear-gradient(225deg, var(--color-container) 25%, transparent 25%)
 						-8px 0 / 16px 16px repeat-x;
 					filter: drop-shadow(0 1px 0.5px oklch(0% 0 0deg / 14%));
 				}
@@ -1888,7 +1877,7 @@
 						color: color-mix(
 							in oklab,
 							var(--color-primary),
-							var(--color-foreground) 25%
+							var(--color-text) 25%
 						);
 						border-left-color: var(--color-primary);
 					}
@@ -1908,7 +1897,7 @@
 				font-family: var(--font-mono);
 				letter-spacing: 0.08em;
 				text-transform: uppercase;
-				color: var(--color-muted-foreground);
+				color: var(--color-text-subtle);
 			}
 
 			> strong {
@@ -1917,7 +1906,7 @@
 				font-size: var(--text-4xl);
 				line-height: 1;
 				font-family: var(--font-display);
-				color: var(--color-foreground);
+				color: var(--color-text);
 			}
 
 			> figure {
@@ -1928,7 +1917,7 @@
 				margin-bottom: 0;
 				padding: calc(var(--spacing) * 1);
 				border-radius: var(--radius-xl);
-				background: var(--color-background);
+				background: var(--color-page);
 				box-shadow: inset 0 2px 4px oklch(0% 0 0deg / 16%);
 
 				--trigger-x: calc(4px + (100% - 8px) * min(1, var(--threshold) / 150));
@@ -1991,12 +1980,12 @@
 					justify-content: space-between;
 					align-items: flex-start;
 					padding-left: calc(var(--spacing) * 2);
-					border-left-color: var(--color-muted-foreground);
+					border-left-color: var(--color-text-subtle);
 					font-weight: 500;
 					font-size: var(--text-xs);
 					line-height: calc(var(--spacing) * 4);
 					font-family: var(--font-mono);
-					color: var(--color-muted-foreground);
+					color: var(--color-text-subtle);
 					white-space: nowrap;
 					counter-reset: threshold var(--threshold);
 
@@ -2020,7 +2009,7 @@
 						margin-left: calc(var(--spacing) * -2);
 						padding-block: 0;
 						padding-inline: calc(var(--spacing) * 1);
-						background: var(--color-surface);
+						background: var(--color-container);
 						transform: translateX(-50%);
 					}
 
@@ -2050,7 +2039,7 @@
 				font-size: var(--text-xs);
 				line-height: normal;
 				font-family: var(--font-mono);
-				color: var(--color-muted-foreground);
+				color: var(--color-text-subtle);
 				background:
 					repeating-linear-gradient(
 						90deg,
@@ -2091,7 +2080,7 @@
 		:where(#add-credits > p, #payment-card > p, #auto-top-up > p) {
 			font-size: var(--text-sm);
 			line-height: calc(var(--spacing) * 4.5);
-			color: var(--color-muted-foreground);
+			color: var(--color-text-subtle);
 		}
 
 		/* Inline number */
@@ -2146,7 +2135,7 @@
 					border-color 0.15s ease;
 
 				> input {
-					color: var(--color-foreground);
+					color: var(--color-text);
 
 					&::-webkit-inner-spin-button {
 						appearance: none;
@@ -2170,7 +2159,7 @@
 					line-height: 1;
 					font-family: var(--font-sans);
 					letter-spacing: 0.04em;
-					color: var(--color-muted-foreground);
+					color: var(--color-text-subtle);
 				}
 
 				&:hover {
@@ -2213,7 +2202,7 @@
 				font-size: var(--text-xs);
 				line-height: normal;
 				font-family: var(--font-mono);
-				color: var(--color-muted-foreground);
+				color: var(--color-text-subtle);
 
 				&::before {
 					content: "";
@@ -2251,7 +2240,7 @@
 				font-size: var(--text-xs);
 				line-height: normal;
 				font-family: var(--font-mono);
-				color: var(--color-muted-foreground);
+				color: var(--color-text-subtle);
 			}
 
 			/* Consent notice */
@@ -2292,7 +2281,7 @@
 					line-height: calc(var(--spacing) * 4);
 					font-family: var(--font-sans);
 					text-align: right;
-					color: var(--color-muted-foreground);
+					color: var(--color-text-subtle);
 					opacity: var(--below-trigger);
 				}
 			}
@@ -2312,7 +2301,7 @@
 			> fieldset > p {
 				font-size: var(--text-base);
 				line-height: calc(var(--spacing) * 11.5);
-				color: var(--color-foreground);
+				color: var(--color-text);
 				transition: opacity 0.2s ease;
 
 				label {
@@ -2323,7 +2312,7 @@
 					margin-block: 0;
 					margin-inline: calc(var(--spacing) * 0.5);
 					border-radius: var(--radius-lg);
-					background: var(--color-surface);
+					background: var(--color-container);
 					border-bottom: 1.5px dashed
 						color-mix(in oklab, var(--color-primary) 45%, transparent);
 					font-weight: 600;
@@ -2333,7 +2322,7 @@
 					color: color-mix(
 						in oklab,
 						var(--color-primary),
-						var(--color-foreground) 25%
+						var(--color-text) 25%
 					);
 					cursor: text;
 					transition:
@@ -2382,7 +2371,7 @@
 							font-size: var(--text-base);
 							line-height: normal;
 							font-family: var(--font-sans);
-							color: var(--color-muted-foreground);
+							color: var(--color-text-subtle);
 						}
 					}
 				}
@@ -2522,7 +2511,7 @@
 						display: block;
 						margin-top: calc(var(--spacing) * 0.5);
 						font-size: var(--text-sm);
-						color: var(--color-muted-foreground);
+						color: var(--color-text-subtle);
 					}
 
 					> button {
@@ -2578,7 +2567,7 @@
 					font-size: var(--text-sm);
 					line-height: normal;
 					font-family: var(--font-mono);
-					color: var(--color-foreground);
+					color: var(--color-text);
 				}
 			}
 
@@ -2588,7 +2577,7 @@
 				font-size: var(--text-xs);
 				line-height: normal;
 				font-family: var(--font-mono);
-				color: var(--color-muted-foreground);
+				color: var(--color-text-subtle);
 			}
 
 			tr:last-child > * {
@@ -2640,7 +2629,7 @@
 					}
 
 					&[icon="openai"] {
-						color: var(--color-foreground);
+						color: var(--color-text);
 					}
 				}
 
@@ -2665,7 +2654,7 @@
 						white-space: nowrap;
 						font-size: var(--text-sm);
 						line-height: calc(var(--spacing) * 4.5);
-						color: var(--color-muted-foreground);
+						color: var(--color-text-subtle);
 					}
 				}
 
@@ -2717,7 +2706,7 @@
 					> p {
 						margin: 0 auto 0 0;
 						font-size: var(--text-sm);
-						color: var(--color-muted-foreground);
+						color: var(--color-text-subtle);
 					}
 				}
 
@@ -2766,7 +2755,7 @@
 							padding-bottom: 0;
 							font-size: var(--text-sm);
 							line-height: calc(var(--spacing) * 5);
-							color: var(--color-muted-foreground);
+							color: var(--color-text-subtle);
 
 							&::before {
 								content: counter(guide-step);
@@ -2778,13 +2767,13 @@
 								width: calc(var(--spacing) * 6);
 								height: calc(var(--spacing) * 6);
 								border-radius: 50%;
-								background: var(--color-surface);
+								background: var(--color-container);
 								box-shadow: inset 0 0 0 1.5px var(--color-border);
 								font-weight: 600;
 								font-size: var(--text-xs);
 								line-height: 1;
 								font-family: var(--font-mono);
-								color: var(--color-muted-foreground);
+								color: var(--color-text-subtle);
 							}
 
 							&:not(:last-child)::after {
@@ -2802,7 +2791,7 @@
 
 							> label {
 								display: block;
-								color: var(--color-muted-foreground);
+								color: var(--color-text-subtle);
 
 								> textarea {
 									display: block;
@@ -2824,7 +2813,7 @@
 					&:has(textarea:is(:focus, :not(:placeholder-shown)))
 						> ol
 						> li:nth-child(3) {
-						color: var(--color-foreground);
+						color: var(--color-text);
 
 						&::before {
 							background: var(--color-primary);
@@ -2838,7 +2827,7 @@
 					&:has(textarea:is(:focus, :not(:placeholder-shown)))
 						> ol
 						> li:nth-child(-n + 2) {
-						color: var(--color-foreground);
+						color: var(--color-text);
 
 						&::before {
 							background: color-mix(
@@ -2849,7 +2838,7 @@
 							color: color-mix(
 								in oklab,
 								var(--color-primary),
-								var(--color-foreground) 25%
+								var(--color-text) 25%
 							);
 							box-shadow: inset 0 0 0 1.5px var(--color-primary);
 						}
@@ -2936,7 +2925,7 @@
 						font-family: var(--font-sans);
 						letter-spacing: 0.08em;
 						text-transform: uppercase;
-						color: var(--color-muted-foreground);
+						color: var(--color-text-subtle);
 					}
 				}
 
@@ -2946,16 +2935,16 @@
 					width: calc(var(--spacing) * 9);
 					height: calc(var(--spacing) * 9);
 					border-radius: 50%;
-					color: var(--color-muted-foreground);
+					color: var(--color-text-subtle);
 					transition: background-color 0.15s ease;
 
 					&[href]:hover {
-						background: var(--color-surface);
-						color: var(--color-foreground);
+						background: var(--color-container);
+						color: var(--color-text);
 					}
 
 					&:not([href]) {
-						color: var(--color-muted-foreground);
+						color: var(--color-text-subtle);
 					}
 
 					&:focus-visible {
@@ -2999,7 +2988,7 @@
 			padding: calc(var(--spacing) * 1);
 			border: 0;
 			border-radius: var(--radius-xl);
-			background: var(--color-surface);
+			background: var(--color-container);
 			box-shadow: inset 0 1px 2px oklch(0% 0 0deg / 9%);
 
 			> a {
@@ -3012,7 +3001,7 @@
 				border-radius: var(--radius-lg);
 				font-size: var(--text-sm);
 				font-weight: 500;
-				color: var(--color-muted-foreground);
+				color: var(--color-text-subtle);
 				text-decoration: none;
 				cursor: pointer;
 				transition:
@@ -3021,12 +3010,12 @@
 					box-shadow 0.15s ease;
 
 				&:hover {
-					color: var(--color-foreground);
+					color: var(--color-text);
 				}
 
 				&[aria-current] {
-					background: var(--color-surface);
-					color: var(--color-foreground);
+					background: var(--color-container);
+					color: var(--color-text);
 					box-shadow:
 						inset 0 0 0 1px var(--color-input),
 						0 2px 0 var(--color-input);
@@ -3050,7 +3039,7 @@
 			margin-bottom: calc(var(--spacing) * 7);
 			text-align: center;
 			font-size: var(--text-base);
-			color: var(--color-muted-foreground);
+			color: var(--color-text-subtle);
 
 			strong {
 				margin-right: calc(var(--spacing) * 1);
@@ -3058,7 +3047,7 @@
 				font-size: var(--text-4xl);
 				line-height: 1;
 				font-family: var(--font-display);
-				color: var(--color-foreground);
+				color: var(--color-text);
 			}
 		}
 
@@ -3085,7 +3074,7 @@
 				font-size: var(--text-xs);
 				line-height: 1;
 				font-family: var(--font-mono);
-				color: var(--color-muted-foreground);
+				color: var(--color-text-subtle);
 
 				/* Labels on gridlines */
 				> li {
@@ -3129,7 +3118,7 @@
 				font-size: var(--text-xs);
 				line-height: normal;
 				font-family: var(--font-mono);
-				color: var(--color-muted-foreground);
+				color: var(--color-text-subtle);
 				white-space: nowrap;
 			}
 
@@ -3222,7 +3211,7 @@
 					padding-top: calc(var(--spacing) * 6.5);
 					padding-bottom: calc(var(--spacing) * 2);
 					border-radius: var(--radius-xl);
-					background: var(--color-surface);
+					background: var(--color-container);
 					box-shadow:
 						0 0 0 1px var(--color-border),
 						0 8px 16px -8px oklch(0% 0 0deg / 25%);
@@ -3230,7 +3219,7 @@
 					font-size: var(--text-base);
 					line-height: calc(var(--spacing) * 5);
 					font-family: var(--font-sans);
-					color: var(--color-foreground);
+					color: var(--color-text);
 				}
 
 				&::before {
@@ -3241,7 +3230,7 @@
 					font-size: var(--text-xs);
 					line-height: calc(var(--spacing) * 4);
 					font-family: var(--font-sans);
-					color: var(--color-muted-foreground);
+					color: var(--color-text-subtle);
 				}
 
 				/* Tooltip triggers */
@@ -3316,7 +3305,7 @@
 			list-style: none;
 			font-size: var(--text-sm);
 			font-weight: 500;
-			color: var(--color-muted-foreground);
+			color: var(--color-text-subtle);
 
 			> li {
 				display: flex;
@@ -3336,7 +3325,7 @@
 					font-size: var(--text-xs);
 					line-height: normal;
 					font-family: var(--font-mono);
-					color: var(--color-muted-foreground);
+					color: var(--color-text-subtle);
 				}
 			}
 		}
