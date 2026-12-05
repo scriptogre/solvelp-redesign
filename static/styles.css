@@ -532,19 +532,19 @@
 			color-scheme: light;
 		}
 
-		&.primary {
+		&:is(.primary, .danger) {
 			--button-3d-gradient-top: light-dark(
-				var(--color-primary),
-				color-mix(in oklab, var(--color-primary), #fff 13%)
+				var(--button-3d-color),
+				color-mix(in oklab, var(--button-3d-color), #fff 13%)
 			);
-			--button-3d-gradient-bottom: var(--color-primary);
+			--button-3d-gradient-bottom: var(--button-3d-color);
 			--button-3d-side: light-dark(
-				color-mix(in oklab, var(--color-primary), #000 30%),
-				color-mix(in oklab, var(--color-primary), #fff 5%)
+				color-mix(in oklab, var(--button-3d-color), #000 30%),
+				color-mix(in oklab, var(--button-3d-color), #fff 5%)
 			);
 			--button-3d-border: light-dark(
 				transparent,
-				color-mix(in oklab, var(--color-primary), #fff 45%)
+				color-mix(in oklab, var(--button-3d-color), #fff 45%)
 			);
 
 			color: #fff;
@@ -553,7 +553,7 @@
 				&:hover {
 					--button-3d-gradient-bottom: color-mix(
 						in oklab,
-						var(--color-primary),
+						var(--button-3d-color),
 						light-dark(#000, #fff) 13%
 					);
 					--button-3d-gradient-top: light-dark(
@@ -562,7 +562,7 @@
 					);
 					--button-3d-border: light-dark(
 						transparent,
-						color-mix(in oklab, var(--color-primary), #fff 70%)
+						color-mix(in oklab, var(--button-3d-color), #fff 70%)
 					);
 				}
 			}
@@ -570,15 +570,19 @@
 			&:active {
 				--button-3d-gradient-top: color-mix(
 					in oklab,
-					var(--color-primary),
+					var(--button-3d-color),
 					light-dark(#000, #fff) 13%
 				);
 				--button-3d-gradient-bottom: color-mix(
 					in oklab,
-					var(--color-primary),
+					var(--button-3d-color),
 					light-dark(#000, #fff) 13%
 				);
 			}
+		}
+
+		&.primary {
+			--button-3d-color: var(--color-primary);
 		}
 
 		&:is(
@@ -608,52 +612,7 @@
 		}
 
 		&.danger {
-			--button-3d-gradient-top: light-dark(
-				var(--color-red-600),
-				color-mix(in oklab, var(--color-red-600), #fff 13%)
-			);
-			--button-3d-gradient-bottom: var(--color-red-600);
-			--button-3d-side: light-dark(
-				color-mix(in oklab, var(--color-red-600), #000 30%),
-				color-mix(in oklab, var(--color-red-600), #fff 5%)
-			);
-			--button-3d-border: light-dark(
-				transparent,
-				color-mix(in oklab, var(--color-red-600), #fff 45%)
-			);
-
-			color: #fff;
-
-			@media (hover: hover) and (pointer: fine) {
-				&:hover {
-					--button-3d-gradient-bottom: color-mix(
-						in oklab,
-						var(--color-red-600),
-						light-dark(#000, #fff) 13%
-					);
-					--button-3d-gradient-top: light-dark(
-						var(--button-3d-gradient-bottom),
-						color-mix(in oklab, var(--button-3d-gradient-bottom), #fff 13%)
-					);
-					--button-3d-border: light-dark(
-						transparent,
-						color-mix(in oklab, var(--color-red-600), #fff 70%)
-					);
-				}
-			}
-
-			&:active {
-				--button-3d-gradient-top: color-mix(
-					in oklab,
-					var(--color-red-600),
-					light-dark(#000, #fff) 13%
-				);
-				--button-3d-gradient-bottom: color-mix(
-					in oklab,
-					var(--color-red-600),
-					light-dark(#000, #fff) 13%
-				);
-			}
+			--button-3d-color: var(--color-red-600);
 
 			/* Icon-only buttons keep a text face, tinted red on hover */
 			&:is(button:empty, label[aria-label]) {
