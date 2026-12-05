@@ -1316,7 +1316,7 @@
 			}
 
 			:is(li, form) {
-				--button-height: 32px;
+				--button-height: calc(var(--spacing) * 8);
 
 				display: grid;
 				grid-template-columns: calc(var(--spacing) * 9) 1fr var(--button-height);
