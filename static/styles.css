@@ -82,7 +82,7 @@
 		--radius-2xl: 1rem;
 		--radius-full: 9999px;
 
-		/* Palette */
+		/* Colors */
 		--color-gray-50: oklch(98.5% 0 0deg);
 		--color-gray-100: oklch(96.7% 0.001 286.375deg);
 		--color-gray-200: oklch(92% 0.004 286.32deg);
@@ -93,19 +93,22 @@
 		--color-gray-800: oklch(27.4% 0.006 286.033deg);
 		--color-gray-900: oklch(21% 0.006 285.885deg);
 		--color-gray-950: oklch(14.1% 0.005 285.823deg);
+
 		--color-blue-100: oklch(93.2% 0.032 255.585deg);
 		--color-blue-500: oklch(62.3% 0.214 259.815deg);
 		--color-blue-600: oklch(54.6% 0.245 262.881deg);
 		--color-blue-700: oklch(48.8% 0.243 264.376deg);
 		--color-blue-900: oklch(37.9% 0.146 265.522deg);
+
 		--color-red-100: oklch(93.6% 0.032 17.717deg);
 		--color-red-400: oklch(70.4% 0.191 22.216deg);
 		--color-red-600: oklch(57.7% 0.245 27.325deg);
 		--color-red-900: oklch(39.6% 0.141 25.723deg);
+
 		--color-green-400: oklch(79.2% 0.209 151.711deg);
 		--color-green-600: oklch(62.7% 0.194 149.214deg);
 
-		/* Colors */
+		/* Semantic Colors */
 		--color-background: light-dark(
 			var(--color-gray-100),
 			color-mix(in oklab, var(--color-gray-950), var(--color-gray-900))
@@ -123,30 +126,8 @@
 		--color-primary: light-dark(var(--color-blue-600), var(--color-blue-500));
 		--color-danger: light-dark(var(--color-red-600), var(--color-red-400));
 		--color-success: light-dark(var(--color-green-600), var(--color-green-400));
-
-		/* Borders */
 		--color-border: light-dark(var(--color-gray-200), oklch(100% 0 0deg / 10%));
 		--color-input: light-dark(var(--color-gray-300), oklch(100% 0 0deg / 15%));
-
-		/* Grid lines */
-		--grid-pattern:
-			linear-gradient(
-				light-dark(
-						color-mix(in oklab, var(--color-border) 50%, transparent),
-						color-mix(in oklab, var(--color-border) 20%, transparent)
-					)
-					1px,
-				transparent 1px
-			),
-			linear-gradient(
-				90deg,
-				light-dark(
-						color-mix(in oklab, var(--color-border) 50%, transparent),
-						color-mix(in oklab, var(--color-border) 20%, transparent)
-					)
-					1px,
-				transparent 1px
-			);
 
 		/* Motion */
 		--ease-spring: linear(
@@ -972,6 +953,26 @@
 	:root {
 		--header-height: calc(var(--spacing) * 15);
 		--button-height: calc(var(--spacing) * 10);
+
+		/* Grid lines */
+		--grid-pattern:
+			linear-gradient(
+				light-dark(
+						color-mix(in oklab, var(--color-border) 50%, transparent),
+						color-mix(in oklab, var(--color-border) 20%, transparent)
+					)
+					1px,
+				transparent 1px
+			),
+			linear-gradient(
+				90deg,
+				light-dark(
+						color-mix(in oklab, var(--color-border) 50%, transparent),
+						color-mix(in oklab, var(--color-border) 20%, transparent)
+					)
+					1px,
+				transparent 1px
+			);
 
 		@media (width <= 640px) {
 			--header-height: calc(var(--spacing) * 14);
