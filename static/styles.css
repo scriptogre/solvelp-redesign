@@ -486,15 +486,6 @@
     box-shadow: var(--shadow-lg);
   }
 
-  /* Plate */
-  :is(#signin header, .sidebar > header) {
-    border-bottom: 1px solid var(--color-border);
-    background:
-      linear-gradient(var(--color-border-subtle) 1px, transparent 1px) center / 1rem 1rem,
-      linear-gradient(90deg, var(--color-border-subtle) 1px, transparent 1px) center / 1rem 1rem,
-      var(--color-surface);
-  }
-
   /* Site header */
   body > header {
     position: sticky;
@@ -953,6 +944,11 @@
         align-items: center;
         margin: 0 calc(-1 * var(--pad));
         padding: calc(var(--spacing) * 4) var(--pad) calc(var(--spacing) * 6);
+        border-bottom: 1px solid var(--color-border);
+        background:
+          linear-gradient(var(--color-border-subtle) 1px, transparent 1px) center / 1rem 1rem,
+          linear-gradient(90deg, var(--color-border-subtle) 1px, transparent 1px) center / 1rem 1rem,
+          var(--color-surface);
 
         > button[command="close"] {
           grid-area: 1 / 2;
@@ -1367,6 +1363,11 @@
     header {
       margin: 0 calc(var(--spacing) * -9) calc(var(--spacing) * 9);
       padding: calc(var(--spacing) * 9);
+      border-bottom: 1px solid var(--color-border);
+      background:
+        linear-gradient(var(--color-border-subtle) 1px, transparent 1px) center / 1rem 1rem,
+        linear-gradient(90deg, var(--color-border-subtle) 1px, transparent 1px) center / 1rem 1rem,
+        var(--color-surface);
 
       > img {
         display: block;
