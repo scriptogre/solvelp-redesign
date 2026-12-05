@@ -10,11 +10,11 @@
 
     @media (prefers-color-scheme: dark) {
       rect {
-        fill: color-mix(in oklab, oklch(62.3% 0.214 259.815) 12%, oklch(21% 0.006 285.885));
+        fill: color-mix(in oklab, oklch(70.7% 0.165 254.624) 12%, oklch(21% 0.006 285.885));
       }
 
       rect, path {
-        stroke: oklch(62.3% 0.214 259.815); /* --color-primary (blue-500) */
+        stroke: oklch(70.7% 0.165 254.624); /* blue-400 */
       }
     }
   </style>
