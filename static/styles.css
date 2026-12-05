@@ -1147,7 +1147,7 @@
 
 		/* Power */
 		[icon="power"] {
-			--led: var(--color-input);
+			--led: var(--color-text-subtle);
 			--icon-size: 1rem;
 
 			position: relative;
@@ -1205,7 +1205,7 @@
 		@keyframes restart {
 			0%,
 			30% {
-				background: var(--color-input);
+				background: var(--color-text-subtle);
 				box-shadow: none;
 			}
 
