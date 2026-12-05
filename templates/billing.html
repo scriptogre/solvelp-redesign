@@ -139,10 +139,10 @@
         <small class="off">Not connected</small>
       </div>
       <footer>
-        <label icon="rotate-cw" aria-label="Replace {{ sub.name }} sign-in">
+        <label class="ghost" icon="rotate-cw" aria-label="Replace {{ sub.name }} sign-in">
           <input type="radio" name="panel" value="guide" hidden>
         </label>
-        <label class="danger" icon="trash-2" aria-label="Disconnect {{ sub.name }}">
+        <label class="danger ghost" icon="trash-2" aria-label="Disconnect {{ sub.name }}">
           <input type="radio" name="panel" value="disconnect" hidden>
         </label>
       </footer>
@@ -153,7 +153,7 @@
 
       <aside class="disconnect">
         <p>Disconnect {{ sub.name }}?</p>
-        <button type="reset">Cancel</button>
+        <button class="ghost" type="reset">Cancel</button>
         <button
           class="danger"
           type="button"
@@ -179,7 +179,7 @@
           </li>
         </ol>
         <footer>
-          <button type="reset">Cancel</button>
+          <button class="ghost" type="reset">Cancel</button>
           <button
             class="primary"
             type="button"

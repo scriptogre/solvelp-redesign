@@ -585,32 +585,6 @@
 			--button-3d-color: var(--color-primary);
 		}
 
-		&:is(
-			button:empty:not([icon="rotate-cw"]),
-			label[aria-label],
-			[type="reset"],
-			summary,
-			[formnovalidate]
-		) {
-			--button-3d-depth: 0px;
-			--button-3d-gradient-top: transparent;
-			--button-3d-gradient-bottom: transparent;
-
-			box-shadow: none;
-
-			@media (hover: hover) and (pointer: fine) {
-				&:hover {
-					--button-3d-gradient-top: var(--color-secondary);
-					--button-3d-gradient-bottom: var(--color-secondary);
-				}
-			}
-
-			&:active {
-				--button-3d-gradient-top: var(--color-secondary);
-				--button-3d-gradient-bottom: var(--color-secondary);
-			}
-		}
-
 		&.danger {
 			--button-3d-color: var(--color-red-600);
 
@@ -645,6 +619,26 @@
 						transparent
 					);
 				}
+			}
+		}
+
+		&.ghost {
+			--button-3d-depth: 0px;
+			--button-3d-gradient-top: transparent;
+			--button-3d-gradient-bottom: transparent;
+
+			box-shadow: none;
+
+			@media (hover: hover) and (pointer: fine) {
+				&:hover {
+					--button-3d-gradient-top: var(--color-secondary);
+					--button-3d-gradient-bottom: var(--color-secondary);
+				}
+			}
+
+			&:active {
+				--button-3d-gradient-top: var(--color-secondary);
+				--button-3d-gradient-bottom: var(--color-secondary);
 			}
 		}
 
