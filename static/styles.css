@@ -2605,9 +2605,6 @@
 							border-radius: var(--radius-sm);
 							background: rgb(255 255 255 / 72%);
 							box-shadow: inset 0 0 0 1px rgb(255 255 255 / 40%);
-						}
-
-						&::before {
 							align-self: start;
 						}
 
@@ -2821,8 +2818,19 @@
 						display: none;
 					}
 
+					/* Disconnect confirmation */
 					> aside.disconnect {
 						display: none;
+						grid-column: 1 / -1;
+						align-items: center;
+						gap: calc(var(--spacing) * 2);
+						margin-top: calc(var(--spacing) * 3);
+
+						> p {
+							margin: 0 auto 0 0;
+							font-size: var(--text-sm);
+							color: var(--color-muted-foreground);
+						}
 					}
 
 					:checked + &:has([value="disconnect"]:checked) > aside.disconnect {
@@ -2844,20 +2852,6 @@
 						display: flex;
 						align-items: center;
 						gap: calc(var(--spacing) * 2);
-					}
-
-					/* Disconnect confirmation (not the global .confirm) */
-					> aside.disconnect {
-						grid-column: 1 / -1;
-						align-items: center;
-						gap: calc(var(--spacing) * 2);
-						margin-top: calc(var(--spacing) * 3);
-
-						> p {
-							margin: 0 auto 0 0;
-							font-size: var(--text-sm);
-							color: var(--color-muted-foreground);
-						}
 					}
 
 					/* Connection guide */
@@ -3424,6 +3418,8 @@
 
 					/* Tooltips on keyboard focus and on hover-capable devices; on touch, a tap opens the period */
 					&:focus-visible {
+						outline: 2px solid var(--color-primary);
+
 						&::before,
 						&::after {
 							opacity: 1;
@@ -3443,10 +3439,6 @@
 								filter: brightness(1.06);
 							}
 						}
-					}
-
-					&:focus-visible {
-						outline: 2px solid var(--color-primary);
 					}
 
 					@media (prefers-reduced-motion: reduce) {
