@@ -705,7 +705,7 @@
 			}
 		}
 
-		&:disabled {
+		&:is(:disabled, [inert]) {
 			--button-3d-depth: 0px;
 
 			opacity: 0.45;
@@ -1135,14 +1135,6 @@
 					padding-left: calc(var(--spacing) * 3);
 				}
 			}
-		}
-
-		/* Powered-off controls */
-		li:has(> [icon="power"]:not(:checked)) :is([icon="rotate-cw"], a.primary) {
-			--button-3d-depth: 0px;
-
-			opacity: 0.45;
-			pointer-events: none;
 		}
 
 		/* Power */
