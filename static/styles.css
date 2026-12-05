@@ -489,7 +489,6 @@
 		font-weight: 600;
 		font-size: var(--text-sm);
 		line-height: 1;
-		font-family: var(--font-sans);
 		color: var(--color-foreground);
 		text-decoration: none;
 		white-space: nowrap;
@@ -693,7 +692,6 @@
 		justify-content: space-between;
 		gap: calc(var(--spacing) * 4);
 		height: var(--header-height);
-		padding-block: 0;
 		padding-inline: max(
 			calc(var(--spacing) * 6),
 			calc(50% - 64rem / 2 + var(--spacing) * 6)
@@ -711,7 +709,6 @@
 			gap: calc(var(--spacing) * 2.5);
 			align-self: stretch;
 			margin-left: calc(var(--spacing) * 1.5 * -1);
-			padding-block: 0;
 			padding-inline: calc(var(--spacing) * 1.5);
 			font-weight: 600;
 			font-size: var(--text-base);
@@ -723,7 +720,6 @@
 		}
 
 		@media (width <= 640px) {
-			padding-block: 0;
 			padding-inline: calc(var(--spacing) * 4);
 		}
 	}
@@ -742,7 +738,6 @@
 		font-weight: 600;
 		font-size: var(--text-xs);
 		line-height: 1;
-		font-family: var(--font-sans);
 		color: var(--avatar-ink, var(--color-foreground));
 
 		&[data-label]::before {
@@ -854,7 +849,6 @@
 			align-items: center;
 			gap: calc(var(--spacing) * 3);
 			min-height: calc(var(--spacing) * 11);
-			padding-block: 0;
 			padding-inline: calc(var(--spacing) * 3);
 			border-radius: var(--radius-lg);
 			font-weight: 500;
@@ -905,7 +899,6 @@
 		font-weight: 600;
 		font-size: var(--text-sm);
 		line-height: 1;
-		font-family: var(--font-sans);
 		text-decoration: none;
 		color: var(--color-muted-foreground);
 
@@ -1011,7 +1004,6 @@
 			align-items: center;
 			column-gap: calc(var(--spacing) * 2);
 			min-height: calc(var(--spacing) * 19);
-			padding-block: 0;
 			padding-inline: calc(var(--spacing) * 3.5);
 			border: 1px solid var(--color-border);
 			border-radius: var(--radius-xl);
@@ -1025,7 +1017,6 @@
 			> :is(h3, dl) {
 				grid-column: 3;
 				margin: 0;
-				padding-block: 0;
 				padding-inline: calc(var(--spacing) * 3.5) calc(var(--spacing) * 2);
 				overflow: hidden;
 				white-space: nowrap;
@@ -1037,7 +1028,6 @@
 				font-weight: 600;
 				font-size: var(--text-base);
 				line-height: calc(var(--spacing) * 5.5);
-				font-family: var(--font-sans);
 			}
 
 			> dl {
@@ -1066,7 +1056,6 @@
 			}
 
 			@media (width <= 640px) {
-				padding-block: 0;
 				padding-inline: calc(var(--spacing) * 2.5);
 
 				> :is(h3, dl) {
@@ -1214,7 +1203,6 @@
 					justify-self: start;
 					max-width: 100%;
 					margin: 0 0 0 calc(var(--spacing) * 1.5 * -1);
-					padding-block: 0;
 					padding-inline: calc(var(--spacing) * 1.5);
 					overflow: hidden;
 					border-radius: var(--radius-lg);
@@ -1312,7 +1300,6 @@
 				font-weight: 600;
 				font-size: var(--text-base);
 				line-height: var(--text-xl);
-				font-family: var(--font-sans);
 
 				&::before {
 					background: var(--color-muted-foreground);
@@ -2375,7 +2362,6 @@
 						display: inline-flex;
 						align-items: baseline;
 						height: calc(var(--spacing) * 8.5);
-						padding-block: 0;
 						padding-inline: calc(var(--spacing) * 2);
 						margin-block: 0;
 						margin-inline: calc(var(--spacing) * 0.5);
@@ -3137,7 +3123,6 @@
 					align-items: center;
 					gap: calc(var(--spacing) * 2);
 					height: calc(var(--spacing) * 8);
-					padding-block: 0;
 					padding-inline: calc(var(--spacing) * 3);
 					border-radius: var(--radius-lg);
 					font-size: var(--text-sm);
@@ -3168,7 +3153,6 @@
 					}
 
 					@media (width <= 640px) {
-						padding-block: 0;
 						padding-inline: calc(var(--spacing) * 2);
 					}
 				}
@@ -3491,7 +3475,6 @@
 					font-weight: 600;
 					font-size: var(--text-base);
 					line-height: calc(var(--spacing) * 5);
-					font-family: var(--font-sans);
 				}
 
 				> ol {
