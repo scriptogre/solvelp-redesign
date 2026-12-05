@@ -105,7 +105,7 @@
       linear-gradient(light-dark(color-mix(in oklab, var(--color-border) 50%, transparent), color-mix(in oklab, var(--color-border) 20%, transparent)) 1px, transparent 1px),
       linear-gradient(90deg, light-dark(color-mix(in oklab, var(--color-border) 50%, transparent), color-mix(in oklab, var(--color-border) 20%, transparent)) 1px, transparent 1px);
 
-    --shadow-inset: inset 0 1px 2px light-dark(rgb(29 43 68 / 0.09), rgb(0 0 0 / 0.3));
+    --inset-shadow-xs: inset 0 1px 2px light-dark(rgb(29 43 68 / 0.09), rgb(0 0 0 / 0.3));
     --shadow-lg: 0 0.75rem 2rem -0.75rem light-dark(rgb(29 43 68 / 0.2), rgb(0 0 0 / 0.4));
 
     --ease-spring: linear(0, 0.4 10%, 0.78 22%, 0.97 34%, 1.03 46%, 1.01 62%, 1);
@@ -221,7 +221,7 @@
     overflow-wrap: anywhere;
     border-radius: var(--radius-xl);
     background: var(--color-background);
-    box-shadow: var(--shadow-inset);
+    box-shadow: var(--inset-shadow-xs);
     font: 500 var(--text-sm)/var(--text-xl) var(--font-mono);
     cursor: copy;
 
@@ -257,7 +257,7 @@
     border: 0;
     border-radius: 0.5em;
     background: var(--color-secondary);
-    box-shadow: var(--shadow-inset);
+    box-shadow: var(--inset-shadow-xs);
     font-size: var(--text-xl);
     appearance: none;
     cursor: pointer;
