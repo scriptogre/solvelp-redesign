@@ -39,12 +39,15 @@
   :root {
     color-scheme: light dark;
 
+    /* Fonts */
     --font-sans: "Figtree", system-ui, -apple-system, "Segoe UI", sans-serif;
     --font-mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
     --font-display: "Fredoka", ui-rounded, "SF Pro Rounded", system-ui, sans-serif;
 
+    /* Spacing */
     --spacing: 0.25rem;
 
+    /* Text */
     --text-xs: 0.75rem;
     --text-sm: 0.875rem;
     --text-base: 1rem;
@@ -53,12 +56,14 @@
     --text-3xl: 1.875rem;
     --text-4xl: 2.25rem;
 
+    /* Radius */
     --radius-sm: 0.25rem;
     --radius-lg: 0.5rem;
     --radius-xl: 0.75rem;
     --radius-2xl: 1rem;
     --radius-full: 9999px;
 
+    /* Palette */
     --color-gray-50: oklch(98.5% 0 0);
     --color-gray-100: oklch(96.7% 0.001 286.375);
     --color-gray-200: oklch(92% 0.004 286.32);
@@ -84,6 +89,7 @@
     --color-green-400: oklch(79.2% 0.209 151.711);
     --color-green-600: oklch(62.7% 0.194 149.214);
 
+    /* Colors */
     --color-background: light-dark(
       var(--color-gray-100),
       color-mix(in oklab, var(--color-gray-950), var(--color-gray-900))
@@ -95,19 +101,22 @@
     --color-faint-foreground: light-dark(var(--color-gray-400), var(--color-gray-500));
     --color-primary: light-dark(var(--color-blue-600), var(--color-blue-500));
     --color-danger: light-dark(var(--color-red-600), var(--color-red-400));
-    /* Dark borders are translucent white, so one line reads on any surface */
-    --color-border: light-dark(var(--color-gray-200), oklch(100% 0 0 / 10%));
-    --color-input: light-dark(var(--color-gray-300), oklch(100% 0 0 / 15%));
     --color-success: light-dark(var(--color-green-600), var(--color-green-400));
 
-    /* Lines only: each use sets its own background color, size and position */
+    /* Borders: dark ones are translucent white, so one line reads on any surface */
+    --color-border: light-dark(var(--color-gray-200), oklch(100% 0 0 / 10%));
+    --color-input: light-dark(var(--color-gray-300), oklch(100% 0 0 / 15%));
+
+    /* Grid lines: each use sets its own background color, size and position */
     --grid-pattern:
       linear-gradient(light-dark(color-mix(in oklab, var(--color-border) 50%, transparent), color-mix(in oklab, var(--color-border) 20%, transparent)) 1px, transparent 1px),
       linear-gradient(90deg, light-dark(color-mix(in oklab, var(--color-border) 50%, transparent), color-mix(in oklab, var(--color-border) 20%, transparent)) 1px, transparent 1px);
 
+    /* Shadows */
     --inset-shadow-xs: inset 0 1px 2px light-dark(rgb(29 43 68 / 0.09), rgb(0 0 0 / 0.3));
     --shadow-lg: 0 0.75rem 2rem -0.75rem light-dark(rgb(29 43 68 / 0.2), rgb(0 0 0 / 0.4));
 
+    /* Motion */
     --ease-spring: linear(0, 0.4 10%, 0.78 22%, 0.97 34%, 1.03 46%, 1.01 62%, 1);
     --duration-press: 60ms;
     --duration-release: 240ms;
