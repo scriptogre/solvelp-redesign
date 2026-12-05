@@ -2684,11 +2684,6 @@
 					}
 				}
 
-				&:has(> [name="connected"]:checked):has([value="disconnect"]:checked)
-					> aside.disconnect {
-					display: flex;
-				}
-
 				&:has([value="guide"]:checked) {
 					> footer,
 					> label {
@@ -2696,9 +2691,14 @@
 					}
 				}
 
-				&:has(> [name="connected"]:checked):has([value="disconnect"]:checked)
+				&:has(> [name="connected"]:checked):has([value="disconnect"]:checked) {
+					> aside.disconnect {
+						display: flex;
+					}
+
 					> footer {
-					display: none;
+						display: none;
+					}
 				}
 
 				> footer {
