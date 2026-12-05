@@ -660,6 +660,34 @@
 		background: var(--color-surface);
 	}
 
+	/* Field */
+	:where(
+		input:not(
+			[type="checkbox"],
+			[type="radio"],
+			[type="range"],
+			[role="switch"]
+		),
+		textarea
+	) {
+		height: var(--button-height);
+		padding-block: 0;
+		padding-inline: calc(var(--spacing) * 3);
+		border: 1px solid var(--color-input);
+		border-radius: var(--radius-xl);
+		background: var(--color-surface);
+
+		&:focus-visible {
+			outline-offset: -1px;
+		}
+	}
+
+	textarea {
+		height: auto;
+		padding-block: calc(var(--spacing) * 2.5);
+		resize: vertical;
+	}
+
 	/* Dialog */
 	dialog {
 		color: var(--color-foreground);
@@ -1371,11 +1399,7 @@
 
 			form > input {
 				min-width: 0;
-				height: var(--button-height);
-				padding-block: 0;
-				padding-inline: calc(var(--spacing) * 3);
-				border: 1px solid transparent;
-				border-radius: var(--radius-xl);
+				border-color: transparent;
 				background: transparent;
 				font-weight: 500;
 				font-size: var(--text-sm);
@@ -1391,10 +1415,6 @@
 				&:is(:hover, :focus, :placeholder-shown):not(:disabled) {
 					border-color: var(--color-input);
 					background: var(--color-surface);
-				}
-
-				&:focus-visible {
-					outline-offset: -1px;
 				}
 			}
 
@@ -1602,15 +1622,6 @@
 				font-size: var(--text-xl);
 				line-height: normal;
 				font-family: var(--font-display);
-			}
-
-			input {
-				height: calc(var(--spacing) * 11);
-				padding-block: 0;
-				padding-inline: calc(var(--spacing) * 3.5);
-				border: 1px solid var(--color-input);
-				border-radius: var(--radius-xl);
-				background: var(--color-surface);
 			}
 
 			footer {
@@ -2023,6 +2034,24 @@
 			color: var(--color-muted-foreground);
 		}
 
+		/* Inline number */
+		:is(#add-credits > label, #auto-top-up > fieldset > p label) > input {
+			width: auto;
+			height: auto;
+			field-sizing: content;
+			min-width: 1ch;
+			padding: 0;
+			border: 0;
+			border-radius: 0;
+			background: none;
+			font: inherit;
+			appearance: textfield;
+
+			&:focus-visible {
+				outline-offset: 2px;
+			}
+		}
+
 		/* Add credits */
 		#add-credits {
 			display: grid;
@@ -2057,15 +2086,7 @@
 					border-color 0.15s ease;
 
 				> input {
-					width: auto;
-					field-sizing: content;
-					min-width: 1ch;
-					padding: 0;
-					border: 0;
-					background: none;
-					font: inherit;
 					color: var(--color-foreground);
-					appearance: textfield;
 
 					&::-webkit-inner-spin-button {
 						appearance: none;
@@ -2388,16 +2409,8 @@
 					}
 
 					input {
-						width: auto;
-						field-sizing: content;
-						min-width: 1ch;
-						padding: 0;
-						border: 0;
 						outline: 0;
-						background: transparent;
-						font: inherit;
 						color: inherit;
-						appearance: textfield;
 
 						&::-webkit-inner-spin-button,
 						&::-webkit-outer-spin-button {
@@ -2849,21 +2862,10 @@
 									width: 100%;
 									min-height: calc(var(--spacing) * 13);
 									margin-top: calc(var(--spacing) * 2);
-									padding-block: calc(var(--spacing) * 2.5);
-									padding-inline: calc(var(--spacing) * 3);
-									border: 1px solid var(--color-input);
-									border-radius: var(--radius-xl);
-									background: var(--color-surface);
 									font-weight: 500;
 									font-size: var(--text-sm);
 									line-height: 1.45;
 									font-family: var(--font-mono);
-									resize: vertical;
-
-									&:focus {
-										outline: 2px solid var(--color-primary);
-										outline-offset: -1px;
-									}
 								}
 							}
 						}
