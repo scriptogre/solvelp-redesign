@@ -63,6 +63,9 @@
     --radius-2xl: 1rem;
     --radius-full: 9999px;
 
+    /* Containers */
+    --container-5xl: 64rem; /* 1024px */
+
     /* Palette */
     --color-gray-50: oklch(98.5% 0 0);
     --color-gray-100: oklch(96.7% 0.001 286.375);
@@ -189,7 +192,7 @@
   }
 
   main {
-    max-width: 62.5rem;
+    max-width: var(--container-5xl);
     margin: 0 auto;
     padding-top: calc(var(--spacing) * 10);
     padding-inline: calc(var(--spacing) * 6);
@@ -523,7 +526,7 @@
     gap: calc(var(--spacing) * 4);
     height: var(--header-height);
     padding-block: 0;
-    padding-inline: max(calc(var(--spacing) * 6), calc(50% - 29.75rem));
+    padding-inline: max(calc(var(--spacing) * 6), calc(50% - var(--container-5xl) / 2 + var(--spacing) * 6));
     border-bottom: 1px solid light-dark(color-mix(in oklab, var(--color-border) 50%, transparent), color-mix(in oklab, var(--color-border) 20%, transparent));
     background: var(--color-background);
 
