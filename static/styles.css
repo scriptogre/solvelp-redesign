@@ -2894,10 +2894,6 @@
 						color: var(--color-text);
 					}
 
-					&:not([href]) {
-						color: var(--color-text-subtle);
-					}
-
 					&:focus-visible {
 						outline: 2px solid var(--color-primary);
 					}
@@ -3207,7 +3203,6 @@
 			}
 
 			/* Highlight chosen day */
-			ol:has(li:target) > li:not(:target) i,
 			ol:has([aria-current="page"]) > li > :not([aria-current="page"]) > i {
 				opacity: 0.25;
 			}
