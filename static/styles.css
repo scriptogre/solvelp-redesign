@@ -111,13 +111,6 @@
     --ease-spring: linear(0, 0.4 10%, 0.78 22%, 0.97 34%, 1.03 46%, 1.01 62%, 1);
     --duration-press: 60ms;
     --duration-release: 240ms;
-
-    --header-height: calc(var(--spacing) * 15);
-    --button-height: calc(var(--spacing) * 10);
-
-    @media (max-width: 640px) {
-      --header-height: calc(var(--spacing) * 14);
-    }
   }
 }
 
@@ -710,6 +703,15 @@
 }
 
 @layer app {
+  :root {
+    --header-height: calc(var(--spacing) * 15);
+    --button-height: calc(var(--spacing) * 10);
+
+    @media (max-width: 640px) {
+      --header-height: calc(var(--spacing) * 14);
+    }
+  }
+
   /* Dashboard */
   @scope (#dashboard) {
     :scope {
