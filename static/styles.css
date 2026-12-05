@@ -97,7 +97,7 @@
     --color-danger: light-dark(var(--color-red-600), var(--color-red-400));
     /* Dark borders are translucent white, so one line reads on any surface */
     --color-border: light-dark(var(--color-gray-200), oklch(100% 0 0 / 10%));
-    --color-border-input: light-dark(var(--color-gray-300), oklch(100% 0 0 / 15%));
+    --color-input: light-dark(var(--color-gray-300), oklch(100% 0 0 / 15%));
     --color-success: light-dark(var(--color-green-600), var(--color-green-400));
 
     /* Lines only: each use sets its own background color, size and position */
@@ -335,7 +335,7 @@
   :where(button, .primary, .danger, .google, [icon="power"], label:has(> [type="radio"][hidden]), .sidebar :is(summary, fieldset > label), [type="range"], [role="switch"]) {
     --button-3d-gradient-bottom: color-mix(in oklab, var(--color-secondary), white 5%);
     --button-3d-gradient-top: color-mix(in oklab, var(--button-3d-gradient-bottom), white 13%);
-    --button-3d-border: var(--color-border-input);
+    --button-3d-border: var(--color-input);
     --button-3d-side: color-mix(in oklab, var(--button-3d-gradient-bottom), var(--color-foreground) 14%); /* away from the ground: darker in light, lighter in dark */
   }
 
@@ -828,7 +828,7 @@
 
     /* Power */
     [icon="power"] {
-      --led: var(--color-border-input);
+      --led: var(--color-input);
       --icon-size: 1rem;
       position: relative;
       width: var(--button-height);
@@ -883,7 +883,7 @@
     @keyframes restart {
       0%,
       30% {
-        background: var(--color-border-input);
+        background: var(--color-input);
         box-shadow: none;
       }
 
@@ -1141,7 +1141,7 @@
         }
 
         &:is(:hover, :focus, :placeholder-shown):not(:disabled) {
-          border-color: var(--color-border-input);
+          border-color: var(--color-input);
           background: var(--color-surface);
         }
 
@@ -1337,7 +1337,7 @@
       input {
         height: calc(var(--spacing) * 11);
         padding: 0 calc(var(--spacing) * 3.5);
-        border: 1px solid var(--color-border-input);
+        border: 1px solid var(--color-input);
         border-radius: var(--radius-xl);
         background: var(--color-surface);
       }
@@ -1806,9 +1806,9 @@
               linear-gradient(
                   90deg,
                   transparent 11px,
-                  var(--color-border-input) 11px 12.5px,
+                  var(--color-input) 11px 12.5px,
                   transparent 12.5px 15.5px,
-                  var(--color-border-input) 15.5px 17px,
+                  var(--color-input) 15.5px 17px,
                   transparent 17px
                 )
                 center/100% 12px no-repeat,
@@ -2270,7 +2270,7 @@
           :not(:checked) + & {
             background: transparent;
             border-style: dashed;
-            border-color: var(--color-border-input);
+            border-color: var(--color-input);
 
             > i {
               filter: grayscale(1);
@@ -2403,7 +2403,7 @@
                     min-height: calc(var(--spacing) * 13);
                     margin-top: calc(var(--spacing) * 2);
                     padding: calc(var(--spacing) * 2.5) calc(var(--spacing) * 3);
-                    border: 1px solid var(--color-border-input);
+                    border: 1px solid var(--color-input);
                     border-radius: var(--radius-xl);
                     background: var(--color-surface);
                     font: 500 var(--text-sm)/1.45 var(--font-mono);
@@ -2630,8 +2630,8 @@
             background: var(--color-surface);
             color: var(--color-foreground);
             box-shadow:
-              inset 0 0 0 1px var(--color-border-input),
-              0 2px 0 var(--color-border-input);
+              inset 0 0 0 1px var(--color-input),
+              0 2px 0 var(--color-input);
           }
 
           &:focus-visible {
