@@ -133,8 +133,8 @@
   <section id="subscriptions" class="card">
     <h2>Subscriptions</h2>
     {% for sub in subscriptions %}
-    <input type="checkbox" hidden {{ "checked" if sub.linked }}>
     <form class="card">
+      <input name="connected" type="checkbox" hidden {{ "checked" if sub.linked }}>
       <i icon="{{ sub.id }}"></i>
       <div>
         <b>{{ sub.name }}</b>
@@ -159,8 +159,8 @@
         <button class="ghost" type="reset">Cancel</button>
         <button
           class="danger"
-          type="button"
-          onclick="form.reset(); form.previousElementSibling.checked = false"
+          type="reset"
+          onclick="connected.defaultChecked=false"
         >Disconnect</button>
       </aside>
 
@@ -185,8 +185,8 @@
           <button class="ghost" type="reset">Cancel</button>
           <button
             class="primary"
-            type="button"
-            onclick="form.reset(); form.previousElementSibling.checked = true"
+            type="reset"
+            onclick="connected.defaultChecked=true"
           >Connect</button>
         </footer>
       </aside>
