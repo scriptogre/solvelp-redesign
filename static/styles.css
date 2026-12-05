@@ -3087,7 +3087,7 @@
 					linear-gradient(var(--color-border), var(--color-border)) bottom /
 					100% 1px no-repeat,
 					repeating-linear-gradient(
-						var(--color-secondary) 0 1px,
+						var(--color-border) 0 1px,
 						transparent 1px 20%
 					)
 					0 8px / 100% calc(100% - 8px) no-repeat;
