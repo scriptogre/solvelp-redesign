@@ -58,10 +58,16 @@
       {{ "checked" if instance.guest_link }}
     >
     <p>Anyone with the link can open it without signing in.</p>
-    <code
-      tabindex="0"
-      onclick="navigator.clipboard.writeText(this.textContent)"
-    >https://{{ instance.name }}.solve.it.com</code>
+    <div class="copy-field">
+      <code>https://{{ instance.name }}.solve.it.com</code>
+      <button
+        class="ghost"
+        type="button"
+        icon="copy"
+        aria-label="Copy public link"
+        onclick="navigator.clipboard.writeText(previousElementSibling.textContent).then(()=>animate({'--copied':[1,1]},2000))"
+      ></button>
+    </div>
   </section>
 
   <section>

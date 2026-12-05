@@ -168,10 +168,16 @@
         <ol>
           <li>
             Run this in a terminal
-            <code
-              tabindex="0"
-              onclick="navigator.clipboard.writeText(this.textContent)"
-            >{{ sub.command }}</code>
+            <div class="copy-field">
+              <code>{{ sub.command }}</code>
+              <button
+                class="ghost"
+                type="button"
+                icon="copy"
+                aria-label="Copy command"
+                onclick="navigator.clipboard.writeText(previousElementSibling.textContent).then(()=>animate({'--copied':[1,1]},2000))"
+              ></button>
+            </div>
           </li>
           <li>Sign in when your browser opens</li>
           <li>
