@@ -106,11 +106,11 @@
     --color-danger: light-dark(var(--color-red-600), var(--color-red-400));
     --color-success: light-dark(var(--color-green-600), var(--color-green-400));
 
-    /* Borders: dark ones are translucent white, so one line reads on any surface */
+    /* Borders */
     --color-border: light-dark(var(--color-gray-200), oklch(100% 0 0 / 10%));
     --color-input: light-dark(var(--color-gray-300), oklch(100% 0 0 / 15%));
 
-    /* Grid lines: each use sets its own background color, size and position */
+    /* Grid lines */
     --grid-pattern:
       linear-gradient(light-dark(color-mix(in oklab, var(--color-border) 50%, transparent), color-mix(in oklab, var(--color-border) 20%, transparent)) 1px, transparent 1px),
       linear-gradient(90deg, light-dark(color-mix(in oklab, var(--color-border) 50%, transparent), color-mix(in oklab, var(--color-border) 20%, transparent)) 1px, transparent 1px);
