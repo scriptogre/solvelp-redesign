@@ -115,8 +115,8 @@
 		);
 		--color-surface: light-dark(var(--color-gray-50), var(--color-gray-900));
 		--color-secondary: light-dark(
-			color-mix(in oklab, var(--color-gray-100), #fff 5%),
-			color-mix(in oklab, var(--color-gray-800), #fff 10%)
+			color-mix(in oklab, var(--color-surface), var(--color-foreground) 2%),
+			color-mix(in oklab, var(--color-surface), var(--color-foreground) 18%)
 		);
 		--color-foreground: light-dark(
 			var(--color-gray-900),
@@ -129,8 +129,16 @@
 		--color-primary: light-dark(var(--color-blue-600), var(--color-blue-500));
 		--color-danger: light-dark(var(--color-red-600), var(--color-red-400));
 		--color-success: light-dark(var(--color-green-600), var(--color-green-400));
-		--color-border: light-dark(var(--color-gray-200), oklch(100% 0 0deg / 10%));
-		--color-input: light-dark(var(--color-gray-300), oklch(100% 0 0deg / 15%));
+		--color-border: color-mix(
+			in oklab,
+			var(--color-foreground) 10%,
+			transparent
+		);
+		--color-input: color-mix(
+			in oklab,
+			var(--color-foreground) 15%,
+			transparent
+		);
 
 		/* Motion */
 		--ease-spring: linear(
