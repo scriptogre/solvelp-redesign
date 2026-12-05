@@ -696,8 +696,25 @@
 	}
 
 	/* Dialog */
-	dialog::backdrop {
-		background: light-dark(rgb(29 43 68 / 26%), rgb(0 0 0 / 50%));
+	dialog {
+		color: var(--color-foreground);
+
+		&::backdrop {
+			background: light-dark(rgb(29 43 68 / 26%), rgb(0 0 0 / 50%));
+			opacity: 0;
+			transition:
+				opacity 0.22s,
+				overlay 0.22s allow-discrete,
+				display 0.22s allow-discrete;
+		}
+
+		&[open]::backdrop {
+			opacity: 1;
+
+			@starting-style {
+				opacity: 0;
+			}
+		}
 	}
 
 	/* Site header */
@@ -1196,7 +1213,6 @@
 			padding: 0 var(--pad);
 			border: 0;
 			background: var(--color-surface);
-			color: var(--color-foreground);
 			box-shadow: -1px 0 0 var(--color-border);
 			overflow-y: auto;
 			overscroll-behavior: contain;
@@ -1213,22 +1229,6 @@
 
 				@starting-style {
 					transform: translateX(100%);
-				}
-			}
-
-			&::backdrop {
-				opacity: 0;
-				transition:
-					opacity 0.22s,
-					overlay 0.22s allow-discrete,
-					display 0.22s allow-discrete;
-			}
-
-			&[open]::backdrop {
-				opacity: 1;
-
-				@starting-style {
-					opacity: 0;
 				}
 			}
 
@@ -1644,7 +1644,6 @@
 			box-shadow: 0 0.75rem 2rem -0.75rem
 				light-dark(rgb(29 43 68 / 20%), rgb(0 0 0 / 40%));
 			padding: calc(var(--spacing) * 6);
-			color: var(--color-foreground);
 
 			> form {
 				display: grid;
