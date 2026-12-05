@@ -2632,7 +2632,7 @@
 					}
 				}
 
-				:checked + & {
+				&:has(> [name="connected"]:checked) {
 					> div > small.on::before {
 						content: "";
 						flex: none;
@@ -2648,7 +2648,7 @@
 					}
 				}
 
-				:not(:checked) + & {
+				&:has(> [name="connected"]:not(:checked)) {
 					background: transparent;
 					border-style: dashed;
 					border-color: var(--color-input);
@@ -2684,7 +2684,8 @@
 					}
 				}
 
-				:checked + &:has([value="disconnect"]:checked) > aside.disconnect {
+				&:has(> [name="connected"]:checked):has([value="disconnect"]:checked)
+					> aside.disconnect {
 					display: flex;
 				}
 
@@ -2695,7 +2696,8 @@
 					}
 				}
 
-				:checked + &:has([value="disconnect"]:checked) > footer {
+				&:has(> [name="connected"]:checked):has([value="disconnect"]:checked)
+					> footer {
 					display: none;
 				}
 
