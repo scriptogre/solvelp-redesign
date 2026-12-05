@@ -724,11 +724,7 @@
 			calc(var(--spacing) * 6),
 			calc(50% - 64rem / 2 + var(--spacing) * 6)
 		);
-		border-bottom: 1px solid
-			light-dark(
-				color-mix(in oklab, var(--color-border) 50%, transparent),
-				color-mix(in oklab, var(--color-border) 20%, transparent)
-			);
+		border-bottom: 1px solid var(--grid-line);
 		background: var(--color-background);
 
 		> a {
@@ -950,24 +946,13 @@
 		--button-height: calc(var(--spacing) * 10);
 
 		/* Grid lines */
+		--grid-line: light-dark(
+			color-mix(in oklab, var(--color-border) 50%, transparent),
+			color-mix(in oklab, var(--color-border) 20%, transparent)
+		);
 		--grid-pattern:
-			linear-gradient(
-				light-dark(
-						color-mix(in oklab, var(--color-border) 50%, transparent),
-						color-mix(in oklab, var(--color-border) 20%, transparent)
-					)
-					1px,
-				transparent 1px
-			),
-			linear-gradient(
-				90deg,
-				light-dark(
-						color-mix(in oklab, var(--color-border) 50%, transparent),
-						color-mix(in oklab, var(--color-border) 20%, transparent)
-					)
-					1px,
-				transparent 1px
-			);
+			linear-gradient(var(--grid-line) 1px, transparent 1px),
+			linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
 
 		@media (width <= 640px) {
 			--header-height: calc(var(--spacing) * 14);
