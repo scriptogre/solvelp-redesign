@@ -482,10 +482,6 @@
     background: var(--color-surface);
   }
 
-  :where(#account) {
-    box-shadow: var(--shadow-lg);
-  }
-
   /* Site header */
   body > header {
     position: sticky;
@@ -586,6 +582,7 @@
     width: 16rem;
     margin: calc(var(--spacing) * 2) 0 0;
     padding: calc(var(--spacing) * 2);
+    box-shadow: var(--shadow-lg);
     color: var(--color-foreground);
     transform-origin: calc(100% - var(--spacing) * 4.5) calc(var(--spacing) * -2);
     transition:
