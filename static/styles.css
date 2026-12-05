@@ -767,15 +767,13 @@
 		padding: 0;
 		border: 0;
 		border-radius: var(--radius-full);
-		background: var(--avatar-color, var(--color-secondary));
+		background-color: var(--avatar-color, var(--color-secondary));
 		font-weight: 600;
 		font-size: var(--text-xs);
 		line-height: 1;
 		font-family: var(--font-sans);
 		color: var(--avatar-ink, var(--color-foreground));
-	}
 
-	.avatar {
 		&[data-label]::before {
 			content: attr(data-label);
 		}
@@ -803,17 +801,9 @@
 
 	body > header > button {
 		anchor-name: --account;
-		cursor: pointer;
-		transition: background-color 0.15s ease;
 
-		@media (hover: hover) and (pointer: fine) {
-			&:hover {
-				background: var(--color-secondary);
-			}
-		}
-
-		&:is(:active, :has(+ :popover-open)) {
-			background: var(--color-secondary);
+		&:has(+ :popover-open) {
+			--button-3d-offset: calc(-1 * var(--button-3d-depth));
 		}
 	}
 
