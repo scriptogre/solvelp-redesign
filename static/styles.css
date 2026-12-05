@@ -1,17 +1,33 @@
 @layer reset, tokens, base, components, app;
 
 @layer reset {
-  * {
+  :where(*),
+  ::before,
+  ::after {
     box-sizing: border-box;
   }
 
-  body {
+  :where(body, h1, h2, h3, h4, h5, h6, p, ul, ol, dl, dd, blockquote, pre, figure, figcaption, hr) {
     margin: 0;
   }
 
-  :where(button, input, select, textarea) {
+  :where(button, input, textarea, select) {
     font: inherit;
     color: inherit;
+  }
+
+  :where(img, picture, video, canvas, svg) {
+    max-inline-size: 100%;
+  }
+
+  :where(img:not([height]), img[width], picture, video, canvas, svg) {
+    block-size: auto;
+  }
+
+  :where(img[height]:not([width])) {
+    inline-size: auto;
+    object-fit: contain;
+    object-position: left top;
   }
 
   :where(a, button) {
@@ -76,29 +92,21 @@
       color-mix(in oklab, var(--color-gray-950), var(--color-gray-900))
     );
     --color-surface: light-dark(var(--color-gray-50), var(--color-gray-900));
-    --color-element: light-dark(var(--color-gray-100), var(--color-gray-800));
+    --color-secondary: light-dark(var(--color-gray-100), var(--color-gray-800));
     --color-foreground: light-dark(var(--color-gray-900), var(--color-gray-100));
     --color-muted-foreground: light-dark(var(--color-gray-600), var(--color-gray-400));
     --color-faint-foreground: light-dark(var(--color-gray-400), var(--color-gray-500));
-    --color-accent: light-dark(var(--color-gray-100), var(--color-gray-800)); /* shadcn accent: hover and pressed surfaces */
     --color-primary: light-dark(var(--color-blue-600), var(--color-blue-500));
-    --color-primary-hover: light-dark(var(--color-blue-700), color-mix(in oklab, var(--color-blue-500), #fff 13%));
-    --color-primary-muted: light-dark(var(--color-blue-100), var(--color-blue-900));
-    /* Primary face: the button, the balance bar and the payment card share it */
-    --color-primary-top: light-dark(var(--color-primary), color-mix(in oklab, var(--color-primary), #fff 13%));
-    --color-primary-rim: light-dark(transparent, color-mix(in oklab, var(--color-primary), #fff 45%));
-    --color-primary-side: light-dark(color-mix(in oklab, var(--color-primary), #000 30%), color-mix(in oklab, var(--color-primary), #fff 5%));
     --color-danger: light-dark(var(--color-red-600), var(--color-red-400));
-    --color-danger-hover: light-dark(color-mix(in oklab, var(--color-red-600), #000 18%), color-mix(in oklab, var(--color-red-600), #fff 15%));
-    --color-danger-muted: light-dark(var(--color-red-100), var(--color-red-900));
     /* Dark borders are translucent white, so one line reads on any surface */
     --color-border: light-dark(var(--color-gray-200), oklch(100% 0 0 / 10%));
     --color-border-input: light-dark(var(--color-gray-300), oklch(100% 0 0 / 15%));
-    --color-border-subtle: light-dark(
-      color-mix(in oklab, var(--color-border) 50%, transparent),
-      color-mix(in oklab, var(--color-border) 20%, transparent)
-    );
     --color-success: light-dark(var(--color-green-600), var(--color-green-400));
+
+    /* Lines only: each use sets its own background color, size and position */
+    --grid-pattern:
+      linear-gradient(light-dark(color-mix(in oklab, var(--color-border) 50%, transparent), color-mix(in oklab, var(--color-border) 20%, transparent)) 1px, transparent 1px),
+      linear-gradient(90deg, light-dark(color-mix(in oklab, var(--color-border) 50%, transparent), color-mix(in oklab, var(--color-border) 20%, transparent)) 1px, transparent 1px);
 
     --shadow-inset: inset 0 1px 2px light-dark(rgb(29 43 68 / 0.09), rgb(0 0 0 / 0.3));
     --shadow-lg: 0 0.75rem 2rem -0.75rem light-dark(rgb(29 43 68 / 0.2), rgb(0 0 0 / 0.4));
@@ -159,10 +167,9 @@
 
   body {
     min-height: 100vh;
-    background:
-      linear-gradient(var(--color-border-subtle) 1px, transparent 1px) center var(--header-height) / 6rem 6rem,
-      linear-gradient(90deg, var(--color-border-subtle) 1px, transparent 1px) center var(--header-height) / 6rem 6rem,
-      var(--color-background);
+    background: var(--grid-pattern), var(--color-background);
+    background-position: center var(--header-height);
+    background-size: 6rem 6rem;
     font: var(--text-sm)/1.45 var(--font-sans);
     color: var(--color-foreground);
   }
@@ -252,7 +259,7 @@
     padding: 0;
     border: 0;
     border-radius: 0.5em;
-    background: var(--color-element);
+    background: var(--color-secondary);
     box-shadow: var(--shadow-inset);
     font-size: var(--text-xl);
     appearance: none;
@@ -329,7 +336,7 @@
   /* Button */
   /* 3D recipe colors, shared by buttons, slider thumbs and switch knobs */
   :where(button, .primary, .danger, .google, [icon="power"], label:has(> [type="radio"][hidden]), .sidebar :is(summary, fieldset > label), [type="range"], [role="switch"]) {
-    --button-3d-gradient-bottom: color-mix(in oklab, var(--color-element), white 5%);
+    --button-3d-gradient-bottom: color-mix(in oklab, var(--color-secondary), white 5%);
     --button-3d-gradient-top: color-mix(in oklab, var(--button-3d-gradient-bottom), white 13%);
     --button-3d-border: var(--color-border-input);
     --button-3d-side: color-mix(in oklab, var(--button-3d-gradient-bottom), var(--color-foreground) 14%); /* away from the ground: darker in light, lighter in dark */
@@ -371,7 +378,7 @@
 
     @media (hover: hover) and (pointer: fine) {
       &:hover {
-        --button-3d-gradient-bottom: color-mix(in oklab, var(--color-element), white 13%);
+        --button-3d-gradient-bottom: color-mix(in oklab, var(--color-secondary), white 13%);
       }
     }
 
@@ -381,7 +388,7 @@
 
     &:active {
       --button-3d-offset: calc(-1 * var(--button-3d-depth));
-      --button-3d-gradient-bottom: color-mix(in oklab, var(--color-element), var(--color-foreground) 5%);
+      --button-3d-gradient-bottom: color-mix(in oklab, var(--color-secondary), var(--color-foreground) 5%);
       --button-3d-gradient-top: var(--button-3d-gradient-bottom);
       --button-3d-inner-shadow: 0.08;
       transition-duration: var(--duration-press);
@@ -393,23 +400,23 @@
     }
 
     &.primary {
-      --button-3d-gradient-top: var(--color-primary-top);
+      --button-3d-gradient-top: light-dark(var(--color-primary), color-mix(in oklab, var(--color-primary), #fff 13%));
       --button-3d-gradient-bottom: var(--color-primary);
-      --button-3d-side: var(--color-primary-side);
-      --button-3d-border: var(--color-primary-rim);
+      --button-3d-side: light-dark(color-mix(in oklab, var(--color-primary), #000 30%), color-mix(in oklab, var(--color-primary), #fff 5%));
+      --button-3d-border: light-dark(transparent, color-mix(in oklab, var(--color-primary), #fff 45%));
       color: #fff;
 
       @media (hover: hover) and (pointer: fine) {
         &:hover {
-          --button-3d-gradient-top: light-dark(var(--color-primary-hover), color-mix(in oklab, var(--color-primary-hover), #fff 13%));
-          --button-3d-gradient-bottom: var(--color-primary-hover);
+          --button-3d-gradient-bottom: color-mix(in oklab, var(--color-primary), light-dark(#000, #fff) 13%);
+          --button-3d-gradient-top: light-dark(var(--button-3d-gradient-bottom), color-mix(in oklab, var(--button-3d-gradient-bottom), #fff 13%));
           --button-3d-border: light-dark(transparent, color-mix(in oklab, var(--color-primary), #fff 70%));
         }
       }
 
       &:active {
-        --button-3d-gradient-top: var(--color-primary-hover);
-        --button-3d-gradient-bottom: var(--color-primary-hover);
+        --button-3d-gradient-top: color-mix(in oklab, var(--color-primary), light-dark(#000, #fff) 13%);
+        --button-3d-gradient-bottom: color-mix(in oklab, var(--color-primary), light-dark(#000, #fff) 13%);
       }
     }
 
@@ -421,14 +428,14 @@
 
       @media (hover: hover) and (pointer: fine) {
         &:hover {
-          --button-3d-gradient-top: var(--color-accent);
-          --button-3d-gradient-bottom: var(--color-accent);
+          --button-3d-gradient-top: var(--color-secondary);
+          --button-3d-gradient-bottom: var(--color-secondary);
         }
       }
 
       &:active {
-        --button-3d-gradient-top: var(--color-accent);
-        --button-3d-gradient-bottom: var(--color-accent);
+        --button-3d-gradient-top: var(--color-secondary);
+        --button-3d-gradient-bottom: var(--color-secondary);
       }
     }
 
@@ -441,14 +448,14 @@
 
       @media (hover: hover) and (pointer: fine) {
         &:hover {
-          --button-3d-gradient-top: var(--color-danger-hover);
-          --button-3d-gradient-bottom: var(--color-danger-hover);
+          --button-3d-gradient-top: color-mix(in oklab, var(--color-red-600), light-dark(#000, #fff) 15%);
+          --button-3d-gradient-bottom: color-mix(in oklab, var(--color-red-600), light-dark(#000, #fff) 15%);
         }
       }
 
       &:active {
-        --button-3d-gradient-top: var(--color-danger-hover);
-        --button-3d-gradient-bottom: var(--color-danger-hover);
+        --button-3d-gradient-top: color-mix(in oklab, var(--color-red-600), light-dark(#000, #fff) 15%);
+        --button-3d-gradient-bottom: color-mix(in oklab, var(--color-red-600), light-dark(#000, #fff) 15%);
       }
 
       /* Icon-only buttons keep a text face, tinted red on hover */
@@ -457,14 +464,14 @@
 
         @media (hover: hover) and (pointer: fine) {
           &:hover {
-            --button-3d-gradient-top: var(--color-danger-muted);
-            --button-3d-gradient-bottom: var(--color-danger-muted);
+            --button-3d-gradient-top: color-mix(in oklab, var(--color-danger) 15%, transparent);
+            --button-3d-gradient-bottom: color-mix(in oklab, var(--color-danger) 15%, transparent);
           }
         }
 
         &:active {
-          --button-3d-gradient-top: var(--color-danger-muted);
-          --button-3d-gradient-bottom: var(--color-danger-muted);
+          --button-3d-gradient-top: color-mix(in oklab, var(--color-danger) 15%, transparent);
+          --button-3d-gradient-bottom: color-mix(in oklab, var(--color-danger) 15%, transparent);
         }
       }
     }
@@ -498,7 +505,7 @@
     gap: calc(var(--spacing) * 4);
     height: var(--header-height);
     padding: 0 max(calc(var(--spacing) * 6), calc(50% - 29.75rem));
-    border-bottom: 1px solid var(--color-border-subtle);
+    border-bottom: 1px solid light-dark(color-mix(in oklab, var(--color-border) 50%, transparent), color-mix(in oklab, var(--color-border) 20%, transparent));
     background: var(--color-background);
 
     > a {
@@ -520,7 +527,7 @@
   }
 
   /* Avatar */
-  :is(body > header > button, #account > header > span, .avatar) {
+  .avatar {
     display: grid;
     place-items: center;
     flex: none;
@@ -529,13 +536,13 @@
     padding: 0;
     border: 0;
     border-radius: var(--radius-full);
-    background: var(--avatar-color, var(--color-element));
+    background: var(--avatar-color, var(--color-secondary));
     font: 600 var(--text-xs)/1 var(--font-sans);
     color: var(--avatar-ink, var(--color-foreground));
   }
 
   .avatar {
-    &::before {
+    &[data-label]::before {
       content: attr(data-label);
     }
 
@@ -567,17 +574,17 @@
 
     @media (hover: hover) and (pointer: fine) {
       &:hover {
-        background: var(--color-accent);
+        background: var(--color-secondary);
       }
     }
 
     &:is(:active, :has(+ :popover-open)) {
-      background: var(--color-accent);
+      background: var(--color-secondary);
     }
   }
 
-  /* Account menu */
-  #account {
+  /* Menu */
+  nav[popover] {
     position-anchor: --account;
     inset: auto;
     top: anchor(bottom);
@@ -660,12 +667,12 @@
 
       @media (hover: hover) and (pointer: fine) {
         &:hover {
-          background: var(--color-accent);
+          background: var(--color-secondary);
         }
       }
 
       &:active {
-        background: var(--color-accent);
+        background: var(--color-secondary);
       }
     }
 
@@ -950,10 +957,9 @@
         margin: 0 calc(-1 * var(--pad));
         padding: calc(var(--spacing) * 4) var(--pad) calc(var(--spacing) * 6);
         border-bottom: 1px solid var(--color-border);
-        background:
-          linear-gradient(var(--color-border-subtle) 1px, transparent 1px) center / 1rem 1rem,
-          linear-gradient(90deg, var(--color-border-subtle) 1px, transparent 1px) center / 1rem 1rem,
-          var(--color-surface);
+        background: var(--grid-pattern), var(--color-surface);
+        background-position: center;
+        background-size: 1rem 1rem;
 
         > button[command="close"] {
           grid-area: 1 / 2;
@@ -1223,7 +1229,7 @@
           color: var(--color-muted-foreground);
 
           &:disabled {
-            background: var(--color-element);
+            background: var(--color-secondary);
             color: var(--color-faint-foreground);
           }
         }
@@ -1292,8 +1298,8 @@
 
           &:has(:checked) {
             --button-3d-offset: calc(-1 * var(--button-3d-depth));
-            --button-3d-gradient-top: var(--color-primary-muted);
-            --button-3d-gradient-bottom: var(--color-primary-muted);
+            --button-3d-gradient-top: color-mix(in oklab, var(--color-primary) 15%, transparent);
+            --button-3d-gradient-bottom: color-mix(in oklab, var(--color-primary) 15%, transparent);
             --button-3d-border: var(--color-primary);
 
             &,
@@ -1369,10 +1375,9 @@
       margin: 0 calc(var(--spacing) * -9) calc(var(--spacing) * 9);
       padding: calc(var(--spacing) * 9);
       border-bottom: 1px solid var(--color-border);
-      background:
-        linear-gradient(var(--color-border-subtle) 1px, transparent 1px) center / 1rem 1rem,
-        linear-gradient(90deg, var(--color-border-subtle) 1px, transparent 1px) center / 1rem 1rem,
-        var(--color-surface);
+      background: var(--grid-pattern), var(--color-surface);
+      background-position: center;
+      background-size: 1rem 1rem;
 
       > img {
         display: block;
@@ -1435,7 +1440,7 @@
         --threshold: 5;
         --refill: 20;
         --below-trigger: clamp(0, (var(--threshold) - var(--balance)) * 1000, 1); /* 1 or 0 */
-        --stripes: repeating-linear-gradient(-45deg, color-mix(in oklab, var(--color-primary) 30%, transparent) 0 5px, var(--color-primary-muted) 5px 10px);
+        --stripes: repeating-linear-gradient(-45deg, color-mix(in oklab, var(--color-primary) 30%, transparent) 0 5px, color-mix(in oklab, var(--color-primary) 15%, transparent) 5px 10px);
         columns: 2;
         column-gap: calc(var(--spacing) * 4);
 
@@ -1571,8 +1576,8 @@
 
           &::after {
             width: calc(min(1, var(--balance) / 150) * (100% - 8px));
-            background: linear-gradient(var(--color-primary-top), var(--color-primary) 75%);
-            box-shadow: inset 0 0 0 1px var(--color-primary-rim);
+            background: linear-gradient(light-dark(var(--color-primary), color-mix(in oklab, var(--color-primary), #fff 13%)), var(--color-primary) 75%);
+            box-shadow: inset 0 0 0 1px light-dark(transparent, color-mix(in oklab, var(--color-primary), #fff 45%));
             transition: width 0.7s cubic-bezier(0.3, 0.8, 0.2, 1);
           }
 
@@ -1743,13 +1748,13 @@
           }
 
           &:focus-within {
-            background: var(--color-primary-muted);
+            background: color-mix(in oklab, var(--color-primary) 15%, transparent);
             border-bottom-style: solid;
             border-bottom-color: var(--color-primary);
           }
 
           &:has(:user-invalid) {
-            background: var(--color-danger-muted);
+            background: color-mix(in oklab, var(--color-danger) 15%, transparent);
             border-bottom-color: var(--color-danger);
           }
         }
@@ -1961,13 +1966,13 @@
               border-color 0.15s ease;
 
             &:focus-within {
-              background: var(--color-primary-muted);
+              background: color-mix(in oklab, var(--color-primary) 15%, transparent);
               border-bottom-style: solid;
               border-bottom-color: var(--color-primary);
             }
 
             &:has(:user-invalid) {
-              background: var(--color-danger-muted);
+              background: color-mix(in oklab, var(--color-danger) 15%, transparent);
               border-bottom-color: var(--color-danger);
               color: var(--color-danger);
             }
@@ -2077,10 +2082,10 @@
             background:
               linear-gradient(rgba(255, 255, 255, 0.09) 1px, transparent 1px) -1px -1px/12px 12px,
               linear-gradient(90deg, rgba(255, 255, 255, 0.09) 1px, transparent 1px) -1px -1px/12px 12px,
-              linear-gradient(var(--color-primary-top), var(--color-primary) 75%);
+              linear-gradient(light-dark(var(--color-primary), color-mix(in oklab, var(--color-primary), #fff 13%)), var(--color-primary) 75%);
             box-shadow:
-              inset 0 0 0 1px var(--color-primary-rim),
-              0 3px 0 var(--color-primary-side);
+              inset 0 0 0 1px light-dark(transparent, color-mix(in oklab, var(--color-primary), #fff 45%)),
+              0 3px 0 light-dark(color-mix(in oklab, var(--color-primary), #000 30%), color-mix(in oklab, var(--color-primary), #fff 5%));
             font: 500 var(--text-sm) var(--font-mono);
             letter-spacing: 0.08em;
 
@@ -2421,7 +2426,7 @@
                 color: var(--color-foreground);
 
                 &::before {
-                  background: var(--color-primary-muted);
+                  background: color-mix(in oklab, var(--color-primary) 15%, transparent);
                   color: color-mix(in oklab, var(--color-primary), var(--color-foreground) 25%);
                   box-shadow: inset 0 0 0 1.5px var(--color-primary);
                 }
@@ -2449,7 +2454,7 @@
                 color: var(--color-foreground);
 
                 &::before {
-                  background: var(--color-primary-muted);
+                  background: color-mix(in oklab, var(--color-primary) 15%, transparent);
                   color: color-mix(in oklab, var(--color-primary), var(--color-foreground) 25%);
                   box-shadow: inset 0 0 0 1.5px var(--color-primary);
                 }
@@ -2701,7 +2706,7 @@
           list-style: none;
           background:
             linear-gradient(var(--color-border), var(--color-border)) bottom/100% 1px no-repeat,
-            repeating-linear-gradient(var(--color-element) 0 1px, transparent 1px 20%) 0 8px/100% calc(100% - 8px) no-repeat;
+            repeating-linear-gradient(var(--color-secondary) 0 1px, transparent 1px 20%) 0 8px/100% calc(100% - 8px) no-repeat;
         }
 
         > figcaption {
