@@ -105,11 +105,12 @@
     /* Dark borders are translucent white, so one line reads on any surface */
     --color-border: light-dark(var(--color-gray-200), oklch(100% 0 0 / 10%));
     --color-border-input: light-dark(var(--color-gray-300), oklch(100% 0 0 / 15%));
-    --color-border-subtle: light-dark(
-      color-mix(in oklab, var(--color-border) 50%, transparent),
-      color-mix(in oklab, var(--color-border) 20%, transparent)
-    );
     --color-success: light-dark(var(--color-green-600), var(--color-green-400));
+
+    /* Lines only: each use sets its own background color, size and position */
+    --grid-pattern:
+      linear-gradient(light-dark(color-mix(in oklab, var(--color-border) 50%, transparent), color-mix(in oklab, var(--color-border) 20%, transparent)) 1px, transparent 1px),
+      linear-gradient(90deg, light-dark(color-mix(in oklab, var(--color-border) 50%, transparent), color-mix(in oklab, var(--color-border) 20%, transparent)) 1px, transparent 1px);
 
     --shadow-inset: inset 0 1px 2px light-dark(rgb(29 43 68 / 0.09), rgb(0 0 0 / 0.3));
     --shadow-lg: 0 0.75rem 2rem -0.75rem light-dark(rgb(29 43 68 / 0.2), rgb(0 0 0 / 0.4));
@@ -170,10 +171,9 @@
 
   body {
     min-height: 100vh;
-    background:
-      linear-gradient(var(--color-border-subtle) 1px, transparent 1px) center var(--header-height) / 6rem 6rem,
-      linear-gradient(90deg, var(--color-border-subtle) 1px, transparent 1px) center var(--header-height) / 6rem 6rem,
-      var(--color-background);
+    background: var(--grid-pattern), var(--color-background);
+    background-position: center var(--header-height);
+    background-size: 6rem 6rem;
     font: var(--text-sm)/1.45 var(--font-sans);
     color: var(--color-foreground);
   }
@@ -509,7 +509,7 @@
     gap: calc(var(--spacing) * 4);
     height: var(--header-height);
     padding: 0 max(calc(var(--spacing) * 6), calc(50% - 29.75rem));
-    border-bottom: 1px solid var(--color-border-subtle);
+    border-bottom: 1px solid light-dark(color-mix(in oklab, var(--color-border) 50%, transparent), color-mix(in oklab, var(--color-border) 20%, transparent));
     background: var(--color-background);
 
     > a {
@@ -961,10 +961,9 @@
         margin: 0 calc(-1 * var(--pad));
         padding: calc(var(--spacing) * 4) var(--pad) calc(var(--spacing) * 6);
         border-bottom: 1px solid var(--color-border);
-        background:
-          linear-gradient(var(--color-border-subtle) 1px, transparent 1px) center / 1rem 1rem,
-          linear-gradient(90deg, var(--color-border-subtle) 1px, transparent 1px) center / 1rem 1rem,
-          var(--color-surface);
+        background: var(--grid-pattern), var(--color-surface);
+        background-position: center;
+        background-size: 1rem 1rem;
 
         > button[command="close"] {
           grid-area: 1 / 2;
@@ -1380,10 +1379,9 @@
       margin: 0 calc(var(--spacing) * -9) calc(var(--spacing) * 9);
       padding: calc(var(--spacing) * 9);
       border-bottom: 1px solid var(--color-border);
-      background:
-        linear-gradient(var(--color-border-subtle) 1px, transparent 1px) center / 1rem 1rem,
-        linear-gradient(90deg, var(--color-border-subtle) 1px, transparent 1px) center / 1rem 1rem,
-        var(--color-surface);
+      background: var(--grid-pattern), var(--color-surface);
+      background-position: center;
+      background-size: 1rem 1rem;
 
       > img {
         display: block;
