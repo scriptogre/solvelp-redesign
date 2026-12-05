@@ -1138,7 +1138,7 @@
 		}
 
 		/* Power */
-		[icon="power"] {
+		.power {
 			--led: var(--color-text-subtle);
 			--icon-size: 1rem;
 
@@ -1174,7 +1174,7 @@
 			}
 		}
 
-		li:has(> [icon="power"]:checked) [icon="power"] {
+		.instance:has(.power:checked) .power {
 			--led: var(--color-success);
 			--led-glow: color-mix(in oklab, var(--color-success) 70%, transparent);
 
@@ -1190,7 +1190,7 @@
 			}
 		}
 
-		li:has([icon="rotate-cw"]:focus) [icon="power"]::after {
+		.instance:has(.restart:focus) .power::after {
 			animation: restart 1.2s;
 		}
 
@@ -1630,7 +1630,7 @@
 			}
 		}
 
-		li:has(> [icon="power"]:checked) [role="status"]::before {
+		.instance:has(.power:checked) [role="status"]::before {
 			content: "Running";
 		}
 
