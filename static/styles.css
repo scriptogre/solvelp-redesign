@@ -2835,16 +2835,6 @@
 								border-left: 1.5px dashed var(--color-border);
 							}
 
-							&:nth-child(1) {
-								color: var(--color-foreground);
-
-								&::before {
-									background: var(--color-primary);
-									color: #fff;
-									box-shadow: none;
-								}
-							}
-
 							> p {
 								margin-top: calc(var(--spacing) * 2);
 							}
@@ -2867,74 +2857,45 @@
 						}
 					}
 
-					&:has(input:checked) > ol {
-						> li:nth-child(1) {
-							color: var(--color-foreground);
+					/* Current step */
+					> ol > li:nth-child(1),
+					&:has(input:checked) > ol > li:nth-child(2),
+					&:has(textarea:is(:focus, :not(:placeholder-shown)))
+						> ol
+						> li:nth-child(3) {
+						color: var(--color-foreground);
 
-							&::before {
-								background: color-mix(
-									in oklab,
-									var(--color-primary) 15%,
-									transparent
-								);
-								color: color-mix(
-									in oklab,
-									var(--color-primary),
-									var(--color-foreground) 25%
-								);
-								box-shadow: inset 0 0 0 1.5px var(--color-primary);
-							}
-
-							&::after {
-								border-left-style: solid;
-								border-left-color: var(--color-primary);
-							}
-						}
-
-						> li:nth-child(2) {
-							color: var(--color-foreground);
-
-							&::before {
-								background: var(--color-primary);
-								color: #fff;
-								box-shadow: none;
-							}
+						&::before {
+							background: var(--color-primary);
+							color: #fff;
+							box-shadow: none;
 						}
 					}
 
-					&:has(textarea:is(:focus, :not(:placeholder-shown))) > ol {
-						> li:nth-child(1),
-						> li:nth-child(2) {
-							color: var(--color-foreground);
+					/* Done steps */
+					&:has(input:checked) > ol > li:nth-child(1),
+					&:has(textarea:is(:focus, :not(:placeholder-shown)))
+						> ol
+						> li:nth-child(-n + 2) {
+						color: var(--color-foreground);
 
-							&::before {
-								background: color-mix(
-									in oklab,
-									var(--color-primary) 15%,
-									transparent
-								);
-								color: color-mix(
-									in oklab,
-									var(--color-primary),
-									var(--color-foreground) 25%
-								);
-								box-shadow: inset 0 0 0 1.5px var(--color-primary);
-							}
-
-							&::after {
-								border-left-style: solid;
-								border-left-color: var(--color-primary);
-							}
+						&::before {
+							background: color-mix(
+								in oklab,
+								var(--color-primary) 15%,
+								transparent
+							);
+							color: color-mix(
+								in oklab,
+								var(--color-primary),
+								var(--color-foreground) 25%
+							);
+							box-shadow: inset 0 0 0 1.5px var(--color-primary);
 						}
 
-						> li:nth-child(3) {
-							color: var(--color-foreground);
-
-							&::before {
-								background: var(--color-primary);
-								color: #fff;
-								box-shadow: none;
-							}
+						&::after {
+							border-left-style: solid;
+							border-left-color: var(--color-primary);
 						}
 					}
 
