@@ -15,7 +15,7 @@
       for (const field of elements) if (field.checkValidity()) style.setProperty('--' + field.name, field.value);
     "
   >
-    <section id="wallet">
+    <section id="wallet" class="card">
       <h2>Balance</h2>
       <strong>$<output name="balance">24.60</output></strong>
       <figure aria-label="Balance gauge, with the auto top-up trigger">
@@ -29,7 +29,7 @@
       </ol>
     </section>
 
-    <section id="add-credits">
+    <section id="add-credits" class="card">
       <h2>Add credits</h2>
       <label>
         <input
@@ -67,7 +67,7 @@
       <p>Each top-up is final (EU/EEA: you waive the 14-day right of withdrawal).</p>
     </section>
 
-    <section id="auto-top-up">
+    <section id="auto-top-up" class="card">
       <h2>
         <label>
           <input type="checkbox" role="switch" onchange="settings.disabled = !checked">
@@ -97,7 +97,7 @@
       <p>Each top-up is final (EU/EEA: you waive the 14-day right of withdrawal).</p>
     </section>
 
-    <section id="payment-card">
+    <section id="payment-card" class="card">
       <h2>Payment card</h2>
       <figure>
         <div aria-hidden="true">•••• 4242</div>
@@ -109,7 +109,7 @@
       <p>Charged only when you add credits or auto top-up runs.</p>
     </section>
 
-    <section id="credit-history">
+    <section id="credit-history" class="card">
       <h2>Credit history</h2>
       <table>
         {% for credit in credit_history %}
@@ -127,7 +127,7 @@
     </section>
   </form>
 
-  <section id="subscriptions">
+  <section id="subscriptions" class="card">
     <h2>Subscriptions</h2>
     {% for sub in subscriptions %}
     <input type="checkbox" hidden {{ "checked" if sub.linked }}>
