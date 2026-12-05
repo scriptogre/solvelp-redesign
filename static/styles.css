@@ -419,17 +419,7 @@
 	/* Button */
 
 	/* 3D colors */
-	:where(
-		button,
-		.primary,
-		.danger,
-		.google,
-		[icon="power"],
-		label:has(> [type="radio"][hidden]),
-		.sidebar :is(summary, fieldset > label),
-		[type="range"],
-		[role="switch"]
-	) {
+	:where(button, .button, [type="range"], [role="switch"]) {
 		--button-3d-gradient-bottom: var(--color-secondary);
 		--button-3d-gradient-top: color-mix(
 			in oklab,
@@ -444,15 +434,7 @@
 		);
 	}
 
-	:where(
-		button,
-		.primary,
-		.danger,
-		.google,
-		[icon="power"],
-		label:has(> [type="radio"][hidden]),
-		.sidebar :is(summary, fieldset > label)
-	) {
+	:where(button, .button) {
 		--button-3d-depth: 3px;
 		--button-3d-offset: 0px;
 		--button-3d-inner-shadow: 0;

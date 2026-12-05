@@ -21,9 +21,9 @@
     </p>
 
     <div>
-      <label class="ghost" icon="power" for="power-{{ instance.id }}" aria-label="Power"></label>
+      <label class="button ghost" icon="power" for="power-{{ instance.id }}" aria-label="Power"></label>
       <button icon="rotate-cw" aria-label="Restart"></button>
-      <a class="primary" href="{{ instance.url }}">Open</a>
+      <a class="button primary" href="{{ instance.url }}">Open</a>
     </div>
   </header>
 
@@ -87,7 +87,7 @@
       {% endfor %}
     </ul>
     <details>
-      <summary class="ghost" icon="plus">Add collaborator</summary>
+      <summary class="button ghost" icon="plus">Add collaborator</summary>
       <form>
         <span icon="user"></span>
         <input type="email" placeholder="Email address" aria-label="Email address">
@@ -119,7 +119,7 @@
     </form>
     {% endfor %}
     <details>
-      <summary class="ghost" icon="plus">Publish an app</summary>
+      <summary class="button ghost" icon="plus">Publish an app</summary>
       <form>
         <input type="number" placeholder="Port" aria-label="Port">
         <input placeholder="Web address" aria-label="Web address">
@@ -132,7 +132,7 @@
     <legend icon="cpu">Memory</legend>
     <p>Changes apply when the instance restarts.</p>
     {% for gb in [2, 4, 8, 16] %}
-    <label>
+    <label class="button">
       <input
         type="radio"
         name="memory-{{ instance.id }}"
