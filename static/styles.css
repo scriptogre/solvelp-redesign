@@ -1313,12 +1313,12 @@
 
           &:disabled {
             background: var(--color-secondary);
-            color: color-mix(in oklab, var(--color-muted-foreground) 60%, transparent);
+            opacity: 0.45;
           }
         }
 
         > i {
-          color: color-mix(in oklab, var(--color-muted-foreground) 60%, transparent);
+          color: var(--color-muted-foreground);
         }
       }
 
@@ -2757,7 +2757,7 @@
               font-family: var(--font-sans);
               letter-spacing: 0.08em;
               text-transform: uppercase;
-              color: color-mix(in oklab, var(--color-muted-foreground) 60%, transparent);
+              color: var(--color-muted-foreground);
             }
           }
 
@@ -2776,7 +2776,7 @@
             }
 
             &:not([href]) {
-              color: color-mix(in oklab, var(--color-muted-foreground) 60%, transparent);
+              color: var(--color-muted-foreground);
             }
 
             &:focus-visible {
@@ -2873,7 +2873,7 @@
         margin-bottom: calc(var(--spacing) * 7);
         text-align: center;
         font-size: var(--text-base);
-        color: color-mix(in oklab, var(--color-muted-foreground) 60%, transparent);
+        color: var(--color-muted-foreground);
 
         strong {
           margin-right: calc(var(--spacing) * 1);
@@ -2908,7 +2908,7 @@
           font-size: var(--text-xs);
           line-height: 1;
           font-family: var(--font-mono);
-          color: color-mix(in oklab, var(--color-muted-foreground) 60%, transparent);
+          color: var(--color-muted-foreground);
 
           /* Zero-height labels land exactly on their gridlines */
           > li {
@@ -2948,7 +2948,7 @@
           font-size: var(--text-xs);
           line-height: normal;
           font-family: var(--font-mono);
-          color: color-mix(in oklab, var(--color-muted-foreground) 60%, transparent);
+          color: var(--color-muted-foreground);
           white-space: nowrap;
         }
 
@@ -3060,7 +3060,7 @@
             font-size: var(--text-xs);
             line-height: calc(var(--spacing) * 4);
             font-family: var(--font-sans);
-            color: color-mix(in oklab, var(--color-muted-foreground) 60%, transparent);
+            color: var(--color-muted-foreground);
           }
 
           /* Tooltips on keyboard focus and on hover-capable devices; on touch, a tap opens the period */
@@ -3154,7 +3154,7 @@
             font-size: var(--text-xs);
             line-height: normal;
             font-family: var(--font-mono);
-            color: color-mix(in oklab, var(--color-muted-foreground) 60%, transparent);
+            color: var(--color-muted-foreground);
           }
         }
       }
