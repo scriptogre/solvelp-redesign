@@ -82,7 +82,7 @@
     --color-faint-foreground: light-dark(var(--color-gray-400), var(--color-gray-500));
     --color-accent: light-dark(var(--color-gray-100), var(--color-gray-800)); /* shadcn accent: hover and pressed surfaces */
     --color-primary: light-dark(var(--color-blue-600), var(--color-blue-500));
-    --color-primary-hover: light-dark(var(--color-blue-700), color-mix(in oklab, var(--color-blue-500), #fff 12%));
+    --color-primary-hover: light-dark(var(--color-blue-700), color-mix(in oklab, var(--color-blue-500), #fff 13%));
     --color-primary-muted: light-dark(var(--color-blue-100), var(--color-blue-900));
     --color-danger: light-dark(var(--color-red-600), var(--color-red-400));
     --color-danger-hover: light-dark(color-mix(in oklab, var(--color-red-600), #000 18%), color-mix(in oklab, var(--color-red-600), #fff 15%));
@@ -389,16 +389,17 @@
     }
 
     &.primary {
-      --button-3d-gradient-top: var(--color-primary);
+      --button-3d-gradient-top: light-dark(var(--color-primary), color-mix(in oklab, var(--color-primary), #fff 13%));
       --button-3d-gradient-bottom: var(--color-primary);
-      --button-3d-side: light-dark(color-mix(in oklab, var(--color-primary), #000 30%), color-mix(in oklab, var(--color-primary), #fff 22.5%));
+      --button-3d-side: light-dark(color-mix(in oklab, var(--color-primary), #000 30%), color-mix(in oklab, var(--color-primary), #fff 5%));
       --button-3d-border: light-dark(transparent, color-mix(in oklab, var(--color-primary), #fff 45%));
       color: #fff;
 
       @media (hover: hover) and (pointer: fine) {
         &:hover {
-          --button-3d-gradient-top: var(--color-primary-hover);
+          --button-3d-gradient-top: light-dark(var(--color-primary-hover), color-mix(in oklab, var(--color-primary-hover), #fff 13%));
           --button-3d-gradient-bottom: var(--color-primary-hover);
+          --button-3d-border: light-dark(transparent, color-mix(in oklab, var(--color-primary), #fff 70%));
         }
       }
 
@@ -467,7 +468,7 @@
     &:disabled {
       --button-3d-depth: 0px;
       opacity: 0.45;
-      cursor: not-allowed;
+      pointer-events: none;
     }
 
     @media (forced-colors: active) {
