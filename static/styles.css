@@ -3520,6 +3520,17 @@
 	}
 
 	/* Public pages */
+	#legal {
+		> h1 {
+			margin-bottom: calc(var(--spacing) * 2);
+		}
+
+		> p {
+			max-width: 40rem;
+			margin-bottom: calc(var(--spacing) * 2);
+		}
+	}
+
 	:is(#tutorials, #stories) {
 		display: grid;
 		gap: calc(var(--spacing) * 16);

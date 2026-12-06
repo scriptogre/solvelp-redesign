@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+
+{% block title %}{{ legal.title }}{% endblock %}
+
+{% block content %}
+<main id="legal">
+  <h1>{{ legal.title }}</h1>
+  <p>Last updated {{ legal.updated }}.</p>
+  <p>{{ legal.summary }}</p>
+  <p><a href="{{ legal.source }}">Read the full {{ legal.title | lower }}</a></p>
+</main>
+{% endblock %}
