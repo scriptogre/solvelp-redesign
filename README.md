@@ -9,11 +9,11 @@ For the other 1%, it uses small inline handlers:
 onchange="settings.disabled = !checked"
 ```
 
-The CSS is one `styles.css` split into layers (`reset`, `tokens`, `base`, `components`, `app`).
+The CSS is a single `styles.css` file split into `@layer`s: `reset`, `tokens`, `base`, `components`, `app`.
 
-It drives all rendering from HTML attributes, which pairs perfectly with [htmx](https://four.htmx.org/), and especially with [morphing](https://four.htmx.org/docs/morphing-swaps-guide/). 
+It drives all rendering from HTML attributes, which pairs well with [htmx](https://four.htmx.org/), and especially with [morphing](https://four.htmx.org/docs/morphing-swaps-guide/). 
 
-Being declarative, it's much easier to reason about compared to a parallel JavaScript state machine.
+This prototype ships no htmx (or `<script>` tag).
 
 ## Start 
 
