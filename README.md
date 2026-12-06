@@ -4,6 +4,18 @@ A static HTML and CSS redesign of [Solveit](https://solve.it.com), rendered with
 
 **Live:** https://solvelp.christiantanul.com
 
+## What this is
+
+Nine pages of markup, one stylesheet, and a small Python file that holds the sample data.
+
+Interactivity comes from native HTML and modern CSS instead of JavaScript. The instance panel and the new-instance dialog are `<dialog closedby="any">` opened with `commandfor`; the account and mobile menus are `popover`; the add and publish forms are `<details>`; the subscription panels are hidden radios that CSS shows with `:has(:checked)`.
+
+The rest of the behaviour is a handful of one-line handlers that flip a DOM attribute and let CSS redraw from the new state. The smallest, from the auto top-up switch:
+
+```html
+onchange="settings.disabled = !checked"
+```
+
 ## Pages
 
 - [Instances](https://solvelp.christiantanul.com/)
