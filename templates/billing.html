@@ -4,15 +4,17 @@
 
 {% block content %}
 <main id="billing">
-  <a icon="arrow-left" href="dashboard.html">Instances</a>
+  <a class="back-link" icon="arrow-left" href="dashboard.html">Instances</a>
   <h1>Billing</h1>
 
   <!-- Outputs follow the wallet balance, slider, and top-up threshold -->
   <form
+    style="--balance: 24.6; --amount: 20; --threshold: 5; --refill: 20"
     oninput="
       if (event?.target == custom) amount.value = custom.value;
       else custom.value = amount.value;
       for (const field of elements) if (field.checkValidity()) style.setProperty('--' + field.name, field.value);
+      addMoney.disabled = !custom.checkValidity();
     "
   >
     <section id="wallet" class="card">
@@ -55,6 +57,7 @@
         <li>$100</li>
       </ol>
       <button
+        name="addMoney"
         class="primary"
         type="button"
         onclick="
@@ -130,8 +133,8 @@
   <section id="subscriptions" class="card">
     <h2>Subscriptions</h2>
     {% for sub in subscriptions %}
-    <input type="checkbox" hidden {{ "checked" if sub.linked }}>
-    <form>
+    <form class="card">
+      <input name="connected" type="checkbox" hidden {{ "checked" if sub.linked }}>
       <i icon="{{ sub.id }}"></i>
       <div>
         <b>{{ sub.name }}</b>
@@ -139,25 +142,25 @@
         <small class="off">Not connected</small>
       </div>
       <footer>
-        <label icon="rotate-cw" aria-label="Replace {{ sub.name }} sign-in">
+        <label class="button ghost" icon="rotate-cw" aria-label="Replace {{ sub.name }} sign-in">
           <input type="radio" name="panel" value="guide" hidden>
         </label>
-        <label class="danger" icon="trash-2" aria-label="Disconnect {{ sub.name }}">
+        <label class="button danger ghost" icon="trash-2" aria-label="Disconnect {{ sub.name }}">
           <input type="radio" name="panel" value="disconnect" hidden>
         </label>
       </footer>
-      <label icon="plus">
+      <label class="button" icon="plus">
         Connect
         <input type="radio" name="panel" value="guide" hidden>
       </label>
 
       <aside class="disconnect">
         <p>Disconnect {{ sub.name }}?</p>
-        <button type="reset">Cancel</button>
+        <button class="ghost" type="reset">Cancel</button>
         <button
           class="danger"
-          type="button"
-          onclick="form.reset(); form.previousElementSibling.checked = false"
+          type="reset"
+          onclick="connected.defaultChecked=false"
         >Disconnect</button>
       </aside>
 
@@ -165,10 +168,16 @@
         <ol>
           <li>
             Run this in a terminal
-            <code
-              tabindex="0"
-              onclick="navigator.clipboard.writeText(this.textContent)"
-            >{{ sub.command }}</code>
+            <div class="copy-field">
+              <code>{{ sub.command }}</code>
+              <button
+                class="ghost"
+                type="button"
+                icon="copy"
+                aria-label="Copy command"
+                onclick="navigator.clipboard.writeText(previousElementSibling.textContent).then(()=>animate({'--copied':[1,1]},2000))"
+              ></button>
+            </div>
           </li>
           <li>Sign in when your browser opens</li>
           <li>
@@ -179,11 +188,11 @@
           </li>
         </ol>
         <footer>
-          <button type="reset">Cancel</button>
+          <button class="ghost" type="reset">Cancel</button>
           <button
             class="primary"
-            type="button"
-            onclick="form.reset(); form.previousElementSibling.checked = true"
+            type="reset"
+            onclick="connected.defaultChecked=true"
           >Connect</button>
         </footer>
       </aside>

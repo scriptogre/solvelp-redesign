@@ -6,6 +6,7 @@
 >
   <header>
     <button
+      class="ghost"
       icon="x"
       commandfor="sidebar-{{ instance.id }}"
       command="close"
@@ -20,9 +21,18 @@
     </p>
 
     <div>
-      <label icon="power" for="power-{{ instance.id }}" aria-label="Power"></label>
-      <button icon="rotate-cw" aria-label="Restart"></button>
-      <a class="primary" href="{{ instance.url }}">Open</a>
+      <label class="button ghost power" icon="power" for="power-{{ instance.id }}" aria-label="Power"></label>
+      <button
+        class="restart"
+        icon="rotate-cw"
+        aria-label="Restart"
+        {{ "inert" if instance.state != "running" }}
+      ></button>
+      <a
+        class="button primary open"
+        href="{{ instance.url }}"
+        {{ "inert" if instance.state != "running" }}
+      >Open</a>
     </div>
   </header>
 
@@ -48,10 +58,16 @@
       {{ "checked" if instance.guest_link }}
     >
     <p>Anyone with the link can open it without signing in.</p>
-    <code
-      tabindex="0"
-      onclick="navigator.clipboard.writeText(this.textContent)"
-    >https://{{ instance.name }}.solve.it.com</code>
+    <div class="copy-field">
+      <code>https://{{ instance.name }}.solve.it.com</code>
+      <button
+        class="ghost"
+        type="button"
+        icon="copy"
+        aria-label="Copy public link"
+        onclick="navigator.clipboard.writeText(previousElementSibling.textContent).then(()=>animate({'--copied':[1,1]},2000))"
+      ></button>
+    </div>
   </section>
 
   <section>
@@ -77,7 +93,7 @@
         <strong>{{ person.name }}</strong>
         <small>{{ person.email }}</small>
         <button
-          class="danger"
+          class="danger ghost"
           icon="trash-2"
           aria-label="Remove {{ person.name }}"
           onclick="parentNode.remove()"
@@ -86,11 +102,11 @@
       {% endfor %}
     </ul>
     <details>
-      <summary icon="plus">Add collaborator</summary>
+      <summary class="button ghost" icon="plus">Add collaborator</summary>
       <form>
         <span icon="user"></span>
         <input type="email" placeholder="Email address" aria-label="Email address">
-        <button type="reset" icon="x" aria-label="Cancel"></button>
+        <button class="ghost" type="reset" icon="x" aria-label="Cancel"></button>
       </form>
     </details>
   </section>
@@ -107,9 +123,9 @@
     <form>
       <input type="number" value="{{ app.port }}" aria-label="Port">
       <input value="{{ app.address }}" aria-label="Web address">
-      <button type="reset" icon="x" aria-label="Cancel"></button>
+      <button class="ghost" type="reset" icon="x" aria-label="Cancel"></button>
       <button
-        class="danger"
+        class="danger ghost"
         type="button"
         icon="trash-2"
         aria-label="Remove"
@@ -118,11 +134,11 @@
     </form>
     {% endfor %}
     <details>
-      <summary icon="plus">Publish an app</summary>
+      <summary class="button ghost" icon="plus">Publish an app</summary>
       <form>
         <input type="number" placeholder="Port" aria-label="Port">
         <input placeholder="Web address" aria-label="Web address">
-        <button type="reset" icon="x" aria-label="Cancel"></button>
+        <button class="ghost" type="reset" icon="x" aria-label="Cancel"></button>
       </form>
     </details>
   </section>
@@ -131,7 +147,7 @@
     <legend icon="cpu">Memory</legend>
     <p>Changes apply when the instance restarts.</p>
     {% for gb in [2, 4, 8, 16] %}
-    <label>
+    <label class="button">
       <input
         type="radio"
         name="memory-{{ instance.id }}"
