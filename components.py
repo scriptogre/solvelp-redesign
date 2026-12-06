@@ -5,8 +5,6 @@ from hashlib import sha256
 from fasthtml.common import *
 from fasthtml.common import fh_cfg
 
-# FastHTML derives a field's name from its id. The design has ids without names, so keep the
-# derived name off. Without this, the instance power checkbox gains name="power-1".
 fh_cfg['auto_name'] = False
 
 avatar_colors = ("blue", "green", "pink", "orange")
@@ -23,7 +21,7 @@ def avatar_color(key):
     return avatar_colors[int.from_bytes(digest[:2]) % len(avatar_colors)]
 
 
-# Shared
+# Shared Components
 
 def Avatar(name, key=None):
     "A round badge with someone's initials"
@@ -31,7 +29,7 @@ def Avatar(name, key=None):
 
 
 def BackLink():
-    "A link back to the Instances page"
+    "A link back to Instances"
     return A("Instances", cls="back-link", icon="arrow-left", href="index.html")
 
 
@@ -46,7 +44,7 @@ def LinkList(links):
 
 
 def CopyButton(label):
-    "A small button that copies the text of the block it sits in"
+    "A button that copies text"
     js = "navigator.clipboard.writeText(parentNode.textContent).then(()=>this.animate({'--copied':[1,1]},2000))"
     return Button(cls="copy-button", type="button", icon="copy", aria_label=label, onclick=js)
 
@@ -61,7 +59,7 @@ def AddForm(label, *fields):
 # Instances
 
 def InstanceRow(instance, user):
-    "One instance: power and restart, its name and last use, then Open and its settings"
+    "A row for an instance including power and restart buttons, its name and last time it was used, Open and its settings"
     running = instance["state"] == "running"
     inert = None if running else True
     name = instance["name"]
@@ -149,7 +147,7 @@ def Collaborators(instance, user):
 
 
 def PublishedApps(instance):
-    "Web addresses for apps on the instance; port 5001 is always Solveit itself"
+    "Web addresses for apps on the instance (port 5001 is always Solveit)"
     fixed = Form(
         Input(type="number", value="5001", aria_label="Port", disabled=True),
         Input(value=f"{instance['name']}.solve.it.com", aria_label="Web address", disabled=True),
@@ -171,7 +169,7 @@ def PublishedApps(instance):
 
 
 def Memory(instance):
-    "The memory size, picked from four buttons; the change applies on restart"
+    "The memory of an instance, picked from preset choices"
     def size(gb):
         "One memory size, as a button wrapping a hidden radio"
         radio = Input(type="radio", name=f"memory-{instance['id']}", checked=True if instance["memory"] == gb else None)
