@@ -433,6 +433,11 @@ def build():
             )
         )
 
+    # The site root needs a page; Instances is the first page in the README
+    (output / "index.html").write_text(
+        '<meta http-equiv="refresh" content="0; url=dashboard.html">\n'
+    )
+
     # Usage: one page per period, so every chart link resolves; usage.html is the latest month
     for stale in output.glob("usage*.html"):
         stale.unlink()
