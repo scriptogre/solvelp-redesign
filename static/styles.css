@@ -3520,6 +3520,27 @@
 	}
 
 	/* Public pages */
+	#legal {
+		max-width: 48rem;
+
+		> :is(h1, h2, h3) {
+			margin-block: calc(var(--spacing) * 4) calc(var(--spacing) * 2);
+			line-height: 1.25;
+		}
+
+		> h1 {
+			margin-top: 0;
+		}
+
+		> :is(p, ul, ol, blockquote) {
+			margin-bottom: calc(var(--spacing) * 3);
+		}
+
+		> :is(ul, ol) {
+			padding-left: calc(var(--spacing) * 6);
+		}
+	}
+
 	:is(#tutorials, #stories) {
 		display: grid;
 		gap: calc(var(--spacing) * 16);

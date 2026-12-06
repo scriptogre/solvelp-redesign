@@ -304,6 +304,12 @@ def usage_periods(rows):
     return days | {day[:7] for day in days} | {day[:4] for day in days}
 
 
+legal_pages = {
+    "privacy": {"title": "Privacy Policy", "file": "privacy.html"},
+    "terms": {"title": "Terms and Conditions", "file": "terms.html"},
+}
+
+
 def money(amount):
     return f"${amount:.2f}"
 
@@ -425,6 +431,18 @@ def build():
     for page in ("dashboard", "billing"):
         (output / f"{page}.html").write_text(
             templates.get_template(f"{page}.html").render(data | {"page": page})
+        )
+    for page, legal in legal_pages.items():
+        (output / f"{page}.html").write_text(
+            templates.get_template("legal.html").render(
+                data
+                | {
+                    "user": None,
+                    "page": page,
+                    "legal": legal
+                    | {"body": (Path("content") / legal["file"]).read_text()},
+                }
+            )
         )
     for page in ("signin", "stories", "tutorials"):
         (output / f"{page}.html").write_text(
