@@ -10,7 +10,7 @@ from datetime import date
 from decimal import Decimal
 from pathlib import Path
 
-from fasthtml.common import to_xml
+from fasthtml.common import dict2obj, to_xml
 
 import app
 
@@ -453,25 +453,25 @@ def write(output, name, node): (output / f"{name}.html").write_text(to_xml(node,
 
 
 def build():
-    data = make_data()
+    data = dict2obj(make_data())
     output = Path("dist")
     output.mkdir(exist_ok=True)
     shutil.copytree("static", output / "static", dirs_exist_ok=True)
-    write(output, "index", app.Instances(data))
-    write(output, "billing", app.Billing(data))
-    for page, legal in legal_pages.items():
-        body = (Path("static/content") / legal["file"]).read_text()
-        write(output, page, app.Legal(page, legal["title"], body))
+    write(output, "index", app.Instances(data.instances, data.user))
+    write(output, "billing", app.Billing(data.credit_history, data.credit_total, data.subscriptions, data.user))
+    for page, legal in dict2obj(legal_pages).items():
+        body = (Path("static/content") / legal.file).read_text()
+        write(output, page, app.Legal(page, legal.title, body))
     write(output, "signin", app.SignIn())
-    write(output, "stories", app.Stories(data))
-    write(output, "tutorials", app.Tutorials(data))
-    write(output, "home", app.Landing(data))
+    write(output, "stories", app.Stories(data.stories))
+    write(output, "tutorials", app.Tutorials(data.tutorials))
+    write(output, "home", app.Landing(data.landing))
 
     # Usage: one page per period, so every chart link resolves; usage.html is the latest month
     for stale in output.glob("usage*.html"):
         stale.unlink()
-    for period in usage_periods(data["usage"]):
-        node = app.Usage(prepare_usage(data["usage"], period), data["user"])
+    for period in usage_periods(data.usage):
+        node = app.Usage(dict2obj(prepare_usage(data.usage, period)), data.user)
         (output / usage_page(period)).write_text(to_xml(node, indent=False))
     shutil.copy(
         output / usage_page(max(row["date"] for row in data["usage"])[:7]),

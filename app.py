@@ -7,11 +7,10 @@ site = AttrDict(name="Solveit", description="Take back your agency. Achieve mast
                 og_image="https://solvelp.christiantanul.com/static/og.png")
 
 
-def Instances(data):
+def Instances(instances, user):
     "Your instances, then the ones shared with you"
-    user = data["user"]
-    yours = [InstanceRow(i, user) for i in data["instances"] if not i["owner"]]
-    shared = [InstanceRow(i, user) for i in data["instances"] if i["owner"]]
+    yours = [InstanceRow(i, user) for i in instances if not i.owner]
+    shared = [InstanceRow(i, user) for i in instances if i.owner]
     main = Main(
         H1("Instances"),
         Button("New instance", icon="plus", commandfor="new-instance", command="show-modal"),
@@ -22,14 +21,14 @@ def Instances(data):
     return Shell(site, "Instances", main, page="dashboard", user=user)
 
 
-def Billing(data):
+def Billing(history, total, subscriptions, user):
     "Balance, adding credits, auto top-up, the card and its history, then subscriptions"
     form = Form(
         Wallet(),
         AddCredits(),
         AutoTopUp(),
         PaymentCard(),
-        CreditHistory(data["credit_history"], data["credit_total"]),
+        CreditHistory(history, total),
         style="--balance: 24.6; --amount: 20; --threshold: 5; --refill: 20",
         oninput="""
             if (event?.target == custom) amount.value = custom.value;
@@ -38,18 +37,18 @@ def Billing(data):
             addMoney.disabled = !custom.checkValidity();
         """,
         enctype=None)
-    main = Main(BackLink(), H1("Billing"), form, Subscriptions(data["subscriptions"]), id="billing")
-    return Shell(site, "Billing", main, page="billing", user=data["user"])
+    main = Main(BackLink(), H1("Billing"), form, Subscriptions(subscriptions), id="billing")
+    return Shell(site, "Billing", main, page="billing", user=user)
 
 
 def Usage(usage, user):
     "Usage for a period (day/week/month) as a chart and a breakdown by instance"
     report = Article(
         PeriodNav(usage),
-        P(Strong(usage["total"]), " spent"),
+        P(Strong(usage.total), " spent"),
         UsageChart(usage),
-        SpendLegend(usage["kinds"]),
-        ByInstance(usage["instances"]),
+        SpendLegend(usage.kinds),
+        ByInstance(usage.instances),
         cls="card")
     return Shell(site, "Usage", Main(BackLink(), H1("Usage"), report, id="usage"), page="usage", user=user)
 
@@ -66,38 +65,35 @@ def SignIn():
     return Shell(site, "Sign in", Main(card, id="signin"), page="signin")
 
 
-def Landing(data):
+def Landing(landing):
     "The public front page"
-    d = data["landing"]
     main = Main(
-        Hero(d["attn_code"]),
-        HowItWorks(d["duckdb_code"], d["brew_code"]),
-        UseCases(d["use_cases"]),
-        Values(d["pitch"], d["method"]),
-        Community(d["quotes"]),
-        Pricing(d["points"]),
+        Hero(landing.attn_code),
+        HowItWorks(landing.duckdb_code, landing.brew_code),
+        UseCases(landing.use_cases),
+        Values(landing.pitch, landing.method),
+        Community(landing.quotes),
+        Pricing(landing.points),
         id="landing")
     return Shell(site, "Take back your agency", main, page="landing")
 
 
-def Tutorials(data):
+def Tutorials(tutorials):
     "Places to learn Solveit, including the Discord, the short dialogs, and the course lessons"
-    t = data["tutorials"]
     intro = Header(
         H1("Tutorials"),
         P("Short dialogs to learn Solveit, plus the ", Em("How to Solve It With Code"), " recordings."),
         P("If you get stuck, ask questions on our Discord."),
-        A("Join Discord", icon="discord", href=t["discord"], target="_blank", rel="noopener", cls="button"))
-    main = Main(intro, Dialogs(t["dialogs"]), Lessons(t["lessons"], t["lesson_thumb"]), id="tutorials")
+        A("Join Discord", icon="discord", href=tutorials.discord, target="_blank", rel="noopener", cls="button"))
+    main = Main(intro, Dialogs(tutorials.dialogs), Lessons(tutorials.lessons, tutorials.lesson_thumb), id="tutorials")
     return Shell(site, "Tutorials", main, page="tutorials")
 
 
-def Stories(data):
+def Stories(stories):
     "Stories written by the community and quotes from the course"
-    s = data["stories"]
-    showcase = A("community showcase", href=s["showcase"], target="_blank", rel="noopener")
+    showcase = A("community showcase", href=stories.showcase, target="_blank", rel="noopener")
     intro = Header(H1("Stories"), P("Write-ups and quotes from the community. More projects in the ", showcase, "."))
-    main = Main(intro, Projects(s["projects"]), Quotes(s["quotes"]), id="stories")
+    main = Main(intro, Projects(stories.projects), Quotes(stories.quotes), id="stories")
     return Shell(site, "Stories", main, page="stories")
 
 

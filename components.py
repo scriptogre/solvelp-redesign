@@ -60,23 +60,23 @@ def AddForm(label, *fields):
 
 def InstanceRow(instance, user):
     "A row for an instance including power and restart buttons, its name and last time it was used, Open and its settings"
-    running = instance["state"] == "running"
+    running = instance.state == "running"
     inert = None if running else True
-    name = instance["name"]
-    power = Input(id=f"power-{instance['id']}", cls="button power", icon="power", type="checkbox",
+    name = instance.name
+    power = Input(id=f"power-{instance.id}", cls="button power", icon="power", type="checkbox",
         aria_label=f"Power {name}", checked=True if running else None,
         onchange="closest('.instance').querySelectorAll('.restart,.open').forEach(e=>e.inert=!checked)")
     details = Dl(
         Dt("Last used"),
-        Dd(Time(instance["last_used"], datetime=instance["last_used_at"])),
-        *([Dt("Owner"), Dd(instance["owner"])] if instance["owner"] else []))
+        Dd(Time(instance.last_used, datetime=instance.last_used_at)),
+        *([Dt("Owner"), Dd(instance.owner)] if instance.owner else []))
     return Li(
         power,
         Button(cls="restart", icon="rotate-cw", aria_label=f"Restart {name}", inert=inert),
         H3(name),
         details,
-        A("Open", cls="button primary open", href=instance["url"], inert=inert, aria_label=f"Open {name}"),
-        Button(cls="ghost", icon="settings", commandfor=f"sidebar-{instance['id']}", command="show-modal",
+        A("Open", cls="button primary open", href=instance.url, inert=inert, aria_label=f"Open {name}"),
+        Button(cls="ghost", icon="settings", commandfor=f"sidebar-{instance.id}", command="show-modal",
             aria_label=f"Settings for {name}"),
         InstanceSidebar(instance, user),
         cls="instance card")
@@ -84,21 +84,21 @@ def InstanceRow(instance, user):
 
 def InstanceSidebar(instance, user):
     "The panel that opens from an instance's settings button"
-    inert = None if instance["state"] == "running" else True
-    owner = instance["owner"]
+    inert = None if instance.state == "running" else True
+    owner = instance.owner
     status = P(
         Span(role="status"),
         " · ",
         f"Shared by {owner} · " if owner else "",
         "Last used ",
-        Time(instance["last_used"], datetime=instance["last_used_at"]))
+        Time(instance.last_used, datetime=instance.last_used_at))
     controls = Div(
-        Label(cls="button power", icon="power", **{"for": f"power-{instance['id']}"}, aria_label="Power"),
+        Label(cls="button power", icon="power", **{"for": f"power-{instance.id}"}, aria_label="Power"),
         Button(cls="restart", icon="rotate-cw", aria_label="Restart", inert=inert),
-        A("Open", cls="button primary open", href=instance["url"], inert=inert))
+        A("Open", cls="button primary open", href=instance.url, inert=inert))
     head = Header(
-        Button(cls="ghost", icon="x", commandfor=f"sidebar-{instance['id']}", command="close", aria_label="Close"),
-        H2(instance["name"], contenteditable=None if owner else "plaintext-only"),
+        Button(cls="ghost", icon="x", commandfor=f"sidebar-{instance.id}", command="close", aria_label="Close"),
+        H2(instance.name, contenteditable=None if owner else "plaintext-only"),
         status,
         controls)
     if owner: sections = [OwnerSection(owner)]
@@ -107,7 +107,7 @@ def InstanceSidebar(instance, user):
         Button("Download instance", icon="download"),
         None if owner else Button("Delete instance…", cls="danger", icon="trash-2"))
     return Dialog(head, *sections, foot,
-        id=f"sidebar-{instance['id']}", cls="sidebar", aria_label=instance["name"], closedby="any")
+        id=f"sidebar-{instance.id}", cls="sidebar", aria_label=instance.name, closedby="any")
 
 
 def OwnerSection(owner):
@@ -121,10 +121,10 @@ def OwnerSection(owner):
 
 def PublicAccess(instance):
     "The switch that lets anyone with the link open the instance, and the link itself"
-    url = f"https://{instance['name']}.solve.it.com"
+    url = f"https://{instance.name}.solve.it.com"
     return Section(
         H3("Public access", icon="globe"),
-        Input(type="checkbox", role="switch", aria_label="Public access", checked=True if instance["guest_link"] else None),
+        Input(type="checkbox", role="switch", aria_label="Public access", checked=True if instance.guest_link else None),
         P("Anyone with the link can open it without signing in."),
         Pre(Code(url), CopyButton("Copy public link")))
 
@@ -134,9 +134,9 @@ def Collaborators(instance, user):
     def remove(name):
         "A button that takes one collaborator off the list"
         return Button(cls="danger ghost", icon="trash-2", aria_label=f"Remove {name}", onclick="parentNode.remove()")
-    you = Li(Avatar(user["name"], user["email"]), Strong(user["name"], Small("Owner")), Small(user["email"]))
-    others = [Li(Avatar(p["name"], p["email"]), Strong(p["name"]), Small(p["email"]), remove(p["name"]))
-        for p in instance["people"]]
+    you = Li(Avatar(user.name, user.email), Strong(user.name, Small("Owner")), Small(user.email))
+    others = [Li(Avatar(p.name, p.email), Strong(p.name), Small(p.email), remove(p.name))
+        for p in instance.people]
     return Section(
         H3("Collaborators", icon="users"),
         P("Can open, start & stop, and download files."),
@@ -150,14 +150,14 @@ def PublishedApps(instance):
     "Web addresses for apps on the instance (port 5001 is always Solveit)"
     fixed = Form(
         Input(type="number", value="5001", aria_label="Port", disabled=True),
-        Input(value=f"{instance['name']}.solve.it.com", aria_label="Web address", disabled=True),
+        Input(value=f"{instance.name}.solve.it.com", aria_label="Web address", disabled=True),
         I(icon="lock", title="Solveit always uses port 5001"),
         enctype=None)
     apps = [Form(
-        Input(type="number", value=str(app["port"]), aria_label="Port"),
-        Input(value=app["address"], aria_label="Web address"),
+        Input(type="number", value=str(app.port), aria_label="Port"),
+        Input(value=app.address, aria_label="Web address"),
         Button(cls="danger ghost", type="button", icon="trash-2", aria_label="Remove", onclick="parentNode.remove()"),
-        enctype=None) for app in instance["apps"]]
+        enctype=None) for app in instance.apps]
     return Section(
         H3("Published apps", icon="link"),
         P("Give apps on ports 6000–9999 a web address."),
@@ -172,7 +172,7 @@ def Memory(instance):
     "The memory of an instance, picked from preset choices"
     def size(gb):
         "One memory size, as a button wrapping a hidden radio"
-        radio = Input(type="radio", name=f"memory-{instance['id']}", checked=True if instance["memory"] == gb else None)
+        radio = Input(type="radio", name=f"memory-{instance.id}", checked=True if instance.memory == gb else None)
         return Label(radio, str(gb), cls="button")
     return Fieldset(
         Legend("Memory", icon="cpu"),
@@ -257,7 +257,7 @@ def PaymentCard():
 
 def CreditHistory(history, total):
     "Every credit added so far, as a receipt with a total"
-    rows = [Tr(Td(Time(r["date"])), Td(r["description"]), Td(r["amount"])) for r in history]
+    rows = [Tr(Td(Time(r.date)), Td(r.description), Td(r.amount)) for r in history]
     return Section(
         H2("Credit history"),
         Table(*rows, Tr(Th("Total", colspan="2"), Td(total))),
@@ -269,7 +269,7 @@ def Subscription(sub):
     def panel(value):
         "A hidden radio that opens one of the subscription's panels"
         return Input(type="radio", name="panel", value=value, hidden=True)
-    name = sub["name"]
+    name = sub.name
     actions = Footer(
         Label(panel("guide"), cls="button ghost", icon="rotate-cw", aria_label=f"Replace {name} sign-in"),
         Label(panel("disconnect"), cls="button danger ghost", icon="trash-2", aria_label=f"Disconnect {name}"))
@@ -279,9 +279,9 @@ def Subscription(sub):
         Button("Disconnect", cls="danger", type="reset", onclick="connected.defaultChecked=false"),
         cls="disconnect")
     steps = Ol(
-        Li("Run this in a terminal", Pre(Code(sub["command"]), CopyButton("Copy command"))),
+        Li("Run this in a terminal", Pre(Code(sub.command), CopyButton("Copy command"))),
         Li("Sign in when your browser opens"),
-        Li(Label(sub["paste"], Textarea(rows="2", spellcheck="false", placeholder=sub["placeholder"]))))
+        Li(Label(sub.paste, Textarea(rows="2", spellcheck="false", placeholder=sub.placeholder))))
     guide = Aside(
         steps,
         Footer(
@@ -289,9 +289,9 @@ def Subscription(sub):
             Button("Connect", cls="primary", type="reset", onclick="connected.defaultChecked=true")),
         cls="guide")
     return Form(
-        Input(name="connected", type="checkbox", hidden=True, checked=True if sub["linked"] else None),
-        I(icon=sub["id"]),
-        Div(B(name), Small(sub["plan"], cls="on"), Small("Not connected", cls="off")),
+        Input(name="connected", type="checkbox", hidden=True, checked=True if sub.linked else None),
+        I(icon=sub.id),
+        Div(B(name), Small(sub.plan, cls="on"), Small("Not connected", cls="off")),
         actions,
         Label("Connect", panel("guide"), cls="button", icon="plus"),
         disconnect,
@@ -308,13 +308,13 @@ def Subscriptions(subs):
 
 def PeriodNav(usage):
     "Previous and next around the period's title, then the Day, Month and Year switch"
-    scale = usage["scale"].lower()
+    scale = usage.scale.lower()
     period = Nav(
-        A(icon="chevron-left", aria_label=f"Previous {scale}", href=usage["previous"]),
-        H2(Small(usage["scale"]), f" {usage['title']}"),
-        A(icon="chevron-right", aria_label=f"Next {scale}", href=usage["next"]),
+        A(icon="chevron-left", aria_label=f"Previous {scale}", href=usage.previous),
+        H2(Small(usage.scale), f" {usage.title}"),
+        A(icon="chevron-right", aria_label=f"Next {scale}", href=usage.next),
         aria_label="Period")
-    scales = [A(s["name"], href=s["href"], aria_current="page" if s["current"] else None) for s in usage["scales"]]
+    scales = [A(s.name, href=s.href, aria_current="page" if s.current else None) for s in usage.scales]
     return Header(period, Nav(*scales, aria_label="Scale"))
 
 
@@ -322,26 +322,26 @@ def UsageChart(usage):
     "One stacked bar per day or month, a colour per kind of spend, with the axis beside it"
     def bar(b):
         "One bar, stacked from its kinds of spend, linking to that period"
-        parts = [I(data_kind=kind, style=f"--amount: {amount}") for kind, amount in b["parts"].items()]
-        return Li(A(*parts, href=b["href"], aria_current=b["current"], data_label=b["label"], data_total=b["total"]))
+        parts = [I(data_kind=kind, style=f"--amount: {amount}") for kind, amount in b.parts.items()]
+        return Li(A(*parts, href=b.href, aria_current=b.current, data_label=b.label, data_total=b.total))
     return Figure(
-        Ol(*map(Li, usage["axis"]), aria_hidden="true"),
-        Ol(*map(bar, usage["bars"])),
-        Figcaption(*[Span(b["tick"]) for b in usage["bars"]], aria_hidden="true"),
-        style=f"--max: {usage['max']}")
+        Ol(*map(Li, usage.axis), aria_hidden="true"),
+        Ol(*map(bar, usage.bars)),
+        Figcaption(*[Span(b.tick) for b in usage.bars], aria_hidden="true"),
+        style=f"--max: {usage.max}")
 
 
 def SpendLegend(kinds):
     "What each colour means, and how much went to it"
-    return Ul(*[Li(k["name"], " ", B(k["spent"]), data_kind=k["id"]) for k in kinds], aria_label="Legend")
+    return Ul(*[Li(k.name, " ", B(k.spent), data_kind=k.id) for k in kinds], aria_label="Legend")
 
 
 def ByInstance(instances):
     "Spend per instance, each bar sized against the biggest spender"
     def row(i):
         "One instance's name, spend bar and total"
-        parts = [I(data_kind=kind, style=f"flex: {amount}") for kind, amount in i["parts"].items()]
-        return Li(Span(i["name"]), Span(*parts, aria_hidden="true", style=f"width: {i['width']}%"), B(i["spent"]))
+        parts = [I(data_kind=kind, style=f"flex: {amount}") for kind, amount in i.parts.items()]
+        return Li(Span(i.name), Span(*parts, aria_hidden="true", style=f"width: {i.width}%"), B(i.spent))
     return Section(H3("By instance"), Ol(*map(row, instances)))
 
 
@@ -459,7 +459,7 @@ def Projects(projects):
     "Write-ups of things people built with Solveit"
     def item(p):
         "One write-up: its link, summary and author"
-        return Li(A(p["title"], href=p["href"], target="_blank", rel="noopener"), P(p["summary"]), Small(f"by {p['author']}"))
+        return Li(A(p.title, href=p.href, target="_blank", rel="noopener"), P(p.summary), Small(f"by {p.author}"))
     return Section(
         SectionHead("Made with Solveit", P("Write-ups on DNA experiments, Cloudflare tunnels, flow matching, and more.")),
         Ul(*map(item, projects)),
@@ -470,8 +470,8 @@ def Quotes(quotes):
     "Every course quote, with the person's photo, name and role"
     def item(q):
         "One quote, with the person's photo, name and role"
-        photo = Img(src=f"static/photos/{q['photo']}", width=36, height=36, alt="", cls="avatar")
-        return Li(Figure(Blockquote(q["text"]), Figcaption(photo, Strong(q["name"]), Small(q["role"]))))
+        photo = Img(src=f"static/photos/{q.photo}", width=36, height=36, alt="", cls="avatar")
+        return Li(Figure(Blockquote(q.text), Figcaption(photo, Strong(q.name), Small(q.role))))
     return Section(
         SectionHead("What people are saying", P("Course feedback from engineers, professors, and students.")),
         Ul(*map(item, quotes)),
