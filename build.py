@@ -129,10 +129,10 @@ def index():
 
 srv = JupyUvi(app, port=8000)""",
             "use_cases": [
-                ("https://share.solveit.pub/d/116cc7ae098b30901b3807c8914512d5", "Implement the Recursive Language Models paper"),
-                ("https://share.solveit.pub/d/e84c961f286ff8b130d66d6667c787d1", "Learn to structure CSS without Tailwind"),
-                ("https://share.solveit.pub/d/38ab7b1fd0dafd15f7a201a34794db9b", "Explore colour theory and build palette ladders"),
-                ("https://share.solveit.pub/d/84fe5ea7cc7bf88b5ec39b79cc357fb4", "Read a psychology research paper"),
+                ("Implement the Recursive Language Models paper", "https://share.solveit.pub/d/116cc7ae098b30901b3807c8914512d5"),
+                ("Learn to structure CSS without Tailwind", "https://share.solveit.pub/d/e84c961f286ff8b130d66d6667c787d1"),
+                ("Explore colour theory and build palette ladders", "https://share.solveit.pub/d/38ab7b1fd0dafd15f7a201a34794db9b"),
+                ("Read a psychology research paper", "https://share.solveit.pub/d/84fe5ea7cc7bf88b5ec39b79cc357fb4"),
             ],
             "quotes": [
                 ("SolveIt is a really positive use of AI. It's augmenting your skills rather than trying to replace them.",
@@ -464,7 +464,7 @@ def build():
         write(output, page, app.Legal(page, legal["title"], body))
     write(output, "signin", app.SignIn())
     write(output, "stories", app.Stories(data))
-    write(output, "tutorials", app.Tutorials(data["tutorials"]))
+    write(output, "tutorials", app.Tutorials(data))
     write(output, "home", app.Landing(data))
 
     # Usage: one page per period, so every chart link resolves; usage.html is the latest month
