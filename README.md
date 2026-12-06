@@ -6,9 +6,26 @@ A static HTML and CSS redesign of [Solveit](https://solve.it.com), rendered with
 
 ## What this is
 
-All interactivity relies on native HTML controls and modern CSS, with `:has()` and friends, plus minimal JS in the form of vanilla handlers that only switch a DOM attribute and let CSS re-render from the updated state.
+It uses native HTML controls (`input[type=checkbox]`) & modern CSS (`:has()`) for 99% of its interactivity.
 
-The smallest of them, from the auto top-up switch:
+The power key on an instance is a checkbox, and CSS sets the status line and the key's colour from it. No JS:
+
+```html
+<input type="checkbox" class="button power" checked>
+```
+
+```css
+.instance:has(.power:checked) [role="status"]::before { content: "Running"; }
+```
+
+A subscription shows its connect guide when a radio is checked, and its disconnect confirmation when that radio and the connected checkbox are both checked:
+
+```css
+&:not(:has([value="guide"]:checked)) > aside.guide { display: none; }
+&:has(> [name="connected"]:checked):has([value="disconnect"]:checked) > aside.disconnect { display: flex; }
+```
+
+The rest is a handful of one-line handlers that switch a DOM attribute, like the auto top-up switch:
 
 ```html
 onchange="settings.disabled = !checked"
