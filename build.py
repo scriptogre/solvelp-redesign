@@ -428,8 +428,8 @@ def build():
     output = Path("dist")
     output.mkdir(exist_ok=True)
     shutil.copytree("static", output / "static", dirs_exist_ok=True)
-    for page in ("dashboard", "billing"):
-        (output / f"{page}.html").write_text(
+    for page, name in (("dashboard", "index"), ("billing", "billing")):
+        (output / f"{name}.html").write_text(
             templates.get_template(f"{page}.html").render(data | {"page": page})
         )
     for page, legal in legal_pages.items():
@@ -451,7 +451,7 @@ def build():
             )
         )
 
-    (output / "index.html").write_text(
+    (output / "home.html").write_text(
         templates.get_template("landing.html").render(
             data | {"user": None, "page": "landing"}
         )
