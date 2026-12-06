@@ -1,3 +1,9 @@
+@property --copied {
+	syntax: "<number>";
+	inherits: true;
+	initial-value: 0;
+}
+
 @layer reset, tokens, base, components, app;
 
 @layer reset {
@@ -869,6 +875,8 @@
 			content: "";
 			position: absolute;
 			inset: 0;
+			width: var(--icon-size, calc(var(--spacing) * 4));
+			height: var(--icon-size, calc(var(--spacing) * 4));
 			margin: auto;
 			background: currentcolor;
 			mask:
