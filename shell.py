@@ -2,7 +2,7 @@
 
 from fasthtml.common import *
 
-from components import avatar_label, billing, site
+from components import avatar_label
 
 
 def SiteHeader(page, user):
@@ -22,7 +22,7 @@ def SiteHeader(page, user):
 
 def AccountMenu(user):
     head = Header(Span(avatar_label(user["name"]), cls="avatar", aria_hidden="true"), Strong(user["email"]),
-        Small("Balance ", B(f"${billing.balance:.2f}")))
+        Small("Balance ", B("$24.60")))
     links = (A("Billing", icon="credit-card", href="billing.html"), A("Usage", icon="chart-column", href="usage.html"),
         Hr(), A("Sign out", icon="log-out", href="signin.html"))
     return (Button(avatar_label(user["name"]), cls="avatar", popovertarget="account", aria_label="Account"),
@@ -37,7 +37,7 @@ def SiteFooter():
     return Footer(legal, Small("© 2024 onwards AnswerDotAI, Inc. All rights reserved."), social, cls="footer")
 
 
-def PageHead(title):
+def PageHead(site, title):
     metas = [Meta(name="twitter:card", content="summary_large_image"), Meta(property="og:type", content="website"),
         Meta(property="og:site_name", content=site.name), Meta(property="og:title", content=f"{title} · {site.name}"),
         Meta(property="og:description", content=site.description),
@@ -48,5 +48,5 @@ def PageHead(title):
         Link(rel="stylesheet", href="static/styles.css"))
 
 
-def Shell(title, *content, page, user=None):
-    return Html(PageHead(title), Body(SiteHeader(page, user), *content, SiteFooter(), ontouchstart=True), lang="en")
+def Shell(site, title, *content, page, user=None):
+    return Html(PageHead(site, title), Body(SiteHeader(page, user), *content, SiteFooter(), ontouchstart=True), lang="en")

@@ -2,8 +2,11 @@
 
 from fasthtml.common import *
 
-from components import CopyButton, InstanceRow, Subscription, billing, payment_card
+from components import CopyButton, InstanceRow, Subscription
 from shell import Shell
+
+site = AttrDict(name="Solveit", description="Take back your agency. Achieve mastery and love your craft.",
+                og_image="https://solvelp.christiantanul.com/static/og.png")
 
 
 def Instances(data, page="dashboard"):
@@ -11,43 +14,43 @@ def Instances(data, page="dashboard"):
     new = Dialog(Form(H2("New instance"), Input(placeholder="Enter instance name", aria_label="Instance name", required=True),
         Footer(Button("Create", cls="primary"), Button("Cancel", cls="ghost", formnovalidate=True)), method="dialog", enctype=None),
         id="new-instance", cls="card", closedby="any")
-    return Shell("Instances", Main(H1("Instances"), Button(icon="plus", commandfor="new-instance", command="show-modal"),
+    return Shell(site, "Instances", Main(H1("Instances"), Button(icon="plus", commandfor="new-instance", command="show-modal"),
         Section(H2("Yours"), Ul(*[InstanceRow(i, user) for i in data["instances"] if not i["owner"]])),
         Section(H2("Shared with you"), Ul(*[InstanceRow(i, user) for i in data["instances"] if i["owner"]])),
         new, id="dashboard"), page=page, user=user)
 
 
 def Billing(data, page="billing"):
-    wallet = Section(H2("Balance"), Strong("$", Output(f"{billing.balance:.2f}", name="balance")),
+    wallet = Section(H2("Balance"), Strong("$", Output("24.60", name="balance")),
         Figure(Figcaption("Auto top-up"), aria_label="Balance gauge, with the auto top-up trigger"),
         Ol(*[Li(v) for v in ("$0", "$50", "$100", "$150")], aria_hidden="true"), id="wallet", cls="card")
     add = Section(H2("Add credits"),
-        Label(Input(name="custom", type="number", min="1", max="100", value=billing.amount, aria_label="Credit amount in US dollars", required=True)),
-        Input(name="amount", type="range", min="1", max="100", value=billing.amount, aria_label="Credit amount"),
+        Label(Input(name="custom", type="number", min="1", max="100", value="20", aria_label="Credit amount in US dollars", required=True)),
+        Input(name="amount", type="range", min="1", max="100", value="20", aria_label="Credit amount"),
         Ol(Li("$1"), Li("$100"), aria_hidden="true"),
         Button("Add $", name="addMoney", cls="primary", type="button", onclick="""
       balance.value = (+balance.value + +amount.value).toFixed(2);
       form.oninput();
       document.querySelector('#account b').textContent = '$' + balance.value;
     """),
-        Small(f"Charged to •••• {payment_card.last4}"),
+        Small("Charged to •••• 4242"),
         P("Each top-up is final (EU/EEA: you waive the 14-day right of withdrawal)."), id="add-credits", cls="card")
     auto = Section(H2(Label(Input(type="checkbox", role="switch", onchange="settings.disabled = !checked"), "Auto top-up")),
         Fieldset(P("When my balance drops below ",
-        Label(Input(name="threshold", type="number", min="1", max="100", value=billing.threshold, aria_label="Trigger")), ", add ",
-        Label(Input(name="refill", type="number", min="5", max="500", value=billing.refill, aria_label="Amount")), "."),
+        Label(Input(name="threshold", type="number", min="1", max="100", value="5", aria_label="Trigger")), ", add ",
+        Label(Input(name="refill", type="number", min="5", max="500", value="20", aria_label="Amount")), "."),
         P("Add at most ",
         Label(Input(type="number", min="5", max="1000", placeholder="no limit", aria_label="Monthly limit")), " a month."),
         name="settings", disabled=True),
         P("Turning on lets us charge your card when your balance is low."),
         P("Each top-up is final (EU/EEA: you waive the 14-day right of withdrawal)."), id="auto-top-up", cls="card")
-    card = Section(H2("Payment card"), Figure(Div(f"•••• {payment_card.last4}", aria_hidden="true"),
-        Figcaption(B(f"{payment_card.brand} ending {payment_card.last4}"), Small(f"Expires {payment_card.expires}"))),
+    card = Section(H2("Payment card"), Figure(Div("•••• 4242", aria_hidden="true"),
+        Figcaption(B("Visa ending 4242"), Small("Expires 08/28"))),
         P("Charged only when you add credits or auto top-up runs."), id="payment-card", cls="card")
     rows = [Tr(Td(Time(r["date"])), Td(r["description"]), Td(r["amount"])) for r in data["credit_history"]]
     history = Section(H2("Credit history"), Table(*rows, Tr(Th("Total", colspan="2"), Td(data["credit_total"]))),
         id="credit-history", cls="card")
-    form = Form(wallet, add, auto, card, history, style=f"--balance: {billing.balance}; --amount: {billing.amount}; --threshold: {billing.threshold}; --refill: {billing.refill}",
+    form = Form(wallet, add, auto, card, history, style="--balance: 24.6; --amount: 20; --threshold: 5; --refill: 20",
         oninput="""
       if (event?.target == custom) amount.value = custom.value;
       else custom.value = amount.value;
@@ -55,7 +58,7 @@ def Billing(data, page="billing"):
       addMoney.disabled = !custom.checkValidity();
     """, enctype=None)
     subs = Section(H2("Subscriptions"), *[Subscription(s) for s in data["subscriptions"]], id="subscriptions", cls="card")
-    return Shell("Billing", Main(A("Instances", cls="back-link", icon="arrow-left", href="index.html"), H1("Billing"), form, subs,
+    return Shell(site, "Billing", Main(A("Instances", cls="back-link", icon="arrow-left", href="index.html"), H1("Billing"), form, subs,
         id="billing"), page=page, user=data["user"])
 
 
@@ -64,7 +67,7 @@ def SignIn(page="signin"):
         P("New here? Signing in creates your account."),
         A(Img(src="static/google.svg", width=18, height=18, alt=""), "Continue with Google", cls="button google",
         href="index.html"), cls="card")
-    return Shell("Sign in", Main(card, id="signin"), page=page)
+    return Shell(site, "Sign in", Main(card, id="signin"), page=page)
 
 
 def Tutorials(data, page="tutorials"):
@@ -80,7 +83,7 @@ def Tutorials(data, page="tutorials"):
     courses = Section(Header(H2("Course lessons"),
         P("Video sessions with Jeremy Howard and Eric Ries on coding, agents, and startups."), video),
         Ol(*[Li(A(t, href=h, target="_blank", rel="noopener")) for t, h in lessons]), id="lessons")
-    return Shell("Tutorials", Main(head, dialogs, courses, id="tutorials"), page=page)
+    return Shell(site, "Tutorials", Main(head, dialogs, courses, id="tutorials"), page=page)
 
 
 def Landing(data, page="landing"):
@@ -116,7 +119,7 @@ def Landing(data, page="landing"):
         Div(H3("Usage-based"), P(Strong("$3"), " free credits when you add a card"),
             P("After that, only pay for what you actually run."), Ul(*[Li(p) for p in d["points"]]),
             A("Start free", cls="button primary", href="signin.html"), cls="card"), id="pricing")
-    return Shell("Take back your agency", Main(top, how, cases, values, community, pricing, id="landing"), page=page)
+    return Shell(site, "Take back your agency", Main(top, how, cases, values, community, pricing, id="landing"), page=page)
 
 
 def Stories(data, page="stories"):
@@ -130,10 +133,10 @@ def Stories(data, page="stories"):
     quotes = Section(Header(H2("What people are saying"), P("Course feedback from engineers, professors, and students.")),
         Ul(*[Li(Figure(Blockquote(q["text"]), Figcaption(Img(src=f"static/photos/{q['photo']}", width=36, height=36,
         alt="", cls="avatar"), Strong(q["name"]), Small(q["role"])))) for q in s["quotes"]]), id="quotes")
-    return Shell("Stories", Main(head, projects, quotes, id="stories"), page=page)
+    return Shell(site, "Stories", Main(head, projects, quotes, id="stories"), page=page)
 
 
-def Legal(page, title, body): return Shell(title, Main(NotStr(body), id="legal"), page=page)
+def Legal(page, title, body): return Shell(site, title, Main(NotStr(body), id="legal"), page=page)
 
 
 def Usage(usage, user=None, page="usage"):
@@ -152,5 +155,5 @@ def Usage(usage, user=None, page="usage"):
         aria_hidden="true", style=f"width: {i['width']}%"), B(i["spent"])) for i in usage["instances"]]
     article = Article(period, P(Strong(usage["total"]), " spent"), chart, legend, Section(H3("By instance"), Ol(*rows)),
         cls="card")
-    return Shell("Usage", Main(A("Instances", cls="back-link", icon="arrow-left", href="index.html"), H1("Usage"),
+    return Shell(site, "Usage", Main(A("Instances", cls="back-link", icon="arrow-left", href="index.html"), H1("Usage"),
         article, id="usage"), page=page, user=user)
