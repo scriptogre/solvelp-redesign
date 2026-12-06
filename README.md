@@ -16,10 +16,10 @@ uv run build.py
 uv run python -m http.server -d dist 8000
 ```
 
-<img src="docs/dashboard-light.webp" alt="Instances">
+<img src="static/docs/dashboard-light.webp" alt="Instances">
 
-<img src="docs/billing-light.webp" alt="Billing">
+<img src="static/docs/billing-light.webp" alt="Billing">
 
-<img src="docs/usage-light.webp" alt="Usage">
+<img src="static/docs/usage-light.webp" alt="Usage">
 
-<img src="docs/signin-light-dark.webp" alt="Sign in, light and dark">
+<img src="static/docs/signin-light-dark.webp" alt="Sign in, light and dark">

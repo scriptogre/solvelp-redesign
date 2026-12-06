@@ -440,7 +440,7 @@ def build():
                     "user": None,
                     "page": page,
                     "legal": legal
-                    | {"body": (Path("content") / legal["file"]).read_text()},
+                    | {"body": (Path("static/content") / legal["file"]).read_text()},
                 }
             )
         )
