@@ -223,71 +223,6 @@
 		gap: calc(var(--spacing) * 2);
 		border-bottom: 1px solid var(--color-border);
 		background: var(--color-page);
-
-		> nav:not([popover]) {
-			display: flex;
-			align-items: center;
-			gap: calc(var(--spacing) * 1);
-			margin-left: calc(var(--spacing) * 2);
-			margin-right: auto;
-
-			> a {
-				display: inline-flex;
-				align-items: center;
-				height: calc(var(--spacing) * 9);
-				padding-inline: calc(var(--spacing) * 3);
-				border-radius: var(--radius-lg);
-				font-weight: 500;
-				text-decoration: none;
-				color: var(--color-text-subtle);
-				transition:
-					background-color 0.15s ease,
-					color 0.15s ease;
-
-				@media (hover: hover) and (pointer: fine) {
-					&:hover {
-						background: var(--color-secondary);
-						color: var(--color-text);
-					}
-				}
-
-				&[aria-current="page"] {
-					background: var(--color-secondary);
-					font-weight: 600;
-					color: var(--color-text);
-				}
-			}
-		}
-
-		> button {
-			&:has(+ :popover-open) {
-				--button-3d-offset: calc(-1 * var(--button-3d-depth));
-			}
-
-			&[popovertarget="account"] {
-				anchor-name: --account;
-			}
-
-			&[popovertarget="site-menu"] {
-				display: none;
-				anchor-name: --site-menu;
-			}
-		}
-
-		@media (width <= 768px) {
-			> a:first-child {
-				margin-right: auto;
-			}
-
-			> nav:not([popover]),
-			> a.ghost {
-				display: none;
-			}
-
-			> button[popovertarget="site-menu"] {
-				display: inline-flex;
-			}
-		}
 	}
 
 	/* Footer */
@@ -1147,6 +1082,71 @@
 			letter-spacing: -0.01em;
 			text-decoration: none;
 			color: inherit;
+		}
+
+		> nav:not([popover]) {
+			display: flex;
+			align-items: center;
+			gap: calc(var(--spacing) * 1);
+			margin-left: calc(var(--spacing) * 2);
+			margin-right: auto;
+
+			> a {
+				display: inline-flex;
+				align-items: center;
+				height: calc(var(--spacing) * 9);
+				padding-inline: calc(var(--spacing) * 3);
+				border-radius: var(--radius-lg);
+				font-weight: 500;
+				text-decoration: none;
+				color: var(--color-text-subtle);
+				transition:
+					background-color 0.15s ease,
+					color 0.15s ease;
+
+				@media (hover: hover) and (pointer: fine) {
+					&:hover {
+						background: var(--color-secondary);
+						color: var(--color-text);
+					}
+				}
+
+				&[aria-current="page"] {
+					background: var(--color-secondary);
+					font-weight: 600;
+					color: var(--color-text);
+				}
+			}
+		}
+
+		> button {
+			&:has(+ :popover-open) {
+				--button-3d-offset: calc(-1 * var(--button-3d-depth));
+			}
+
+			&[popovertarget="account"] {
+				anchor-name: --account;
+			}
+
+			&[popovertarget="site-menu"] {
+				display: none;
+				anchor-name: --site-menu;
+			}
+		}
+
+		@media (width <= 768px) {
+			> a:first-child {
+				margin-right: auto;
+			}
+
+			> nav:not([popover]),
+			> a.ghost {
+				display: none;
+			}
+
+			> button[popovertarget="site-menu"] {
+				display: inline-flex;
+			}
 		}
 
 		@media (width <= 640px) {
