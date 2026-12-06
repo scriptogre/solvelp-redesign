@@ -1,4 +1,4 @@
-"""Components the pages are built from, grouped by the page that uses them."""
+'Components the pages are built from, grouped by the page that uses them.'
 
 from hashlib import sha256
 
@@ -106,8 +106,7 @@ def InstanceSidebar(instance, user):
     foot = Footer(
         Button("Download instance", icon="download"),
         None if owner else Button("Delete instance…", cls="danger", icon="trash-2"))
-    return Dialog(head, *sections, foot,
-        id=f"sidebar-{instance.id}", cls="sidebar", aria_label=instance.name, closedby="any")
+    return Dialog(head, *sections, foot, id=f"sidebar-{instance.id}", cls="sidebar", aria_label=instance.name, closedby="any")
 
 
 def OwnerSection(owner):
@@ -135,8 +134,7 @@ def Collaborators(instance, user):
         "A button that takes one collaborator off the list"
         return Button(cls="danger ghost", icon="trash-2", aria_label=f"Remove {name}", onclick="parentNode.remove()")
     you = Li(Avatar(user.name, user.email), Strong(user.name, Small("Owner")), Small(user.email))
-    others = [Li(Avatar(p.name, p.email), Strong(p.name), Small(p.email), remove(p.name))
-        for p in instance.people]
+    others = [Li(Avatar(p.name, p.email), Strong(p.name), Small(p.email), remove(p.name)) for p in instance.people]
     return Section(
         H3("Collaborators", icon="users"),
         P("Can open, start & stop, and download files."),
@@ -341,7 +339,10 @@ def ByInstance(instances):
     def row(i):
         "One instance's name, spend bar and total"
         parts = [I(data_kind=kind, style=f"flex: {amount}") for kind, amount in i.parts.items()]
-        return Li(Span(i.name), Span(*parts, aria_hidden="true", style=f"width: {i.width}%"), B(i.spent))
+        return Li(
+            Span(i.name),
+            Span(*parts, aria_hidden="true", style=f"width: {i.width}%"),
+            B(i.spent))
     return Section(H3("By instance"), Ol(*map(row, instances)))
 
 
@@ -360,7 +361,9 @@ def Hero(code):
     intro = Div(
         H1("Take back your agency."),
         P("Achieve mastery and love your craft."),
-        P(A("Start free", cls="button primary", href="signin.html"), A("How it works", cls="button", href="#how")),
+        P(
+            A("Start free", cls="button primary", href="signin.html"),
+            A("How it works", cls="button", href="#how")),
         Small(Strong("$3"), " free credits when you add a card"))
     dialog = Figure(
         P("Can you walk me through self attention slowly?", cls="prompt"),
@@ -459,7 +462,10 @@ def Projects(projects):
     "Write-ups of things people built with Solveit"
     def item(p):
         "One write-up: its link, summary and author"
-        return Li(A(p.title, href=p.href, target="_blank", rel="noopener"), P(p.summary), Small(f"by {p.author}"))
+        return Li(
+            A(p.title, href=p.href, target="_blank", rel="noopener"),
+            P(p.summary),
+            Small(f"by {p.author}"))
     return Section(
         SectionHead("Made with Solveit", P("Write-ups on DNA experiments, Cloudflare tunnels, flow matching, and more.")),
         Ul(*map(item, projects)),

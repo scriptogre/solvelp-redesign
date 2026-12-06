@@ -1,4 +1,4 @@
-"""The page shell: head, site header, account menu and footer."""
+'The page shell: head, site header, account menu and footer.'
 
 from fasthtml.common import *
 
@@ -31,7 +31,10 @@ def AccountMenu(user):
     "Your initials as a button, opening your email, balance, billing, usage and sign out"
     initials = avatar_label(user.name)
     menu = Nav(
-        Header(Span(initials, cls="avatar", aria_hidden="true"), Strong(user.email), Small("Balance ", B("$24.60"))),
+        Header(
+            Span(initials, cls="avatar", aria_hidden="true"),
+            Strong(user.email),
+            Small("Balance ", B("$24.60"))),
         A("Billing", icon="credit-card", href="billing.html"),
         A("Usage", icon="chart-column", href="usage.html"),
         Hr(),

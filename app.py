@@ -4,7 +4,7 @@ from components import *
 from shell import Shell
 
 site = AttrDict(name="Solveit", description="Take back your agency. Achieve mastery and love your craft.",
-                og_image="https://solvelp.christiantanul.com/static/og.png")
+    og_image="https://solvelp.christiantanul.com/static/og.png")
 
 
 def Instances(instances, user):
@@ -50,7 +50,11 @@ def Usage(usage, user):
         SpendLegend(usage.kinds),
         ByInstance(usage.instances),
         cls="card")
-    return Shell(site, "Usage", Main(BackLink(), H1("Usage"), report, id="usage"), page="usage", user=user)
+    return Shell(
+        site,
+        "Usage",
+        Main(BackLink(), H1("Usage"), report, id="usage"),
+        page="usage", user=user)
 
 
 def SignIn():
@@ -85,14 +89,20 @@ def Tutorials(tutorials):
         P("Short dialogs to learn Solveit, plus the ", Em("How to Solve It With Code"), " recordings."),
         P("If you get stuck, ask questions on our Discord."),
         A("Join Discord", icon="discord", href=tutorials.discord, target="_blank", rel="noopener", cls="button"))
-    main = Main(intro, Dialogs(tutorials.dialogs), Lessons(tutorials.lessons, tutorials.lesson_thumb), id="tutorials")
+    main = Main(
+        intro,
+        Dialogs(tutorials.dialogs),
+        Lessons(tutorials.lessons, tutorials.lesson_thumb),
+        id="tutorials")
     return Shell(site, "Tutorials", main, page="tutorials")
 
 
 def Stories(stories):
     "Stories written by the community and quotes from the course"
     showcase = A("community showcase", href=stories.showcase, target="_blank", rel="noopener")
-    intro = Header(H1("Stories"), P("Write-ups and quotes from the community. More projects in the ", showcase, "."))
+    intro = Header(
+        H1("Stories"),
+        P("Write-ups and quotes from the community. More projects in the ", showcase, "."))
     main = Main(intro, Projects(stories.projects), Quotes(stories.quotes), id="stories")
     return Shell(site, "Stories", main, page="stories")
 

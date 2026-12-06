@@ -12,7 +12,7 @@ Pages:
 - [Terms](https://solvelp.christiantanul.com/terms.html)
 
 ```bash
-uv run build.py
+uv run build.py  # renders every page into dist/
 uv run python -m http.server -d dist 8000
 ```
 
