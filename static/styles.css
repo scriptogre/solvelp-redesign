@@ -138,7 +138,7 @@
 @layer base {
 	:root {
 		--control-height: calc(var(--spacing) * 10);
-		--icon-size: 1em;
+		--icon-size: 0.875rem;
 	}
 
 	/* Fonts */
@@ -805,29 +805,8 @@
 		}
 	}
 
-	/* Copy button */
-	.copy-button {
-		position: relative;
-		flex: none;
-		width: calc(var(--spacing) * 7);
-		height: calc(var(--spacing) * 7);
-		padding: 0;
-
-		&::after {
-			content: "";
-			position: absolute;
-			inset: 0;
-			margin: auto;
-			background: currentcolor;
-			mask:
-				url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='none' stroke='black' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M20 6L9 17l-5-5'/%3E%3C/svg%3E")
-				center / contain no-repeat;
-			opacity: var(--copied, 0);
-		}
-	}
-
-	/* Copy field */
-	.copy-field {
+	/* A row that holds a copy button */
+	div:has(> .copy-button) {
 		display: flex;
 		align-items: center;
 		gap: calc(var(--spacing) * 2);
@@ -849,14 +828,35 @@
 		}
 
 		> .copy-button {
-			min-width: 0;
 			margin-left: auto;
-
-			&::before {
-				opacity: calc(1 - var(--copied, 0));
-			}
 		}
 	}
+
+	/* Copy button */
+	.copy-button {
+		position: relative;
+		flex: none;
+		width: calc(var(--spacing) * 7);
+		height: calc(var(--spacing) * 7);
+		padding: 0;
+
+		&::after {
+			content: "";
+			position: absolute;
+			inset: 0;
+			margin: auto;
+			background: currentcolor;
+			mask:
+				url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='none' stroke='black' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M20 6L9 17l-5-5'/%3E%3C/svg%3E")
+				center / contain no-repeat;
+			opacity: var(--copied, 0);
+		}
+
+		&::before {
+			opacity: calc(1 - var(--copied, 0));
+		}
+	}
+
 
 	/* Back link */
 	.back-link {
@@ -1683,7 +1683,7 @@
 					margin-top: calc(var(--spacing) * 2);
 				}
 
-				&:not(:has(> [role="switch"]:checked)) > .copy-field {
+				&:not(:has(> [role="switch"]:checked)) > div:has(> .copy-button) {
 					display: none;
 				}
 			}
@@ -2896,7 +2896,7 @@
 							}
 
 							> p,
-							> .copy-field {
+							> div:has(> .copy-button) {
 								margin-top: calc(var(--spacing) * 2);
 							}
 
