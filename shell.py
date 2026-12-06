@@ -2,7 +2,7 @@
 
 from fasthtml.common import *
 
-from components import avatar_label
+from components import avatar_label, billing, site
 
 
 def SiteHeader(page, user):
@@ -22,7 +22,7 @@ def SiteHeader(page, user):
 
 def AccountMenu(user):
     head = Header(Span(avatar_label(user["name"]), cls="avatar", aria_hidden="true"), Strong(user["email"]),
-        Small("Balance ", B("$24.60")))
+        Small("Balance ", B(f"${billing.balance:.2f}")))
     links = (A("Billing", icon="credit-card", href="billing.html"), A("Usage", icon="chart-column", href="usage.html"),
         Hr(), A("Sign out", icon="log-out", href="signin.html"))
     return (Button(avatar_label(user["name"]), cls="avatar", popovertarget="account", aria_label="Account"),
@@ -39,12 +39,12 @@ def SiteFooter():
 
 def PageHead(title):
     metas = [Meta(name="twitter:card", content="summary_large_image"), Meta(property="og:type", content="website"),
-        Meta(property="og:site_name", content="Solveit"), Meta(property="og:title", content=f"{title} · Solveit"),
-        Meta(property="og:description", content="Take back your agency. Achieve mastery and love your craft."),
-        Meta(property="og:image", content="https://solvelp.christiantanul.com/static/og.png"),
+        Meta(property="og:site_name", content=site.name), Meta(property="og:title", content=f"{title} · {site.name}"),
+        Meta(property="og:description", content=site.description),
+        Meta(property="og:image", content=site.og_image),
         Meta(property="og:image:width", content="1200"), Meta(property="og:image:height", content="630")]
     return Head(Meta(charset="utf-8"), Meta(name="viewport", content="width=device-width, initial-scale=1"),
-        Title(f"{title} · Solveit"), *metas, Link(rel="icon", href="static/logo.svg"),
+        Title(f"{title} · {site.name}"), *metas, Link(rel="icon", href="static/logo.svg"),
         Link(rel="stylesheet", href="static/styles.css"))
 
 

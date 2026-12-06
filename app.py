@@ -2,7 +2,7 @@
 
 from fasthtml.common import *
 
-from components import CopyButton, InstanceRow, Subscription
+from components import CopyButton, InstanceRow, Subscription, billing, payment_card
 from shell import Shell
 
 
@@ -18,36 +18,36 @@ def Instances(data, page="dashboard"):
 
 
 def Billing(data, page="billing"):
-    wallet = Section(H2("Balance"), Strong("$", Output("24.60", name="balance")),
+    wallet = Section(H2("Balance"), Strong("$", Output(f"{billing.balance:.2f}", name="balance")),
         Figure(Figcaption("Auto top-up"), aria_label="Balance gauge, with the auto top-up trigger"),
         Ol(*[Li(v) for v in ("$0", "$50", "$100", "$150")], aria_hidden="true"), id="wallet", cls="card")
     add = Section(H2("Add credits"),
-        Label(Input(name="custom", type="number", min="1", max="100", value="20", aria_label="Credit amount in US dollars", required=True)),
-        Input(name="amount", type="range", min="1", max="100", value="20", aria_label="Credit amount"),
+        Label(Input(name="custom", type="number", min="1", max="100", value=billing.amount, aria_label="Credit amount in US dollars", required=True)),
+        Input(name="amount", type="range", min="1", max="100", value=billing.amount, aria_label="Credit amount"),
         Ol(Li("$1"), Li("$100"), aria_hidden="true"),
         Button("Add $", name="addMoney", cls="primary", type="button", onclick="""
       balance.value = (+balance.value + +amount.value).toFixed(2);
       form.oninput();
       document.querySelector('#account b').textContent = '$' + balance.value;
     """),
-        Small("Charged to •••• 4242"),
+        Small(f"Charged to •••• {payment_card.last4}"),
         P("Each top-up is final (EU/EEA: you waive the 14-day right of withdrawal)."), id="add-credits", cls="card")
     auto = Section(H2(Label(Input(type="checkbox", role="switch", onchange="settings.disabled = !checked"), "Auto top-up")),
         Fieldset(P("When my balance drops below ",
-        Label(Input(name="threshold", type="number", min="1", max="100", value="5", aria_label="Trigger")), ", add ",
-        Label(Input(name="refill", type="number", min="5", max="500", value="20", aria_label="Amount")), "."),
+        Label(Input(name="threshold", type="number", min="1", max="100", value=billing.threshold, aria_label="Trigger")), ", add ",
+        Label(Input(name="refill", type="number", min="5", max="500", value=billing.refill, aria_label="Amount")), "."),
         P("Add at most ",
         Label(Input(type="number", min="5", max="1000", placeholder="no limit", aria_label="Monthly limit")), " a month."),
         name="settings", disabled=True),
         P("Turning on lets us charge your card when your balance is low."),
         P("Each top-up is final (EU/EEA: you waive the 14-day right of withdrawal)."), id="auto-top-up", cls="card")
-    card = Section(H2("Payment card"), Figure(Div("•••• 4242", aria_hidden="true"),
-        Figcaption(B("Visa ending 4242"), Small("Expires 08/28"))),
+    card = Section(H2("Payment card"), Figure(Div(f"•••• {payment_card.last4}", aria_hidden="true"),
+        Figcaption(B(f"{payment_card.brand} ending {payment_card.last4}"), Small(f"Expires {payment_card.expires}"))),
         P("Charged only when you add credits or auto top-up runs."), id="payment-card", cls="card")
     rows = [Tr(Td(Time(r["date"])), Td(r["description"]), Td(r["amount"])) for r in data["credit_history"]]
     history = Section(H2("Credit history"), Table(*rows, Tr(Th("Total", colspan="2"), Td(data["credit_total"]))),
         id="credit-history", cls="card")
-    form = Form(wallet, add, auto, card, history, style="--balance: 24.6; --amount: 20; --threshold: 5; --refill: 20",
+    form = Form(wallet, add, auto, card, history, style=f"--balance: {billing.balance}; --amount: {billing.amount}; --threshold: {billing.threshold}; --refill: {billing.refill}",
         oninput="""
       if (event?.target == custom) amount.value = custom.value;
       else custom.value = amount.value;

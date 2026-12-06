@@ -10,6 +10,12 @@ from fasthtml.common import fh_cfg
 # derived name off. Without this, the instance power checkbox gains name="power-1".
 fh_cfg['auto_name'] = False
 
+# Fixture values shown in the markup
+site = AttrDict(name="Solveit", description="Take back your agency. Achieve mastery and love your craft.",
+                og_image="https://solvelp.christiantanul.com/static/og.png")
+billing = AttrDict(balance=24.60, amount=20, threshold=5, refill=20)
+payment_card = AttrDict(last4="4242", brand="Visa", expires="08/28")
+
 
 AVATAR_COLORS = ("blue", "green", "pink", "orange")
 
