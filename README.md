@@ -5,7 +5,7 @@ Uses native HTML controls and CSS (mostly `input[type=checkbox]` and `:has()`) f
 For the other 1%, it uses small inline handlers:
 
 ```html
-// just to set attributes
+<!-- just to set attributes -->
 onchange="settings.disabled = !checked"
 ```
 
