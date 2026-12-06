@@ -136,6 +136,11 @@
 }
 
 @layer base {
+	/* Control height: the app layer's compact rows override it locally */
+	:root {
+		--button-height: calc(var(--spacing) * 10);
+	}
+
 	/* Fonts */
 	@font-face {
 		font-family: Figtree;
@@ -1168,7 +1173,6 @@
 
 	:root {
 		--header-height: calc(var(--spacing) * 15);
-		--button-height: calc(var(--spacing) * 10);
 
 		/* Grid lines */
 		--grid-line: light-dark(
