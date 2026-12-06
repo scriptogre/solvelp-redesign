@@ -8,27 +8,8 @@
     <link rel="stylesheet" href="static/styles.css">
   </head>
   <body ontouchstart>
-    <header class="header">
-      <a href="dashboard.html">
-        <img src="static/logo.svg" width="22" height="22" alt="">
-        Solveit
-      </a>
-      {% block account %}
-      <button class="avatar" popovertarget="account" aria-label="Account">CT</button>
-      <nav id="account" class="card" popover>
-        <header>
-          <span class="avatar" aria-hidden="true">CT</span>
-          <strong>chris@example.com</strong>
-          <small>Balance <b>$24.60</b></small>
-        </header>
-        <a icon="credit-card" href="billing.html">Billing</a>
-        <a icon="chart-column" href="usage.html">Usage</a>
-        <hr>
-        <a icon="log-out" href="signin.html">Sign out</a>
-      </nav>
-      {% endblock %}
-    </header>
-
+    {% include "_header.html" %}
     {% block content %}{% endblock %}
+    {% include "_footer.html" %}
   </body>
 </html>

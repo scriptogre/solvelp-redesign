@@ -1,0 +1,40 @@
+<header class="header">
+  <a href="dashboard.html">
+    <img src="static/logo.svg" width="22" height="22" alt="">
+    Solveit
+  </a>
+  <nav aria-label="Main">
+    <a href="https://solve.it.com/about#how">How it works</a>
+    <a href="tutorials.html" {% if page == "tutorials" %}aria-current="page"{% endif %}>Tutorials</a>
+    <a href="stories.html" {% if page == "stories" %}aria-current="page"{% endif %}>Stories</a>
+    <a href="https://solve.it.com/about#pricing">Pricing</a>
+  </nav>
+  {% if user %}
+  <button class="avatar" popovertarget="account" aria-label="Account">{{ user.name | avatar_label }}</button>
+  <nav id="account" class="card" popover>
+    <header>
+      <span class="avatar" aria-hidden="true">{{ user.name | avatar_label }}</span>
+      <strong>{{ user.email }}</strong>
+      <small>Balance <b>$24.60</b></small>
+    </header>
+    <a icon="credit-card" href="billing.html">Billing</a>
+    <a icon="chart-column" href="usage.html">Usage</a>
+    <hr>
+    <a icon="log-out" href="signin.html">Sign out</a>
+  </nav>
+  {% else %}
+  <a class="button ghost" href="signin.html" {% if page == "signin" %}aria-current="page"{% endif %}>Sign in</a>
+  <a class="button primary" href="signin.html">Sign up</a>
+  {% endif %}
+  <button class="ghost" icon="menu" popovertarget="site-menu" aria-label="Menu"></button>
+  <div id="site-menu" class="card" popover>
+    <a href="https://solve.it.com/about#how">How it works</a>
+    <a href="tutorials.html" {% if page == "tutorials" %}aria-current="page"{% endif %}>Tutorials</a>
+    <a href="stories.html" {% if page == "stories" %}aria-current="page"{% endif %}>Stories</a>
+    <a href="https://solve.it.com/about#pricing">Pricing</a>
+    {% if not user %}
+    <hr>
+    <a href="signin.html" {% if page == "signin" %}aria-current="page"{% endif %}>Sign in</a>
+    {% endif %}
+  </div>
+</header>

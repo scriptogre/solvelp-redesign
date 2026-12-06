@@ -113,6 +113,184 @@ def make_data():
             },
         ],
         "usage": rows,
+        "tutorials": {
+            "discord": "https://discord.gg/9nkG33kKbM",
+            "lesson_thumb": "https://i.ytimg.com/vi/7T83srD0Mu4/maxresdefault.jpg",
+            "dialogs": [
+                (
+                    "Switch between selection and editor modes with your mouse",
+                    "https://share.solveit.pub/d/bb42f627f06b7a7f334ee05c0de7ce09",
+                ),
+                (
+                    "Switch between selection and editor modes with keyboard shortcuts",
+                    "https://share.solveit.pub/d/9d51a26db83d3185f056c43eb9b8e441",
+                ),
+                (
+                    "Keyboard shortcuts to run, add, cut, paste, and copy messages",
+                    "https://share.solveit.pub/d/a3db0d892ea271efed671939a8c5964c",
+                ),
+                (
+                    "Spaced repetition and creating Anki cards",
+                    "https://share.solveit.pub/d/7f78eb913b9acd8ea3d6ccb57af6ca84",
+                ),
+                (
+                    "Share your screen from other apps",
+                    "https://share.solveit.pub/d/3f390cc8b7d08531aeaf6c4277a40ccd",
+                ),
+            ],
+            "lessons": [
+                (
+                    "How to solve it: intro and examples",
+                    "https://youtube.com/live/7T83srD0Mu4",
+                ),
+                (
+                    "Create an agent from scratch",
+                    "https://www.youtube.com/watch?v=uSkO1BDfcNM",
+                ),
+                ("Algorithms!", "https://youtube.com/live/ZUu302-sNSY"),
+                (
+                    "Write Solveit in Solveit",
+                    "https://youtube.com/live/MBemRQkxcjs",
+                ),
+                (
+                    "Solveit in solveit, part 2",
+                    "https://youtube.com/live/WrcLvdddQr8",
+                ),
+                (
+                    "Sysadmin, devops, and web scraping",
+                    "https://youtube.com/live/Ap4DmaB0gLY",
+                ),
+                (
+                    "Controlling other computers",
+                    "https://youtube.com/live/tgZ7QgvcEfg",
+                ),
+                (
+                    "Get ready for Advent of Code",
+                    "https://youtube.com/live/XR-u3HRPhBo",
+                ),
+                ("Reading and writing", "https://youtube.com/live/D5LzneYh3DU"),
+                (
+                    "Startups and building in an AI-enabled world",
+                    "https://youtube.com/live/hKysglwdjZU",
+                ),
+                ("Q&A with Eric Ries", "https://youtube.com/live/BitHasvJ1xc"),
+            ],
+        },
+        "stories": {
+            "showcase": "https://solveit-project-showcase.pla.sh/",
+            "projects": [
+                {
+                    "title": "The Human is the Agent",
+                    "author": "Chris Thomas",
+                    "href": "https://christhomas.co.uk/blog/2025/09/24/the-human-is-the-agent-how-solveit-changed-my-programming-journey-after-25-years/",
+                    "summary": "How Solveit transformed a 25-year programming journey, revealing new perspectives on the relationship between humans and AI in software development.",
+                },
+                {
+                    "title": "Solveit Course Key Takeaways",
+                    "author": "Rens Dimmendaal",
+                    "href": "https://rensdimmendaal.com/posts/solveit-course-key-take-aways",
+                    "summary": "Reflections on the most valuable lessons learned from the Solveit course, highlighting practical insights and transformative approaches to problem-solving with AI.",
+                },
+                {
+                    "title": "How I Built Solveit Project Showcase",
+                    "author": "Aditya Kabra",
+                    "href": "https://himalayanhacker.substack.com/p/how-i-built-solve-it-project-showcase",
+                    "summary": "From manually collecting Discord messages to building an AI-powered system that filtered 4,500 messages and organized 200+ community projects into a searchable showcase using FastHTML.",
+                },
+                {
+                    "title": "The Meselson-Stahl Experiment",
+                    "author": "Jay Suh",
+                    "href": "https://galopyz.github.io/delicious-nbdev/blog/posts/2025-09-21-meselson-stahl/",
+                    "summary": "Using the Solveit approach to create an interactive blog post exploring the famous DNA replication experiment, built with nbdev and FastHTML.",
+                },
+                {
+                    "title": "Simple Cloudflare Tunnels",
+                    "author": "Mat Miller",
+                    "href": "https://blog.matdmiller.com/posts/2025-09-24_til_simple_cloudflare_tunnels/",
+                    "summary": "A practical guide to setting up Cloudflare tunnels, making it easy to expose local development servers securely without complex networking configurations.",
+                },
+                {
+                    "title": "Deep Dive into Flow Matching",
+                    "author": "Pol Avec",
+                    "href": "https://gist.github.com/kafkasl/d76e3b1c59d5075f72b46c953e392566",
+                    "summary": "An in-depth technical exploration of flow matching algorithms, breaking down the mathematics and implementation details for understanding this powerful AI technique.",
+                },
+            ],
+            "quotes": [
+                {
+                    "text": "SolveIt is a really positive use of AI. It's augmenting your skills rather than trying to replace them.",
+                    "name": "Christopher Thomas",
+                    "role": "Independent AI Consultant and Solutions Developer",
+                    "photo": "christopher-thomas.webp",
+                },
+                {
+                    "text": "Where SolveIt makes all the difference is that it doesn't just help you reach your initial goal, but it helps you better understand the problem you are tackling and makes solving it more enjoyable. As a result, it gives you more confidence to aim higher and take on more challenging problems.",
+                    "name": "Daniel Jelinko",
+                    "role": "Software, ML engineer @ rebuz.fr",
+                    "photo": "daniel-jelinko.webp",
+                },
+                {
+                    "text": "One of the advantages of the SolveIt approach is it provides a hedge against AI tools that totally replace the human creator. The SolveIt approach comes out of a philosophy of AI that fits with a deep commitment to craft and attention to detail, and this is more amenable to creative writers and English professors.",
+                    "name": "Dr. Daniel Plate",
+                    "role": "Professor of English at Lindenwood University",
+                    "photo": "dr-daniel-plate.webp",
+                },
+                {
+                    "text": "My learning ability went up drastically. I can dig deeper into exploring a concept in any subject. It was like having an office hour with a professor that was very smart and patient without any appointment.",
+                    "name": "Jay Suh",
+                    "role": "College Student",
+                    "photo": "jay-suh.webp",
+                },
+                {
+                    "text": "I think I got into some better habits around approaching programming, and then other problems, by taking more time to plan before jumping in, and then building incrementally. … The biggest benefit was increasing my confidence that (with some curiosity and determination) problems that seemed overwhelming were actually possible for me to tackle.",
+                    "name": "Andrew Nanton",
+                    "role": "Forensic Child and Adolescent Psychiatrist",
+                    "photo": "andrew-nanton.webp",
+                },
+                {
+                    "text": "I was very impressed with the solveit tool and also the inherent process of using AI to solve problems. I have beginners and expert developers in my org., and many still struggle to use AI effectively in their software engineering process. This course and your approach of how to educate was very helpful for me.",
+                    "name": "Jagannathan Anand",
+                    "role": "EVP of Engineering, Automation Anywhere Inc",
+                    "photo": "jagannathan-anand.webp",
+                },
+                {
+                    "text": "Many people know about the Coursera course \"Learning How To Learn.\" This was close to a \"Learning How To Learn using Code and LLMs\"",
+                    "name": "Daniel Becker",
+                    "role": "AI Engineer with ~15 years of experience. Ex VP of AI Development@DataRobot. Ex Google. Currently doing independent AI Consulting.",
+                    "photo": "daniel-becker.webp",
+                },
+                {
+                    "text": "One thing I realized while following the course is that I do have problem-solving skills—in fact, we all have a problem-solving mindset. If we are provided with the right set of tools, we can do pretty well. This course has turned out to be that source of tools for me.",
+                    "name": "Vikas Awasthi",
+                    "role": "Executive at Exl Services",
+                    "photo": "vikas-awasthi.webp",
+                },
+                {
+                    "text": "I had incredible success using the SolveIt methodology in SDE & MLE interviews. I received a job offer and feedback from every interview was: 'They really liked how you solved the problem. They said you methodically tested code along the way and collaborated nicely with the interviewer'.",
+                    "name": "Ryan Perrizo",
+                    "role": "Software Engineer - Clubhouse",
+                    "photo": "ryan-perrizo.webp",
+                },
+                {
+                    "text": "Having AI by my side and a clear framework for solving problems has drastically lowered the activation energy required to start a project. My mindset has shifted from 'This is going to be a lot of work, but you can do it' to 'This is going to be fairly easy and enjoyable.' … Devising a plan (with the help of the AI!) keeps the momentum going much more effortlessly, even if I have to update the plan midway.",
+                    "name": "Pierre Porcher",
+                    "role": "Self employed machine learning engineer",
+                    "photo": "pierre-porcher.webp",
+                },
+                {
+                    "text": "Solveit feels like Jupyter with AI baked in, in a smart way. The Solveit course was a great introduction to how to effectively use AI in this Jupyter-like interface.",
+                    "name": "Mathew Miller",
+                    "role": "Lead Strategist, Lead Data Engineer, Developer, Product Owner, SME at large non-tech company",
+                    "photo": "mathew-miller.webp",
+                },
+                {
+                    "text": "I really enjoyed learning about the Advent of Code approach using SolveIt.",
+                    "name": "Dr. Daniel Plate",
+                    "role": "Professor of English at Lindenwood University",
+                    "photo": "dr-daniel-plate.webp",
+                },
+            ],
+        },
     }
 
 
@@ -244,9 +422,15 @@ def build():
     output = Path("dist")
     output.mkdir(exist_ok=True)
     shutil.copytree("static", output / "static", dirs_exist_ok=True)
-    for page in ("dashboard", "billing", "signin"):
+    for page in ("dashboard", "billing"):
         (output / f"{page}.html").write_text(
-            templates.get_template(f"{page}.html").render(data)
+            templates.get_template(f"{page}.html").render(data | {"page": page})
+        )
+    for page in ("signin", "stories", "tutorials"):
+        (output / f"{page}.html").write_text(
+            templates.get_template(f"{page}.html").render(
+                data | {"user": None, "page": page}
+            )
         )
 
     # Usage: one page per period, so every chart link resolves; usage.html is the latest month
@@ -254,7 +438,9 @@ def build():
         stale.unlink()
     for period in usage_periods(data["usage"]):
         page = templates.get_template("usage.html").render(
-            usage=prepare_usage(data["usage"], period)
+            user=data["user"],
+            page="usage",
+            usage=prepare_usage(data["usage"], period),
         )
         (output / usage_page(period)).write_text(page)
     shutil.copy(

@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+
+{% block title %}Stories{% endblock %}
+
+{% block content %}
+<main id="stories">
+  <header>
+    <h1>Stories</h1>
+    <p>Write-ups and quotes from the community. More projects in the <a href="{{ stories.showcase }}" target="_blank" rel="noopener">community showcase</a>.</p>
+  </header>
+
+  <section id="projects">
+    <header>
+      <h2>Made with Solveit</h2>
+      <p>Write-ups on DNA experiments, Cloudflare tunnels, flow matching, and more.</p>
+    </header>
+    <ul>
+      {% for project in stories.projects %}
+      <li>
+        <a href="{{ project.href }}" target="_blank" rel="noopener">{{ project.title }}</a>
+        <p>{{ project.summary }}</p>
+        <small>by {{ project.author }}</small>
+      </li>
+      {% endfor %}
+    </ul>
+  </section>
+
+  <section id="quotes">
+    <header>
+      <h2>What people are saying</h2>
+      <p>Course feedback from engineers, professors, and students.</p>
+    </header>
+    <ul>
+      {% for quote in stories.quotes %}
+      <li>
+        <figure>
+          <blockquote>{{ quote.text }}</blockquote>
+          <figcaption>
+            <img class="avatar" src="static/photos/{{ quote.photo }}" width="36" height="36" alt="">
+            <strong>{{ quote.name }}</strong>
+            <small>{{ quote.role }}</small>
+          </figcaption>
+        </figure>
+      </li>
+      {% endfor %}
+    </ul>
+  </section>
+</main>
+{% endblock %}
