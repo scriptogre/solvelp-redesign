@@ -16,22 +16,10 @@ uv run build.py
 uv run python -m http.server -d dist 8000
 ```
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/dashboard-dark.webp">
-  <img src="docs/dashboard-light.webp" alt="Instances">
-</picture>
+<img src="docs/dashboard-light.webp" alt="Instances">
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/billing-dark.webp">
-  <img src="docs/billing-light.webp" alt="Billing">
-</picture>
+<img src="docs/billing-light.webp" alt="Billing">
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/usage-dark.webp">
-  <img src="docs/usage-light.webp" alt="Usage">
-</picture>
+<img src="docs/usage-light.webp" alt="Usage">
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/signin-dark.webp">
-  <img src="docs/signin-light.webp" alt="Sign in">
-</picture>
+<img src="docs/signin-light-dark.webp" alt="Sign in, light and dark">
