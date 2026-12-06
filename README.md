@@ -1,20 +1,23 @@
 # SolveLP Redesign
 
-Pages:
-- [Instances](https://solvelp.christiantanul.com/)
-- [Home](https://solvelp.christiantanul.com/home.html)
-- [Billing](https://solvelp.christiantanul.com/billing.html)
-- [Usage](https://solvelp.christiantanul.com/usage.html)
-- [Sign in](https://solvelp.christiantanul.com/signin.html)
-- [Tutorials](https://solvelp.christiantanul.com/tutorials.html)
-- [Stories](https://solvelp.christiantanul.com/stories.html)
-- [Privacy](https://solvelp.christiantanul.com/privacy.html)
-- [Terms](https://solvelp.christiantanul.com/terms.html)
+It uses native HTML controls (e.g. `input[type=checkbox]`) & modern CSS (e.g. `:has()`) for 99% of its interactivity. 
+
+For the other 1%, it uses minimal JS for inline handlers such as:
+
+```html
+onchange="settings.disabled = !checked"
+```
+
+The CSS is split into layers (`reset`, `tokens`, `base`, `components`, `app`).
+
+## Start 
 
 ```bash
 uv run build.py  # renders every page into dist/
 uv run python -m http.server -d dist 8000
 ```
+
+Open [it](https://solvelp.christiantanul.com/).
 
 <img src="static/docs/dashboard-light.webp" alt="Instances">
 
