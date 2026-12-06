@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+
+{% block title %}Tutorials{% endblock %}
+
+{% block content %}
+<main id="tutorials">
+  <header>
+    <h1>Tutorials</h1>
+    <p>Short dialogs to learn Solveit, plus the <em>How to Solve It With Code</em> recordings.</p>
+    <p>If you get stuck, ask questions on our Discord.</p>
+    <a class="button" icon="discord" href="{{ tutorials.discord }}" target="_blank" rel="noopener">Join Discord</a>
+  </header>
+
+  <section id="dialogs">
+    <header>
+      <h2>Using Solveit</h2>
+      <p>Short interactive dialogs covering modes, shortcuts, Anki cards, and screen sharing.</p>
+    </header>
+    <ol>
+      {% for title, href in tutorials.dialogs %}
+      <li>
+        <a href="{{ href }}" target="_blank" rel="noopener">{{ title }}</a>
+      </li>
+      {% endfor %}
+    </ol>
+  </section>
+
+  <section id="lessons">
+    <header>
+      <h2>Course lessons</h2>
+      <p>Video sessions with Jeremy Howard and Eric Ries on coding, agents, and startups.</p>
+      <a class="video-preview card" href="{{ tutorials.lessons[0][1] }}" target="_blank" rel="noopener" aria-label="Watch {{ tutorials.lessons[0][0] }} on YouTube">
+        <img src="{{ tutorials.lesson_thumb }}" alt="" width="1280" height="720" loading="lazy">
+      </a>
+    </header>
+    <ol>
+      {% for title, href in tutorials.lessons %}
+      <li>
+        <a href="{{ href }}" target="_blank" rel="noopener">{{ title }}</a>
+      </li>
+      {% endfor %}
+    </ol>
+  </section>
+</main>
+{% endblock %}

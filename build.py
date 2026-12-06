@@ -113,6 +113,69 @@ def make_data():
             },
         ],
         "usage": rows,
+        "tutorials": {
+            "discord": "https://discord.gg/9nkG33kKbM",
+            "lesson_thumb": "https://i.ytimg.com/vi/7T83srD0Mu4/maxresdefault.jpg",
+            "dialogs": [
+                (
+                    "Switch between selection and editor modes with your mouse",
+                    "https://share.solveit.pub/d/bb42f627f06b7a7f334ee05c0de7ce09",
+                ),
+                (
+                    "Switch between selection and editor modes with keyboard shortcuts",
+                    "https://share.solveit.pub/d/9d51a26db83d3185f056c43eb9b8e441",
+                ),
+                (
+                    "Keyboard shortcuts to run, add, cut, paste, and copy messages",
+                    "https://share.solveit.pub/d/a3db0d892ea271efed671939a8c5964c",
+                ),
+                (
+                    "Spaced repetition and creating Anki cards",
+                    "https://share.solveit.pub/d/7f78eb913b9acd8ea3d6ccb57af6ca84",
+                ),
+                (
+                    "Share your screen from other apps",
+                    "https://share.solveit.pub/d/3f390cc8b7d08531aeaf6c4277a40ccd",
+                ),
+            ],
+            "lessons": [
+                (
+                    "How to solve it: intro and examples",
+                    "https://youtube.com/live/7T83srD0Mu4",
+                ),
+                (
+                    "Create an agent from scratch",
+                    "https://www.youtube.com/watch?v=uSkO1BDfcNM",
+                ),
+                ("Algorithms!", "https://youtube.com/live/ZUu302-sNSY"),
+                (
+                    "Write Solveit in Solveit",
+                    "https://youtube.com/live/MBemRQkxcjs",
+                ),
+                (
+                    "Solveit in solveit, part 2",
+                    "https://youtube.com/live/WrcLvdddQr8",
+                ),
+                (
+                    "Sysadmin, devops, and web scraping",
+                    "https://youtube.com/live/Ap4DmaB0gLY",
+                ),
+                (
+                    "Controlling other computers",
+                    "https://youtube.com/live/tgZ7QgvcEfg",
+                ),
+                (
+                    "Get ready for Advent of Code",
+                    "https://youtube.com/live/XR-u3HRPhBo",
+                ),
+                ("Reading and writing", "https://youtube.com/live/D5LzneYh3DU"),
+                (
+                    "Startups and building in an AI-enabled world",
+                    "https://youtube.com/live/hKysglwdjZU",
+                ),
+                ("Q&A with Eric Ries", "https://youtube.com/live/BitHasvJ1xc"),
+            ],
+        },
     }
 
 
@@ -244,9 +307,15 @@ def build():
     output = Path("dist")
     output.mkdir(exist_ok=True)
     shutil.copytree("static", output / "static", dirs_exist_ok=True)
-    for page in ("dashboard", "billing", "signin"):
+    for page in ("dashboard", "billing"):
         (output / f"{page}.html").write_text(
-            templates.get_template(f"{page}.html").render(data)
+            templates.get_template(f"{page}.html").render(data | {"page": page})
+        )
+    for page in ("signin", "tutorials"):
+        (output / f"{page}.html").write_text(
+            templates.get_template(f"{page}.html").render(
+                data | {"user": None, "page": page}
+            )
         )
 
     # Usage: one page per period, so every chart link resolves; usage.html is the latest month
@@ -254,7 +323,9 @@ def build():
         stale.unlink()
     for period in usage_periods(data["usage"]):
         page = templates.get_template("usage.html").render(
-            usage=prepare_usage(data["usage"], period)
+            user=data["user"],
+            page="usage",
+            usage=prepare_usage(data["usage"], period),
         )
         (output / usage_page(period)).write_text(page)
     shutil.copy(
