@@ -1,7 +1,5 @@
 # SolveLP Redesign
 
-Redesign prototype for [Solveit](https://solve.it.com).
-
 Pages:
 - [Instances](https://solvelp.christiantanul.com/dashboard.html)
 - [Billing](https://solvelp.christiantanul.com/billing.html)
