@@ -116,7 +116,7 @@
 		--color-container: light-dark(var(--color-gray-50), var(--color-gray-900));
 		--color-secondary: light-dark(
 			color-mix(in oklab, var(--color-container), var(--color-text) 2%),
-			color-mix(in oklab, var(--color-container), var(--color-text) 18%)
+			color-mix(in oklab, var(--color-container), var(--color-text) 8%)
 		);
 		--color-text: light-dark(var(--color-gray-900), var(--color-gray-100));
 		--color-text-subtle: light-dark(
@@ -530,8 +530,14 @@
 	/* 3D colors */
 	:where(button, .button, [type="range"], [role="switch"]) {
 		--face: var(--color-secondary);
-		--edge: var(--color-input);
-		--side: color-mix(in oklab, var(--face), var(--color-text) 14%);
+		--edge: light-dark(
+			var(--color-input),
+			color-mix(in oklab, var(--color-text) 20%, transparent)
+		);
+		--side: light-dark(
+			color-mix(in oklab, var(--face), var(--color-text) 14%),
+			color-mix(in oklab, var(--face), #000 45%)
+		);
 	}
 
 	:where(button, .button) {
@@ -552,7 +558,10 @@
 		border: 0;
 		border-radius: var(--radius-xl);
 		background: linear-gradient(
-			color-mix(in oklab, var(--face), white 13%),
+			light-dark(
+				color-mix(in oklab, var(--face), white 13%),
+				color-mix(in oklab, var(--face), white 6%)
+			),
 			var(--face) 75%
 		);
 		box-shadow:
