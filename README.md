@@ -11,11 +11,11 @@ onchange="settings.disabled = !checked"
 
 The CSS is a single `styles.css` file split into `@layer`s: `reset`, `tokens`, `base`, `components`, `app`.
 
-It drives all rendering from HTML attributes, which pairs well with [htmx](https://four.htmx.org/), and especially with [morphing](https://four.htmx.org/docs/morphing-swaps-guide/). 
+It drives all rendering from HTML attributes, which pairs well with [htmx](https://four.htmx.org/), and especially with [morphing](https://four.htmx.org/docs/morphing-swaps-guide/).
 
-This prototype ships no htmx (or `<script>` tag).
+This prototype ships no htmx (or `<script>` tags).
 
-## Start 
+## Start
 
 ```bash
 uv run build.py  # renders every page into dist/
