@@ -12,7 +12,7 @@ from pathlib import Path
 
 from fasthtml.common import dict2obj, to_xml
 
-import app
+from solve_lp import app
 
 KINDS = {"compute": "Instances", "ai": "AI"}
 

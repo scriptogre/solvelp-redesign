@@ -2,7 +2,7 @@
 
 from fasthtml.common import *
 
-from components import avatar_label
+from .components import avatar_label
 
 
 def SiteHeader(page, user):
