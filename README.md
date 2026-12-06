@@ -1,8 +1,8 @@
 # SolveLP Redesign
 
 Pages:
-- [Landing](https://solvelp.christiantanul.com/)
-- [Instances](https://solvelp.christiantanul.com/dashboard.html)
+- [Instances](https://solvelp.christiantanul.com/)
+- [Home](https://solvelp.christiantanul.com/home.html)
 - [Billing](https://solvelp.christiantanul.com/billing.html)
 - [Usage](https://solvelp.christiantanul.com/usage.html)
 - [Sign in](https://solvelp.christiantanul.com/signin.html)
