@@ -22,9 +22,6 @@ def avatar_label(name): return "".join(part[0] for part in name.split()[:2]).upp
 def avatar_color(identity): return AVATAR_COLORS[int.from_bytes(sha256(identity.encode()).digest()[:2]) % len(AVATAR_COLORS)]
 
 
-def Avatar(identity, label): return Span(cls="avatar", data_label=label, data_color=avatar_color(identity))
-
-
 def CopyButton(label):
     js = "navigator.clipboard.writeText(parentNode.textContent).then(()=>this.animate({'--copied':[1,1]},2000))"
     return Button(cls="copy-button", type="button", icon="copy", aria_label=label, onclick=js)
