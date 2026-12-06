@@ -1,5 +1,3 @@
-"""One function per page. build.py supplies the data and writes each page with to_xml."""
-
 from fasthtml.common import *
 
 from components import *
@@ -45,7 +43,7 @@ def Billing(data):
 
 
 def Usage(usage, user):
-    "Spend for one period, as a chart and a breakdown by instance"
+    "Usage for a period (day/week/month) as a chart and a breakdown by instance"
     report = Article(
         PeriodNav(usage),
         P(Strong(usage["total"]), " spent"),
@@ -57,7 +55,7 @@ def Usage(usage, user):
 
 
 def SignIn():
-    "One card: the logo, a line about accounts, and Continue with Google"
+    "A card with the logo, a line about accounts, and Continue with Google"
     card = Section(
         Header(Img(src="static/logo.svg", width=64, height=64, alt="")),
         H1("Sign in to Solveit"),
@@ -83,7 +81,7 @@ def Landing(data):
 
 
 def Tutorials(data):
-    "Where to learn Solveit: the Discord, the short dialogs, and the course lessons"
+    "Places to learn Solveit, including the Discord, the short dialogs, and the course lessons"
     t = data["tutorials"]
     intro = Header(
         H1("Tutorials"),
@@ -95,7 +93,7 @@ def Tutorials(data):
 
 
 def Stories(data):
-    "Community write-ups, then every course quote"
+    "Stories written by the community and quotes from the course"
     s = data["stories"]
     showcase = A("community showcase", href=s["showcase"], target="_blank", rel="noopener")
     intro = Header(H1("Stories"), P("Write-ups and quotes from the community. More projects in the ", showcase, "."))
