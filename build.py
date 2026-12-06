@@ -305,18 +305,8 @@ def usage_periods(rows):
 
 
 legal_pages = {
-    "privacy": {
-        "title": "Privacy Policy",
-        "updated": "November 25, 2024",
-        "summary": "What AnswerDotAI collects, how it is used, and the rights you hold over it.",
-        "source": "https://solve.it.com/privacy",
-    },
-    "terms": {
-        "title": "Terms and Conditions",
-        "updated": "November 24, 2024",
-        "summary": "The agreement covering your use of Solveit, including subscriptions, your content, and liability.",
-        "source": "https://solve.it.com/terms",
-    },
+    "privacy": {"title": "Privacy Policy", "file": "privacy.html"},
+    "terms": {"title": "Terms and Conditions", "file": "terms.html"},
 }
 
 
@@ -445,7 +435,13 @@ def build():
     for page, legal in legal_pages.items():
         (output / f"{page}.html").write_text(
             templates.get_template("legal.html").render(
-                data | {"user": None, "page": page, "legal": legal}
+                data
+                | {
+                    "user": None,
+                    "page": page,
+                    "legal": legal
+                    | {"body": (Path("content") / legal["file"]).read_text()},
+                }
             )
         )
     for page in ("signin", "stories", "tutorials"):
