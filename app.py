@@ -1,6 +1,6 @@
 """Page builders for the Solveit redesign.
 
-One function per page plus the shared shell. build.py owns the fixture data and writes each
+One function per page plus the shared Shell. build.py owns the fixture data and writes each
 page with to_xml, so this module only decides what the markup is.
 """
 
@@ -22,10 +22,10 @@ def avatar_label(name): return "".join(part[0] for part in name.split()[:2]).upp
 def avatar_color(identity): return AVATAR_COLORS[int.from_bytes(sha256(identity.encode()).digest()[:2]) % len(AVATAR_COLORS)]
 
 
-def avatar(identity, label): return Span(cls="avatar", data_label=label, data_color=avatar_color(identity))
+def Avatar(identity, label): return Span(cls="avatar", data_label=label, data_color=avatar_color(identity))
 
 
-def copy_button(label):
+def CopyButton(label):
     js = "navigator.clipboard.writeText(parentNode.textContent).then(()=>this.animate({'--copied':[1,1]},2000))"
     return Button(cls="copy-button", type="button", icon="copy", aria_label=label, onclick=js)
 
@@ -36,11 +36,11 @@ def on(value): return True if value else None
 def current(flag, page, key): return "page" if page == key and flag else None
 
 
-def site_header(page, user):
+def SiteHeader(page, user):
     def item(href, text, key): return A(text, href=href, aria_current=current(True, page, key))
     nav = (A("How it works", href="home.html#how"), item("tutorials.html", "Tutorials", "tutorials"),
         item("stories.html", "Stories", "stories"), A("Pricing", href="home.html#pricing"))
-    if user: tail = account_menu(user)
+    if user: tail = AccountMenu(user)
     else: tail = (A("Sign in", href="signin.html", cls="button ghost", aria_current=current(True, page, "signin")),
         A("Sign up", href="signin.html", cls="button primary"))
     menu = [*nav] + ([] if user else [Hr(), A("Sign in", href="signin.html", aria_current=current(True, page, "signin"))])
@@ -50,7 +50,7 @@ def site_header(page, user):
         Div(*menu, id="site-menu", cls="card", popover=True), cls="header")
 
 
-def account_menu(user):
+def AccountMenu(user):
     head = Header(Span(avatar_label(user["name"]), cls="avatar", aria_hidden="true"), Strong(user["email"]),
         Small("Balance ", B("$24.60")))
     links = (A("Billing", icon="credit-card", href="billing.html"), A("Usage", icon="chart-column", href="usage.html"),
@@ -59,7 +59,7 @@ def account_menu(user):
         Nav(head, *links, id="account", cls="card", popover=True))
 
 
-def site_footer():
+def SiteFooter():
     legal = Nav(A("Privacy", href="privacy.html"), A("Terms", href="terms.html"), aria_label="Legal")
     social = Nav(A(icon="x-logo", href="https://x.com/answerdotai", aria_label="X", target="_blank", rel="noopener"),
         A(icon="github", href="https://github.com/AnswerDotAI", aria_label="GitHub", target="_blank", rel="noopener"),
@@ -67,7 +67,7 @@ def site_footer():
     return Footer(legal, Small("© 2024 onwards AnswerDotAI, Inc. All rights reserved."), social, cls="footer")
 
 
-def head(title):
+def PageHead(title):
     metas = [Meta(name="twitter:card", content="summary_large_image"), Meta(property="og:type", content="website"),
         Meta(property="og:site_name", content="Solveit"), Meta(property="og:title", content=f"{title} · Solveit"),
         Meta(property="og:description", content="Take back your agency. Achieve mastery and love your craft."),
@@ -78,11 +78,11 @@ def head(title):
         Link(rel="stylesheet", href="static/styles.css"))
 
 
-def shell(title, *content, page, user=None):
-    return Html(head(title), Body(site_header(page, user), *content, site_footer(), ontouchstart=True), lang="en")
+def Shell(title, *content, page, user=None):
+    return Html(PageHead(title), Body(SiteHeader(page, user), *content, SiteFooter(), ontouchstart=True), lang="en")
 
 
-def instance_sidebar(instance, user):
+def InstanceSidebar(instance, user):
     running = on(instance["state"] == "running")
     head = Header(Button(cls="ghost", icon="x", commandfor=f"sidebar-{instance['id']}", command="close", aria_label="Close"),
         H2(instance["name"], contenteditable=None if instance["owner"] else "plaintext-only"),
@@ -91,31 +91,31 @@ def instance_sidebar(instance, user):
         Div(Label(cls="button power", icon="power", **{"for": f"power-{instance['id']}"}, aria_label="Power"),
         Button(cls="restart", icon="rotate-cw", aria_label="Restart", inert=None if running else True),
         A("Open", cls="button primary open", href=instance["url"], inert=None if running else True)))
-    if instance["owner"]: body = (owner_section(instance),)
+    if instance["owner"]: body = (OwnerSection(instance),)
     else: body = public_sections(instance, user)
     foot = Footer(Button("Download instance", icon="download"),
         None if instance["owner"] else Button("Delete instance…", cls="danger", icon="trash-2"))
     return Dialog(head, *body, foot, id=f"sidebar-{instance['id']}", cls="sidebar", aria_label=instance["name"], closedby="any")
 
 
-def owner_section(instance):
+def OwnerSection(instance):
     return Section(H3("Owner", icon="users"),
         Span(cls="avatar", data_label=avatar_label(instance["owner"]), data_color=avatar_color(instance["owner"])),
         Strong(instance["owner"]), Small("Pays for usage and manages access"))
 
 
 def public_sections(instance, user):
-    return (public_access(instance), collaborators(instance, user), published_apps(instance), memory(instance))
+    return (PublicAccess(instance), Collaborators(instance, user), PublishedApps(instance), Memory(instance))
 
 
-def public_access(instance):
+def PublicAccess(instance):
     return Section(H3("Public access", icon="globe"),
         Input(type="checkbox", role="switch", aria_label="Public access", checked=on(instance["guest_link"])),
         P("Anyone with the link can open it without signing in."),
-        Pre(Code(f"https://{instance['name']}.solve.it.com"), copy_button("Copy public link")))
+        Pre(Code(f"https://{instance['name']}.solve.it.com"), CopyButton("Copy public link")))
 
 
-def collaborators(instance, user):
+def Collaborators(instance, user):
     people = [Li(Span(cls="avatar", data_label=avatar_label(user["name"]), data_color=avatar_color(user["email"])),
         Strong(user["name"], Small("Owner")), Small(user["email"]))]
     people += [Li(Span(cls="avatar", data_label=avatar_label(p["name"]), data_color=avatar_color(p["email"])),
@@ -128,7 +128,7 @@ def collaborators(instance, user):
     return Section(H3("Collaborators", icon="users"), P("Can open, start & stop, and download files."), Ul(*people), add)
 
 
-def published_apps(instance):
+def PublishedApps(instance):
     rows = [Form(Input(type="number", value=str(app["port"]), aria_label="Port"),
         Input(value=app["address"], aria_label="Web address"),
         Button(cls="danger ghost", type="button", icon="trash-2", aria_label="Remove", onclick="parentNode.remove()"),
@@ -142,13 +142,13 @@ def published_apps(instance):
     return Section(H3("Published apps", icon="link"), P("Give apps on ports 6000–9999 a web address."), fixed, *rows, publish)
 
 
-def memory(instance):
+def Memory(instance):
     radios = [Label(Input(type="radio", name=f"memory-{instance['id']}", checked=on(instance["memory"] == gb)), str(gb),
         cls="button") for gb in (2, 4, 8, 16)]
     return Fieldset(Legend("Memory", icon="cpu"), P("Changes apply when the instance restarts."), *radios)
 
 
-def instance_row(instance, user):
+def InstanceRow(instance, user):
     running = instance["state"] == "running"
     meta = [Dt("Last used"), Dd(Time(instance["last_used"], datetime=instance["last_used_at"]))]
     if instance["owner"]: meta += [Dt("Owner"), Dd(instance["owner"])]
@@ -161,21 +161,21 @@ def instance_row(instance, user):
         A("Open", cls="button primary open", href=instance["url"], inert=None if running else True, aria_label=f"Open {instance['name']}"),
         Button(cls="ghost", icon="settings", commandfor=f"sidebar-{instance['id']}", command="show-modal",
         aria_label=f"Settings for {instance['name']}"),
-        instance_sidebar(instance, user), cls="instance card")
+        InstanceSidebar(instance, user), cls="instance card")
 
 
-def dashboard_page(data, page="dashboard"):
+def Instances(data, page="dashboard"):
     user = data["user"]
     new = Dialog(Form(H2("New instance"), Input(placeholder="Enter instance name", aria_label="Instance name", required=True),
         Footer(Button("Create", cls="primary"), Button("Cancel", cls="ghost", formnovalidate=True)), method="dialog", enctype=None),
         id="new-instance", cls="card", closedby="any")
-    return shell("Instances", Main(H1("Instances"), Button(icon="plus", commandfor="new-instance", command="show-modal"),
-        Section(H2("Yours"), Ul(*[instance_row(i, user) for i in data["instances"] if not i["owner"]])),
-        Section(H2("Shared with you"), Ul(*[instance_row(i, user) for i in data["instances"] if i["owner"]])),
+    return Shell("Instances", Main(H1("Instances"), Button(icon="plus", commandfor="new-instance", command="show-modal"),
+        Section(H2("Yours"), Ul(*[InstanceRow(i, user) for i in data["instances"] if not i["owner"]])),
+        Section(H2("Shared with you"), Ul(*[InstanceRow(i, user) for i in data["instances"] if i["owner"]])),
         new, id="dashboard"), page=page, user=user)
 
 
-def billing_page(data, page="billing"):
+def Billing(data, page="billing"):
     wallet = Section(H2("Balance"), Strong("$", Output("24.60", name="balance")),
         Figure(Figcaption("Auto top-up"), aria_label="Balance gauge, with the auto top-up trigger"),
         Ol(*[Li(v) for v in ("$0", "$50", "$100", "$150")], aria_hidden="true"), id="wallet", cls="card")
@@ -212,12 +212,12 @@ def billing_page(data, page="billing"):
       for (const field of elements) if (field.checkValidity()) style.setProperty('--' + field.name, field.value);
       addMoney.disabled = !custom.checkValidity();
     """, enctype=None)
-    subs = Section(H2("Subscriptions"), *[subscription(s) for s in data["subscriptions"]], id="subscriptions", cls="card")
-    return shell("Billing", Main(A("Instances", cls="back-link", icon="arrow-left", href="index.html"), H1("Billing"), form, subs,
+    subs = Section(H2("Subscriptions"), *[Subscription(s) for s in data["subscriptions"]], id="subscriptions", cls="card")
+    return Shell("Billing", Main(A("Instances", cls="back-link", icon="arrow-left", href="index.html"), H1("Billing"), form, subs,
         id="billing"), page=page, user=data["user"])
 
 
-def subscription(sub):
+def Subscription(sub):
     head = Div(B(sub["name"]), Small(sub["plan"], cls="on"), Small("Not connected", cls="off"))
     tools = Footer(Label(Input(type="radio", name="panel", value="guide", hidden=True), cls="button ghost",
         icon="rotate-cw", aria_label=f"Replace {sub['name']} sign-in"),
@@ -226,7 +226,7 @@ def subscription(sub):
     connect = Label("Connect", Input(type="radio", name="panel", value="guide", hidden=True), cls="button", icon="plus")
     disconnect = Aside(P(f"Disconnect {sub['name']}?"), Button("Cancel", cls="ghost", type="reset"),
         Button("Disconnect", cls="danger", type="reset", onclick="connected.defaultChecked=false"), cls="disconnect")
-    steps = Ol(Li("Run this in a terminal", Pre(Code(sub["command"]), copy_button("Copy command"))),
+    steps = Ol(Li("Run this in a terminal", Pre(Code(sub["command"]), CopyButton("Copy command"))),
         Li("Sign in when your browser opens"),
         Li(Label(sub["paste"], Textarea(rows="2", spellcheck="false", placeholder=sub["placeholder"]))))
     guide = Aside(steps, Footer(Button("Cancel", cls="ghost", type="reset"),
@@ -235,15 +235,15 @@ def subscription(sub):
         tools, connect, disconnect, guide, cls="card", enctype=None)
 
 
-def signin_page(page="signin"):
+def SignIn(page="signin"):
     card = Section(Header(Img(src="static/logo.svg", width=64, height=64, alt="")), H1("Sign in to Solveit"),
         P("New here? Signing in creates your account."),
         A(Img(src="static/google.svg", width=18, height=18, alt=""), "Continue with Google", cls="button google",
         href="index.html"), cls="card")
-    return shell("Sign in", Main(card, id="signin"), page=page)
+    return Shell("Sign in", Main(card, id="signin"), page=page)
 
 
-def tutorials_page(data, page="tutorials"):
+def Tutorials(data, page="tutorials"):
     lessons = data["lessons"]
     head = Header(H1("Tutorials"), P("Short dialogs to learn Solveit, plus the ", Em("How to Solve It With Code"), " recordings."),
         P("If you get stuck, ask questions on our Discord."),
@@ -256,10 +256,10 @@ def tutorials_page(data, page="tutorials"):
     courses = Section(Header(H2("Course lessons"),
         P("Video sessions with Jeremy Howard and Eric Ries on coding, agents, and startups."), video),
         Ol(*[Li(A(t, href=h, target="_blank", rel="noopener")) for t, h in lessons]), id="lessons")
-    return shell("Tutorials", Main(head, dialogs, courses, id="tutorials"), page=page)
+    return Shell("Tutorials", Main(head, dialogs, courses, id="tutorials"), page=page)
 
 
-def landing_page(data, page="landing"):
+def Landing(data, page="landing"):
     d = data["landing"]
     hero = Figure(P("Can you walk me through self attention slowly?", cls="prompt"),
         P("Compare each query to every key, softmax the scores, then use them to mix the values. Want to try?", icon="sparkle"),
@@ -292,10 +292,10 @@ def landing_page(data, page="landing"):
         Div(H3("Usage-based"), P(Strong("$3"), " free credits when you add a card"),
             P("After that, only pay for what you actually run."), Ul(*[Li(p) for p in d["points"]]),
             A("Start free", cls="button primary", href="signin.html"), cls="card"), id="pricing")
-    return shell("Take back your agency", Main(top, how, cases, values, community, pricing, id="landing"), page=page)
+    return Shell("Take back your agency", Main(top, how, cases, values, community, pricing, id="landing"), page=page)
 
 
-def stories_page(data, page="stories"):
+def Stories(data, page="stories"):
     s = data["stories"]
     head = Header(H1("Stories"), P("Write-ups and quotes from the community. More projects in the ",
         A("community showcase", href=s["showcase"], target="_blank", rel="noopener"), "."))
@@ -306,13 +306,13 @@ def stories_page(data, page="stories"):
     quotes = Section(Header(H2("What people are saying"), P("Course feedback from engineers, professors, and students.")),
         Ul(*[Li(Figure(Blockquote(q["text"]), Figcaption(Img(src=f"static/photos/{q['photo']}", width=36, height=36,
         alt="", cls="avatar"), Strong(q["name"]), Small(q["role"])))) for q in s["quotes"]]), id="quotes")
-    return shell("Stories", Main(head, projects, quotes, id="stories"), page=page)
+    return Shell("Stories", Main(head, projects, quotes, id="stories"), page=page)
 
 
-def legal_page(page, title, body): return shell(title, Main(NotStr(body), id="legal"), page=page)
+def Legal(page, title, body): return Shell(title, Main(NotStr(body), id="legal"), page=page)
 
 
-def usage_page(usage, user=None, page="usage"):
+def Usage(usage, user=None, page="usage"):
     scale = usage["scale"].lower()
     prev = A(icon="chevron-left", aria_label=f"Previous {scale}", href=usage["previous"])
     nxt = A(icon="chevron-right", aria_label=f"Next {scale}", href=usage["next"])
@@ -328,5 +328,5 @@ def usage_page(usage, user=None, page="usage"):
         aria_hidden="true", style=f"width: {i['width']}%"), B(i["spent"])) for i in usage["instances"]]
     article = Article(period, P(Strong(usage["total"]), " spent"), chart, legend, Section(H3("By instance"), Ol(*rows)),
         cls="card")
-    return shell("Usage", Main(A("Instances", cls="back-link", icon="arrow-left", href="index.html"), H1("Usage"),
+    return Shell("Usage", Main(A("Instances", cls="back-link", icon="arrow-left", href="index.html"), H1("Usage"),
         article, id="usage"), page=page, user=user)

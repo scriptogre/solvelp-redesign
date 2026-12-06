@@ -457,21 +457,21 @@ def build():
     output = Path("dist")
     output.mkdir(exist_ok=True)
     shutil.copytree("static", output / "static", dirs_exist_ok=True)
-    write(output, "index", app.dashboard_page(data))
-    write(output, "billing", app.billing_page(data))
+    write(output, "index", app.Instances(data))
+    write(output, "billing", app.Billing(data))
     for page, legal in legal_pages.items():
         body = (Path("static/content") / legal["file"]).read_text()
-        write(output, page, app.legal_page(page, legal["title"], body))
-    write(output, "signin", app.signin_page())
-    write(output, "stories", app.stories_page(data))
-    write(output, "tutorials", app.tutorials_page(data["tutorials"]))
-    write(output, "home", app.landing_page(data))
+        write(output, page, app.Legal(page, legal["title"], body))
+    write(output, "signin", app.SignIn())
+    write(output, "stories", app.Stories(data))
+    write(output, "tutorials", app.Tutorials(data["tutorials"]))
+    write(output, "home", app.Landing(data))
 
     # Usage: one page per period, so every chart link resolves; usage.html is the latest month
     for stale in output.glob("usage*.html"):
         stale.unlink()
     for period in usage_periods(data["usage"]):
-        node = app.usage_page(prepare_usage(data["usage"], period), data["user"])
+        node = app.Usage(prepare_usage(data["usage"], period), data["user"])
         (output / usage_page(period)).write_text(to_xml(node, indent=False))
     shutil.copy(
         output / usage_page(max(row["date"] for row in data["usage"])[:7]),
