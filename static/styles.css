@@ -806,7 +806,7 @@
 	}
 
 	/* A row that holds a copy button */
-	div:has(> .copy-button) {
+	div:has(> code + .copy-button) {
 		display: flex;
 		align-items: center;
 		gap: calc(var(--spacing) * 2);
@@ -1683,7 +1683,7 @@
 					margin-top: calc(var(--spacing) * 2);
 				}
 
-				&:not(:has(> [role="switch"]:checked)) > div:has(> .copy-button) {
+				&:not(:has(> [role="switch"]:checked)) > div:has(> code + .copy-button) {
 					display: none;
 				}
 			}
@@ -2896,7 +2896,7 @@
 							}
 
 							> p,
-							> div:has(> .copy-button) {
+							> div:has(> code + .copy-button) {
 								margin-top: calc(var(--spacing) * 2);
 							}
 
