@@ -85,25 +85,16 @@
 		/* Colors */
 		--color-gray-50: oklch(98.5% 0 0deg);
 		--color-gray-100: oklch(96.7% 0.001 286.375deg);
-		--color-gray-200: oklch(92% 0.004 286.32deg);
-		--color-gray-300: oklch(87.1% 0.006 286.286deg);
 		--color-gray-400: oklch(70.5% 0.015 286.067deg);
-		--color-gray-500: oklch(55.2% 0.016 285.938deg);
 		--color-gray-600: oklch(44.2% 0.017 285.786deg);
-		--color-gray-800: oklch(27.4% 0.006 286.033deg);
 		--color-gray-900: oklch(21% 0.006 285.885deg);
 		--color-gray-950: oklch(14.1% 0.005 285.823deg);
 
-		--color-blue-100: oklch(93.2% 0.032 255.585deg);
 		--color-blue-500: oklch(62.3% 0.214 259.815deg);
 		--color-blue-600: oklch(54.6% 0.245 262.881deg);
-		--color-blue-700: oklch(48.8% 0.243 264.376deg);
-		--color-blue-900: oklch(37.9% 0.146 265.522deg);
 
-		--color-red-100: oklch(93.6% 0.032 17.717deg);
 		--color-red-400: oklch(70.4% 0.191 22.216deg);
 		--color-red-600: oklch(57.7% 0.245 27.325deg);
-		--color-red-900: oklch(39.6% 0.141 25.723deg);
 
 		--color-green-400: oklch(79.2% 0.209 151.711deg);
 		--color-green-600: oklch(62.7% 0.194 149.214deg);
@@ -2067,6 +2058,19 @@
 			}
 		}
 
+		:is(#add-credits > label, #auto-top-up fieldset label) {
+			&:focus-within {
+				background: color-mix(in oklab, var(--color-primary) 15%, transparent);
+				border-bottom-style: solid;
+				border-bottom-color: var(--color-primary);
+			}
+
+			&:has(:user-invalid) {
+				background: color-mix(in oklab, var(--color-danger) 15%, transparent);
+				border-bottom-color: var(--color-danger);
+			}
+		}
+
 		/* Add credits */
 		#add-credits {
 			display: grid;
@@ -2134,21 +2138,6 @@
 						var(--color-primary) 45%,
 						transparent
 					);
-				}
-
-				&:focus-within {
-					background: color-mix(
-						in oklab,
-						var(--color-primary) 15%,
-						transparent
-					);
-					border-bottom-style: solid;
-					border-bottom-color: var(--color-primary);
-				}
-
-				&:has(:user-invalid) {
-					background: color-mix(in oklab, var(--color-danger) 15%, transparent);
-					border-bottom-color: var(--color-danger);
 				}
 			}
 
@@ -2293,23 +2282,7 @@
 						background-color 0.15s ease,
 						border-color 0.15s ease;
 
-					&:focus-within {
-						background: color-mix(
-							in oklab,
-							var(--color-primary) 15%,
-							transparent
-						);
-						border-bottom-style: solid;
-						border-bottom-color: var(--color-primary);
-					}
-
 					&:has(:user-invalid) {
-						background: color-mix(
-							in oklab,
-							var(--color-danger) 15%,
-							transparent
-						);
-						border-bottom-color: var(--color-danger);
 						color: var(--color-danger);
 					}
 
@@ -2908,10 +2881,6 @@
 						color: var(--color-text);
 					}
 
-					&:focus-visible {
-						outline: 2px solid var(--color-primary);
-					}
-
 					--icon-size: var(--text-xl);
 				}
 			}
@@ -2983,7 +2952,6 @@
 				}
 
 				&:focus-visible {
-					outline: 2px solid var(--color-primary);
 					outline-offset: 1px;
 				}
 
@@ -3192,8 +3160,6 @@
 
 				/* Tooltip triggers */
 				&:focus-visible {
-					outline: 2px solid var(--color-primary);
-
 					&::before,
 					&::after {
 						opacity: 1;
