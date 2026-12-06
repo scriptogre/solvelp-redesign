@@ -1,7 +1,7 @@
 from fasthtml.common import *
 
-from components import *
-from shell import Shell
+from .components import *
+from .shell import Shell
 
 site = AttrDict(name="Solveit", description="Take back your agency. Achieve mastery and love your craft.",
     og_image="https://solvelp.christiantanul.com/static/og.png")
