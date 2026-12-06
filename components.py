@@ -12,7 +12,9 @@ fh_cfg['auto_name'] = False
 avatar_colors = ("blue", "green", "pink", "orange")
 
 
-def avatar_label(name): return "".join(part[0] for part in name.split()[:2]).upper()
+def avatar_label(name):
+    "Initials from the first two words of a name"
+    return "".join(part[0] for part in name.split()[:2]).upper()
 
 
 def avatar_color(key):
@@ -28,7 +30,9 @@ def Avatar(name, key=None):
     return Span(cls="avatar", data_label=avatar_label(name), data_color=avatar_color(key or name))
 
 
-def BackLink(): return A("Instances", cls="back-link", icon="arrow-left", href="index.html")
+def BackLink():
+    "A link back to the Instances page"
+    return A("Instances", cls="back-link", icon="arrow-left", href="index.html")
 
 
 def SectionHead(title, *c):
@@ -129,7 +133,9 @@ def PublicAccess(instance):
 
 def Collaborators(instance, user):
     "You as owner, then everyone you added, and a form to add more"
-    def remove(name): return Button(cls="danger ghost", icon="trash-2", aria_label=f"Remove {name}", onclick="parentNode.remove()")
+    def remove(name):
+        "A button that takes one collaborator off the list"
+        return Button(cls="danger ghost", icon="trash-2", aria_label=f"Remove {name}", onclick="parentNode.remove()")
     you = Li(Avatar(user["name"], user["email"]), Strong(user["name"], Small("Owner")), Small(user["email"]))
     others = [Li(Avatar(p["name"], p["email"]), Strong(p["name"]), Small(p["email"]), remove(p["name"]))
         for p in instance["people"]]
@@ -167,6 +173,7 @@ def PublishedApps(instance):
 def Memory(instance):
     "The memory size, picked from four buttons; the change applies on restart"
     def size(gb):
+        "One memory size, as a button wrapping a hidden radio"
         radio = Input(type="radio", name=f"memory-{instance['id']}", checked=True if instance["memory"] == gb else None)
         return Label(radio, str(gb), cls="button")
     return Fieldset(
@@ -261,7 +268,9 @@ def CreditHistory(history, total):
 
 def Subscription(sub):
     "One AI subscription: its status, and the steps to connect it or the prompt to disconnect it"
-    def panel(value): return Input(type="radio", name="panel", value=value, hidden=True)
+    def panel(value):
+        "A hidden radio that opens one of the subscription's panels"
+        return Input(type="radio", name="panel", value=value, hidden=True)
     name = sub["name"]
     actions = Footer(
         Label(panel("guide"), cls="button ghost", icon="rotate-cw", aria_label=f"Replace {name} sign-in"),
@@ -314,6 +323,7 @@ def PeriodNav(usage):
 def UsageChart(usage):
     "One stacked bar per day or month, a colour per kind of spend, with the axis beside it"
     def bar(b):
+        "One bar, stacked from its kinds of spend, linking to that period"
         parts = [I(data_kind=kind, style=f"--amount: {amount}") for kind, amount in b["parts"].items()]
         return Li(A(*parts, href=b["href"], aria_current=b["current"], data_label=b["label"], data_total=b["total"]))
     return Figure(
@@ -331,6 +341,7 @@ def SpendLegend(kinds):
 def ByInstance(instances):
     "Spend per instance, each bar sized against the biggest spender"
     def row(i):
+        "One instance's name, spend bar and total"
         parts = [I(data_kind=kind, style=f"flex: {amount}") for kind, amount in i["parts"].items()]
         return Li(Span(i["name"]), Span(*parts, aria_hidden="true", style=f"width: {i['width']}%"), B(i["spent"]))
     return Section(H3("By instance"), Ol(*map(row, instances)))
@@ -448,7 +459,9 @@ def Lessons(lessons, thumb):
 
 def Projects(projects):
     "Write-ups of things people built with Solveit"
-    def item(p): return Li(A(p["title"], href=p["href"], target="_blank", rel="noopener"), P(p["summary"]), Small(f"by {p['author']}"))
+    def item(p):
+        "One write-up: its link, summary and author"
+        return Li(A(p["title"], href=p["href"], target="_blank", rel="noopener"), P(p["summary"]), Small(f"by {p['author']}"))
     return Section(
         SectionHead("Made with Solveit", P("Write-ups on DNA experiments, Cloudflare tunnels, flow matching, and more.")),
         Ul(*map(item, projects)),
@@ -458,6 +471,7 @@ def Projects(projects):
 def Quotes(quotes):
     "Every course quote, with the person's photo, name and role"
     def item(q):
+        "One quote, with the person's photo, name and role"
         photo = Img(src=f"static/photos/{q['photo']}", width=36, height=36, alt="", cls="avatar")
         return Li(Figure(Blockquote(q["text"]), Figcaption(photo, Strong(q["name"]), Small(q["role"]))))
     return Section(

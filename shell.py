@@ -7,7 +7,9 @@ from components import avatar_label
 
 def SiteHeader(page, user):
     "Logo and main links, then the account menu or sign in, and a menu button for small screens"
-    def link(text, href, key, **kw): return A(text, href=href, aria_current="page" if page == key else None, **kw)
+    def link(text, href, key, **kw):
+        "A nav link, marked current on its own page"
+        return A(text, href=href, aria_current="page" if page == key else None, **kw)
     links = (
         A("How it works", href="home.html#how"),
         link("Tutorials", "tutorials.html", "tutorials"),
@@ -40,7 +42,9 @@ def AccountMenu(user):
 
 def SiteFooter():
     "Legal links, copyright, and links to X and GitHub"
-    def social_link(name, href, icon): return A(icon=icon, href=href, aria_label=name, target="_blank", rel="noopener")
+    def social_link(name, href, icon):
+        "An icon link to one of AnswerDotAI's profiles, opening in a new tab"
+        return A(icon=icon, href=href, aria_label=name, target="_blank", rel="noopener")
     return Footer(
         Nav(A("Privacy", href="privacy.html"), A("Terms", href="terms.html"), aria_label="Legal"),
         Small("© 2024 onwards AnswerDotAI, Inc. All rights reserved."),
