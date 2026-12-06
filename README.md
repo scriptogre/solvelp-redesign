@@ -1,10 +1,15 @@
 # SolveLP Redesign
 
 Pages:
+- [Landing](https://solvelp.christiantanul.com/)
 - [Instances](https://solvelp.christiantanul.com/dashboard.html)
 - [Billing](https://solvelp.christiantanul.com/billing.html)
 - [Usage](https://solvelp.christiantanul.com/usage.html)
 - [Sign in](https://solvelp.christiantanul.com/signin.html)
+- [Tutorials](https://solvelp.christiantanul.com/tutorials.html)
+- [Stories](https://solvelp.christiantanul.com/stories.html)
+- [Privacy](https://solvelp.christiantanul.com/privacy.html)
+- [Terms](https://solvelp.christiantanul.com/terms.html)
 
 ```bash
 uv run build.py
