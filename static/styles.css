@@ -1482,9 +1482,6 @@
 					border-color: transparent;
 					background: transparent;
 					font-weight: 600;
-					font-size: var(--text-sm);
-					line-height: normal;
-					font-family: var(--font-sans);
 				}
 			}
 
