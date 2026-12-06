@@ -1,8 +1,12 @@
 # SolveLP Redesign
 
-Static HTML + CSS redesign prototype for [Solveit](https://solve.it.com).
+Redesign prototype for [Solveit](https://solve.it.com).
 
-[Instances](https://solvelp.christiantanul.com/dashboard.html) · [Billing](https://solvelp.christiantanul.com/billing.html) · [Usage](https://solvelp.christiantanul.com/usage.html) · [Sign in](https://solvelp.christiantanul.com/signin.html)
+Pages:
+- [Instances](https://solvelp.christiantanul.com/dashboard.html)
+- [Billing](https://solvelp.christiantanul.com/billing.html)
+- [Usage](https://solvelp.christiantanul.com/usage.html)
+- [Sign in](https://solvelp.christiantanul.com/signin.html)
 
 ```bash
 uv run build.py
