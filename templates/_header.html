@@ -6,7 +6,7 @@
   <nav aria-label="Main">
     <a href="https://solve.it.com/about#how">How it works</a>
     <a href="tutorials.html" {% if page == "tutorials" %}aria-current="page"{% endif %}>Tutorials</a>
-    <a href="https://solve.it.com/testimonials">Stories</a>
+    <a href="stories.html" {% if page == "stories" %}aria-current="page"{% endif %}>Stories</a>
     <a href="https://solve.it.com/about#pricing">Pricing</a>
   </nav>
   {% if user %}
@@ -30,7 +30,7 @@
   <div id="site-menu" class="card" popover>
     <a href="https://solve.it.com/about#how">How it works</a>
     <a href="tutorials.html" {% if page == "tutorials" %}aria-current="page"{% endif %}>Tutorials</a>
-    <a href="https://solve.it.com/testimonials">Stories</a>
+    <a href="stories.html" {% if page == "stories" %}aria-current="page"{% endif %}>Stories</a>
     <a href="https://solve.it.com/about#pricing">Pricing</a>
     {% if not user %}
     <hr>
