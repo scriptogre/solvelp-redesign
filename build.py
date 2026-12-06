@@ -1,5 +1,5 @@
 # /// script
-# dependencies = ["jinja2"]
+# dependencies = ["python-fasthtml"]
 # ///
 
 """Build the static redesign with deterministic fixture data."""
@@ -8,13 +8,13 @@ import shutil
 from calendar import monthrange
 from datetime import date
 from decimal import Decimal
-from hashlib import sha256
 from pathlib import Path
 
-from jinja2 import Environment, FileSystemLoader
+from fasthtml.common import to_xml
+
+import app
 
 KINDS = {"compute": "Instances", "ai": "AI"}
-AVATAR_COLORS = ("blue", "green", "pink", "orange")
 
 
 def make_instance(identifier, name, **changes):
@@ -113,6 +113,39 @@ def make_data():
             },
         ],
         "usage": rows,
+        "landing": {
+            "pitch": "Use AI to become a better problem solver, clearer thinker, and more elegant coder.",
+            "method": "Often it feels like the AI ends up in control rather than us being in control of the work we're doing. The Solveit method is an alternative. It is built around working in small, iterative steps, where you are the one driving the direction of your explorations and building.",
+            "attn_code": """def attn(q, k, v):
+    s = q @ k.transpose(-2, -1) / k.shape[-1]**.5
+    return s.softmax(-1) @ v
+
+attn(q, k, v).shape""",
+            "duckdb_code": """df = duckdb.sql(f"select * from '{path}' limit 1").df()
+df.iloc[0].question""",
+            "brew_code": """@rt
+def index():
+    return Titled('Brew', P('Fresh coffee, roasted daily.'))
+
+srv = JupyUvi(app, port=8000)""",
+            "use_cases": [
+                ("https://share.solveit.pub/d/116cc7ae098b30901b3807c8914512d5", "Implement the Recursive Language Models paper"),
+                ("https://share.solveit.pub/d/e84c961f286ff8b130d66d6667c787d1", "Learn to structure CSS without Tailwind"),
+                ("https://share.solveit.pub/d/38ab7b1fd0dafd15f7a201a34794db9b", "Explore colour theory and build palette ladders"),
+                ("https://share.solveit.pub/d/84fe5ea7cc7bf88b5ec39b79cc357fb4", "Read a psychology research paper"),
+            ],
+            "quotes": [
+                ("SolveIt is a really positive use of AI. It's augmenting your skills rather than trying to replace them.",
+                 "christopher-thomas", "Christopher Thomas", "Independent AI Consultant and Solutions Developer"),
+                ("It helps you better understand the problem you are tackling and makes solving it more enjoyable.",
+                 "daniel-jelinko", "Daniel Jelinko", "Software, ML engineer @ rebuz.fr"),
+                ("The SolveIt approach comes out of a philosophy of AI that fits with a deep commitment to craft and attention to detail.",
+                 "dr-daniel-plate", "Dr. Daniel Plate", "Professor of English at Lindenwood University"),
+            ],
+            "points": ("Your own Linux instances", "20+ frontier and open models", "Bring your own subscription",
+                       "Top up anytime", "No surprise charges", "Join our community", "Free courses",
+                       "Pay only for real CPU and RAM use"),
+        },
         "tutorials": {
             "discord": "https://discord.gg/9nkG33kKbM",
             "lesson_thumb": "https://i.ytimg.com/vi/7T83srD0Mu4/maxresdefault.jpg",
@@ -416,57 +449,30 @@ def prepare_usage(rows, period):
     }
 
 
+def write(output, name, node): (output / f"{name}.html").write_text(to_xml(node, indent=False))
+
+
 def build():
     data = make_data()
-    templates = Environment(loader=FileSystemLoader("templates"), autoescape=True)
-    templates.filters.update(
-        avatar_label=lambda name: "".join(part[0] for part in name.split()[:2]).upper(),
-        avatar_color=lambda identity: AVATAR_COLORS[
-            int.from_bytes(sha256(identity.encode()).digest()[:2]) % len(AVATAR_COLORS)
-        ],
-    )
     output = Path("dist")
     output.mkdir(exist_ok=True)
     shutil.copytree("static", output / "static", dirs_exist_ok=True)
-    for page, name in (("dashboard", "index"), ("billing", "billing")):
-        (output / f"{name}.html").write_text(
-            templates.get_template(f"{page}.html").render(data | {"page": page})
-        )
+    write(output, "index", app.dashboard_page(data))
+    write(output, "billing", app.billing_page(data))
     for page, legal in legal_pages.items():
-        (output / f"{page}.html").write_text(
-            templates.get_template("legal.html").render(
-                data
-                | {
-                    "user": None,
-                    "page": page,
-                    "legal": legal
-                    | {"body": (Path("static/content") / legal["file"]).read_text()},
-                }
-            )
-        )
-    for page in ("signin", "stories", "tutorials"):
-        (output / f"{page}.html").write_text(
-            templates.get_template(f"{page}.html").render(
-                data | {"user": None, "page": page}
-            )
-        )
-
-    (output / "home.html").write_text(
-        templates.get_template("landing.html").render(
-            data | {"user": None, "page": "landing"}
-        )
-    )
+        body = (Path("static/content") / legal["file"]).read_text()
+        write(output, page, app.legal_page(page, legal["title"], body))
+    write(output, "signin", app.signin_page())
+    write(output, "stories", app.stories_page(data))
+    write(output, "tutorials", app.tutorials_page(data["tutorials"]))
+    write(output, "home", app.landing_page(data))
 
     # Usage: one page per period, so every chart link resolves; usage.html is the latest month
     for stale in output.glob("usage*.html"):
         stale.unlink()
     for period in usage_periods(data["usage"]):
-        page = templates.get_template("usage.html").render(
-            user=data["user"],
-            page="usage",
-            usage=prepare_usage(data["usage"], period),
-        )
-        (output / usage_page(period)).write_text(page)
+        node = app.usage_page(prepare_usage(data["usage"], period), data["user"])
+        (output / usage_page(period)).write_text(to_xml(node, indent=False))
     shutil.copy(
         output / usage_page(max(row["date"] for row in data["usage"])[:7]),
         output / "usage.html",
